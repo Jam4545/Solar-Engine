@@ -9,5 +9,13 @@
     "\\Engine\\src"
   ],
   "SelectedNode": "\\CMakePresets.json",
-  "PreviewInSolutionExplorer": false
+  "PreviewInSolutionExplorer": false,
+  "OutputFoldersPerTargetSystem": {
+    "Local Machine": [
+      "out\\build\\x64-debug",
+      "out\\install\\x64-debug",
+      "out\\build\\x64-release",
+      "out\\install\\x64-release"
+    ]
+  }
 }

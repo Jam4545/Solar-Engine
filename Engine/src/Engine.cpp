@@ -1,4 +1,5 @@
 #include "Engine.h"
-
-Engine::Engine() = default;
-Engine::~Engine() = default;
+namespace Solar {
+	Engine::Engine() = default;
+	Engine::~Engine() = default;
+}
