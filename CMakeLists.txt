@@ -28,15 +28,20 @@ FetchContent_MakeAvailable(SDL3)
 ############################################# ADD ENGINE LIBRARY AND GAME .EXE
 # Define the engine as a library
 add_library(Engine STATIC 
-Engine/src/Engine.cpp
+	Engine/src/Engine.cpp
+	Engine/src/Renderer.cpp
 )
 target_include_directories(Engine PUBLIC Engine/include)
 target_compile_features(Engine PUBLIC cxx_std_20)
-
-add_library(DemoGame STATIC DemoGame/src/DemoGame.cpp)
-
-add_executable(CoreGame CoreGame/CoreGame.cpp)
 target_link_libraries(Engine PRIVATE SDL3::SDL3)
+
+# Define DemoGame as a library
+add_library(DemoGame STATIC DemoGame/src/DemoGame.cpp)
+target_include_directories(DemoGame PUBLIC DemoGame/include)
+target_link_libraries(DemoGame PUBLIC Engine)
+
+# Define CoreGame as an executable
+add_executable(CoreGame CoreGame/src/CoreGame.cpp)
 target_link_libraries(CoreGame PUBLIC Engine)
 target_link_libraries(CoreGame PRIVATE DemoGame)
 

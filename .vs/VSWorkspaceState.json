@@ -1,15 +1,4 @@
 {
-  "ExpandedNodes": [
-    "",
-    "\\CoreGame",
-    "\\DemoGame",
-    "\\DemoGame\\src",
-    "\\Engine",
-    "\\Engine\\include",
-    "\\Engine\\src"
-  ],
-  "SelectedNode": "\\CMakePresets.json",
-  "PreviewInSolutionExplorer": false,
   "OutputFoldersPerTargetSystem": {
     "Local Machine": [
       "out\\build\\x64-debug",
