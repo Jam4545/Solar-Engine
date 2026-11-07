@@ -47,8 +47,22 @@ namespace Solar {
 			}
 		}
 
+		SDL_Surface* surface;
+		surface = SDL_LoadPNG("Resources/cat.png");
+		SDL_Texture* texture = SDL_CreateTextureFromSurface(impl->renderer.get(), surface);
+
+		SDL_Vertex vertices[4] = {
+			{{0.f,0.f}, {1,1,1,1}, {0.f,0.f}},
+			{{200.f,0.f}, {1,1,1,1}, {1.f,0.f}},
+			{{200.f,200.f}, {1,1,1,1}, {1.f,1.f}},
+			{{0.f,200.f}, {1,1,1,1}, {0.f,1.f}},
+		};
+
+		int indices[] = { 0,1,2,0,2,3 };
+
 		SDL_SetRenderDrawColor(impl->renderer.get(), 255, 223, 186, 255);
 		SDL_RenderClear(impl->renderer.get());
+		SDL_RenderGeometry(impl->renderer.get(), texture, vertices, 4, indices, 6);
 		SDL_RenderPresent(impl->renderer.get());
 
 		return 0;

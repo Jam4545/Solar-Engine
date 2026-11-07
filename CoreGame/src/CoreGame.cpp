@@ -1,4 +1,4 @@
-// CoreGame contains the main loop of the game
+// CoreGame contains the main loop of the game (Set this as current document for cmake)
 #include <Engine.h>
 #include <DemoGame.h>
 #include <iostream>
