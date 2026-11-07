@@ -1,8 +1,13 @@
 #pragma once
+#include <Engine.h>
 
 namespace Demo {
 	class DemoGame : public Solar::BaseApplication {
 	public:
+		void Begin() override;
+		void Update() override;
+		void Render() override;
 	private:
+
 	};
 }
