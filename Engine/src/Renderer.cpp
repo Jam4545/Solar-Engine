@@ -37,7 +37,7 @@ namespace Solar {
 		};
 	}
 
-	int Renderer::Render()
+	int Renderer::BeginFrame()
 	{
 		SDL_Event event;
 		while (SDL_PollEvent(&event)) {
@@ -47,24 +47,33 @@ namespace Solar {
 			}
 		}
 
+		SDL_SetRenderDrawColor(impl->renderer.get(), 255, 223, 186, 255);
+		SDL_RenderClear(impl->renderer.get());
+		return 0;
+	}
+
+	int Renderer::RenderSprite(Rect rect, Colour col)
+	{
 		//SDL_Surface* surface;
 		//surface = SDL_LoadPNG("Resources/cat.png");
 		//SDL_Texture* texture = SDL_CreateTextureFromSurface(impl->renderer.get(), surface);
 
 		SDL_Vertex vertices[4] = {
-			{{0.f,0.f}, {1,1,1,1}, {0.f,0.f}},
-			{{200.f,0.f}, {1,1,1,1}, {1.f,0.f}},
-			{{200.f,200.f}, {1,1,1,1}, {1.f,1.f}},
-			{{0.f,200.f}, {1,1,1,1}, {0.f,1.f}},
+			{{rect.x, rect.y}, {col.r, col.g, col.b, col.a}, {0.f,0.f}}, // Top-left
+			{{rect.x + rect.width, rect.y}, {col.r, col.g, col.b, col.a}, {1.f,0.f}}, // Top-right
+			{{rect.x + rect.width, rect.y + rect.height}, {col.r, col.g, col.b, col.a}, {1.f,1.f}}, // Bottom-right
+			{{rect.x, rect.y + rect.height}, {col.r, col.g, col.b, col.a}, {0.f,1.f}}, // Bottom-left
 		};
-
 		int indices[] = { 0,1,2,0,2,3 };
 
-		SDL_SetRenderDrawColor(impl->renderer.get(), 255, 223, 186, 255);
-		SDL_RenderClear(impl->renderer.get());
 		SDL_RenderGeometry(impl->renderer.get(), NULL, vertices, 4, indices, 6);
-		SDL_RenderPresent(impl->renderer.get());
 
+		return 0;
+	}
+
+	int Renderer::EndFrame()
+	{
+		SDL_RenderPresent(impl->renderer.get());
 		return 0;
 	}
 }

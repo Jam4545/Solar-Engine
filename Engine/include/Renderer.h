@@ -1,5 +1,5 @@
 #pragma once
-
+#include <SolarTypes.h>
 #include <memory>
 
 namespace Solar {
@@ -10,7 +10,10 @@ namespace Solar {
 		~Renderer();
 
 		void Init();
-		int Render();
+
+		int BeginFrame();
+		int RenderSprite(Rect rect, Colour col);
+		int EndFrame();
 
 	private:
 		struct Impl;
