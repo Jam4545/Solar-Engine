@@ -2,6 +2,7 @@
 #include "Renderer.h"
 
 #include <SDL3/SDL.h>
+#include <SDL3_image/SDL_image.h>
 
 #include <memory>
 #include <iostream>
@@ -29,8 +30,7 @@ namespace Solar {
 			if(impl->renderer->BeginFrame()) break; // Call render, if it returns 1, SDL_EVENT_QUIT was called, so finish the game loop
 
 			Rect testRect = Rect(30, 30, 600, 300);
-
-			impl->renderer->RenderSprite(testRect, Colour(1, 1, 1, 1));
+			impl->renderer->RenderSprite(testRect, Colour(1, 1, 1, 1), "Resources/cat.png");
 
 			impl->renderer->EndFrame();
 		};
