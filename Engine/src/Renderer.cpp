@@ -1,7 +1,7 @@
 #include "Renderer.h"
 
 #include <SDL3/SDL.h>
-
+#include <SDL3_image/SDL_image.h>
 #include <iostream>
 #include <string>
 
@@ -54,9 +54,8 @@ namespace Solar {
 
 	int Renderer::RenderSprite(Rect rect, Colour col)
 	{
-		//SDL_Surface* surface;
-		//surface = SDL_LoadPNG("Resources/cat.png");
-		//SDL_Texture* texture = SDL_CreateTextureFromSurface(impl->renderer.get(), surface);
+		const char* filePath = "Resources/cat.png";
+		SDL_Texture* texture = IMG_LoadTexture(impl->renderer.get(), filePath);
 
 		SDL_Vertex vertices[4] = {
 			{{rect.x, rect.y}, {col.r, col.g, col.b, col.a}, {0.f,0.f}}, // Top-left
@@ -66,7 +65,7 @@ namespace Solar {
 		};
 		int indices[] = { 0,1,2,0,2,3 };
 
-		SDL_RenderGeometry(impl->renderer.get(), NULL, vertices, 4, indices, 6);
+		SDL_RenderGeometry(impl->renderer.get(), texture, vertices, 4, indices, 6);
 
 		return 0;
 	}

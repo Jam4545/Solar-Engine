@@ -15,15 +15,30 @@ set(SDL_TEST OFF CACHE BOOL "Do not build SDL3 tests" FORCE)
 set(SDL_EXAMPLES OFF CACHE BOOL "Do not build SDL3 examples" FORCE)
 
 # Download the repository from GitHub
-FetchContent_Declare(
+FetchContent_Declare( # SDL
 	SDL3
 	GIT_REPOSITORY https://github.com/libsdl-org/SDL.git
 	GIT_TAG release-3.4.16
 	GIT_SHALLOW TRUE
 )
-
-# Make SDL3 available
 FetchContent_MakeAvailable(SDL3)
+
+set(SDLIMAGE_AVIF OFF CACHE BOOL "" FORCE)
+set(SDLIMAGE_JPG OFF CACHE BOOL "" FORCE)
+set(SDLIMAGE_WEBP OFF CACHE BOOL "" FORCE)
+set(SDLIMAGE_TIF OFF CACHE BOOL "" FORCE)
+set(SDLIMAGE_JXL OFF CACHE BOOL "" FORCE)
+set(SDLIMAGE_PNG ON CACHE BOOL "" FORCE)
+set(SDLIMAGE_BACKEND_STB ON CACHE BOOL "" FORCE)
+set(SDLIMAGE_VENDORED OFF CACHE BOOL "" FORCE)
+FetchContent_Declare( # SDL IMAGE
+	SDL3_image
+	GIT_REPOSITORY https://github.com/libsdl-org/SDL_image.git
+	GIT_TAG release-3.4.8
+	GIT_SHALLOW TRUE
+	GIT_SUBMODULES ""
+)
+FetchContent_MakeAvailable(SDL3_image)
 
 ############################################# ADD ENGINE LIBRARY AND GAME .EXE
 # Define the engine as a library
@@ -33,7 +48,7 @@ add_library(Engine STATIC
 )
 target_include_directories(Engine PUBLIC Engine/include)
 target_compile_features(Engine PUBLIC cxx_std_20)
-target_link_libraries(Engine PRIVATE SDL3::SDL3)
+target_link_libraries(Engine PRIVATE SDL3::SDL3 SDL3_image::SDL3_image)
 
 # Define DemoGame as a library
 add_library(DemoGame STATIC DemoGame/src/DemoGame.cpp)
@@ -45,10 +60,19 @@ add_executable(CoreGame CoreGame/src/CoreGame.cpp)
 target_link_libraries(CoreGame PUBLIC Engine)
 target_link_libraries(CoreGame PRIVATE DemoGame)
 
-if(WIN32)
-	add_custom_target(StageRuntime
-		COMMAND ${CMAKE_COMMAND} -E copy_if_different
-			$<TARGET_FILE:SDL3::SDL3> $<TARGET_FILE_DIR:CoreGame>
-		VERBATIM)
-	add_dependencies(CoreGame StageRuntime)
-endif()
+foreach(app IN ITEMS DemoGame)
+	add_custom_command(TARGET CoreGame POST_BUILD
+	COMMAND ${CMAKE_COMMAND} -E copy_directory
+	${CMAKE_SOURCE_DIR}/Resources
+	$<TARGET_FILE_DIR:CoreGame>/Resources
+)
+    if(WIN32)
+        add_custom_command(TARGET ${app} POST_BUILD
+            COMMAND ${CMAKE_COMMAND} -E copy_if_different
+                $<TARGET_FILE:SDL3::SDL3> $<TARGET_FILE_DIR:${app}>
+            COMMAND ${CMAKE_COMMAND} -E copy_if_different
+                $<TARGET_FILE:SDL3_image::SDL3_image> $<TARGET_FILE_DIR:${app}>
+            VERBATIM
+        )
+    endif()
+endforeach()

@@ -9,10 +9,10 @@ namespace Solar
 		float height = 0.f;
 	};
 
-	struct Colour { //RBGA from 0 to 255
-		int r = 255;
-		int g = 255;
-		int b = 255;
-		int a = 255;
+	struct Colour { //RBGA from 0 to 1
+		float r = 1;
+		float g = 1;
+		float b = 1;
+		float a = 1;
 	};
 }

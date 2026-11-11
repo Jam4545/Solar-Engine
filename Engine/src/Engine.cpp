@@ -28,9 +28,9 @@ namespace Solar {
 		while (true) {
 			if(impl->renderer->BeginFrame()) break; // Call render, if it returns 1, SDL_EVENT_QUIT was called, so finish the game loop
 
-			Rect testRect = Rect(10, 10, 50, 50);
+			Rect testRect = Rect(30, 30, 600, 300);
 
-			impl->renderer->RenderSprite(testRect, Colour(0, 0, 255, 255));
+			impl->renderer->RenderSprite(testRect, Colour(1, 1, 1, 1));
 
 			impl->renderer->EndFrame();
 		};
