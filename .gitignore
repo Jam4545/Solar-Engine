@@ -879,3 +879,6 @@ FodyWeavers.xsd
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache
 
+.vs/
+Solar-Engine-Neo/.vs
+C:/Users/2401191/source/repos/Solar-Engine-Neo/
