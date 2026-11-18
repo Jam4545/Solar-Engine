@@ -2,6 +2,7 @@
 #include "Renderer.h"
 #include "GameObject.h"
 #include "Component.h"
+#include "ObjectComponentSystem.h"
 
 #include <SDL3/SDL.h>
 #include <SDL3_image/SDL_image.h>
@@ -14,7 +15,7 @@ namespace Solar {
 
 	struct Engine::Impl {
 		std::unique_ptr<Renderer> renderer;
-		std::vector<GameObject> gameObjects;
+		std::unique_ptr<ObjectComponentSystem> objectComponentSystem;
 	};
 
 

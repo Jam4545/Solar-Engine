@@ -2,14 +2,14 @@
 #include <memory>
 namespace Solar {
 
-	class EntityComponentSystem {
+	class ObjectComponentSystem {
 	private:
 
 		struct Impl;
 		std::unique_ptr<Impl> impl;
 	public:
-		EntityComponentSystem();
-		~EntityComponentSystem();
+		ObjectComponentSystem();
+		~ObjectComponentSystem();
 
 		void Init();
 

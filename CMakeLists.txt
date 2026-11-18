@@ -46,7 +46,7 @@ FetchContent_MakeAvailable(SDL3_image)
 add_library(Engine STATIC 
 	Engine/src/Engine.cpp
 	Engine/src/Renderer.cpp
-	Engine/src/EntityComponentSystem.cpp
+	Engine/src/ObjectComponentSystem.cpp
 )
 target_include_directories(Engine PUBLIC Engine/include)
 target_compile_features(Engine PUBLIC cxx_std_20)

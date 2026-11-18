@@ -1,5 +1,6 @@
 #pragma once
 #include <vector>
+#include <memory>
 
 namespace Solar {
 
@@ -9,7 +10,29 @@ namespace Solar {
 	public:
 		GameObject() = default;
 		~GameObject() = default;
+
+		template<class T>
+		inline T* AddComponent()
+		{
+			std::unique_ptr<T> uP = std::make_unique<T>(this);
+			T* p = uP.get();
+			components.push_back(std::move(uP));
+		}
+
+		template<class T>
+		inline T* GetComponent() {
+			for (auto& component : components) {
+				auto* result = dynamic_cast<T*>(component.get());
+				if (result) {
+					return result;
+				}
+			}
+			return nullptr; 
+		}
+
+		std::vector<std::unique_ptr<Component>>& GetComponents() { return components; };
+
 	private:
-		std::vector<Component> components;
+		std::vector<std::unique_ptr<Component>> components;
 	};
 }
