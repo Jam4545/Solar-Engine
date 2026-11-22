@@ -47,6 +47,8 @@ add_library(Engine STATIC
 	Engine/src/Engine.cpp
 	Engine/src/Renderer.cpp
 	Engine/src/ObjectComponentSystem.cpp
+	Engine/src/Component.cpp
+	Engine/src/GameObject.cpp
 )
 target_include_directories(Engine PUBLIC Engine/include)
 target_compile_features(Engine PUBLIC cxx_std_20)

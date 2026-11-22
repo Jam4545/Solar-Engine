@@ -14,9 +14,11 @@ namespace Solar {
 		template<class T>
 		inline T* AddComponent()
 		{
-			std::unique_ptr<T> uP = std::make_unique<T>(this);
-			T* p = uP.get();
+			/*std::unique_ptr<T> uP =*/
+			std::make_unique<T>(this);
+			/*T* p = uP.get();
 			components.push_back(std::move(uP));
+			return p;*/
 		}
 
 		template<class T>

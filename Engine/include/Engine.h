@@ -11,6 +11,8 @@ namespace Solar {
 		
 	};
 
+	class Renderer;
+
 	class Engine {
 	public:
 		Engine();
@@ -19,6 +21,8 @@ namespace Solar {
 		void Init();
 		int Run(BaseApplication& application);
 
+		
+		Renderer& GetRenderer();
 	private:
 		struct Impl;
 		std::unique_ptr<Impl> impl;

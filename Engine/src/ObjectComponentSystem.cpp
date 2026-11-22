@@ -22,7 +22,7 @@ namespace Solar {
 	{
 		for (auto& object : impl->gameObjects) {
 			for (auto& component : object->GetComponents()) {
-
+				component.get()->Update();
 			}
 		}
 	}

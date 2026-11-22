@@ -14,7 +14,7 @@
 namespace Solar {
 
 	struct Engine::Impl {
-		std::unique_ptr<Renderer> renderer;
+		std::shared_ptr<Renderer> renderer;
 		std::unique_ptr<ObjectComponentSystem> objectComponentSystem;
 	};
 
@@ -25,8 +25,12 @@ namespace Solar {
 	void Engine::Init()
 	{
 		impl = std::make_unique<Impl>();
-		impl->renderer = std::make_unique<Renderer>();
+
+		impl->renderer = std::make_shared<Renderer>();
 		impl->renderer->Init();
+
+		impl->objectComponentSystem = std::make_unique<ObjectComponentSystem>();
+		impl->objectComponentSystem->Init();
 	}
 
 	int Engine::Run(BaseApplication& application)
@@ -34,13 +38,16 @@ namespace Solar {
 		while (true) {
 			if(impl->renderer->BeginFrame()) break; // Call render, if it returns 1, SDL_EVENT_QUIT was called, so finish the game loop
 
-			Rect testRect = Rect(30, 30, 600, 300);
-			impl->renderer->RenderSprite(testRect, Colour(1, 1, 1, 1), "Resources/cat.png");
+			impl->objectComponentSystem->Update(); // Update all game objects (including render at the moment, might change later)
 
 			impl->renderer->EndFrame();
 		};
 
 
 		return 0;
+	}
+	Renderer& Solar::Engine::GetRenderer()
+	{
+		return *impl->renderer;
 	}
 }
