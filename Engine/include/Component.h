@@ -11,11 +11,11 @@ namespace Solar {
 
 	class Component {
 	public:
-		Component(GameObject* _parentObject) noexcept : parentObject(_parentObject) {}
+		Component(GameObject* _parentObject) : parentObject(_parentObject) {}
 		virtual void Init() = 0;
 		virtual void Update() = 0;
+
 	private:
-		friend class GameObject;
 		GameObject* parentObject;
 	};
 
@@ -28,6 +28,7 @@ namespace Solar {
 		float rotation = 0.f;
 	public:
 
+		Transform(GameObject* _parentObject) : Component( _parentObject ) {}
 		void Init() {};
 		void Update() {};
 	};
@@ -39,8 +40,9 @@ namespace Solar {
 	class RenderComponent : public Component {
 	private:
 		std::string tex; //File path to texture
-
+		std::shared_ptr<Renderer> renderer;
 	public:
+		RenderComponent(GameObject* _parentObject, Renderer& _renderer);
 		void Init();
 		void Update();
 	};

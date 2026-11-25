@@ -1,12 +1,12 @@
 #pragma once
-#include <Engine.h>
+#include "Engine.h"
 
 namespace Demo {
 	class DemoGame : public Solar::BaseApplication {
 	public:
-		void Begin();
-		void Update();
-		void Render();
+		void Begin(Solar::Engine& engine);
+		void Update(Solar::Engine& engine);
+		void Render(Solar::Engine& engine);
 	private:
 
 	};

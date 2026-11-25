@@ -18,6 +18,11 @@ namespace Solar {
 		impl = std::make_unique<Impl>();
 	}
 
+	GameObject& ObjectComponentSystem::CreateGameObject() {
+		impl->gameObjects.push_back(std::make_unique<GameObject>());
+		return *impl->gameObjects[impl->gameObjects.size() - 1];
+	}
+
 	void ObjectComponentSystem::Update()
 	{
 		for (auto& object : impl->gameObjects) {

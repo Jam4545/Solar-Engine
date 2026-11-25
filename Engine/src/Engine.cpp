@@ -1,4 +1,5 @@
 #include "Engine.h"
+#include "Engine.h"
 #include "Renderer.h"
 #include "GameObject.h"
 #include "Component.h"
@@ -35,7 +36,15 @@ namespace Solar {
 
 	int Engine::Run(BaseApplication& application)
 	{
+		application.Begin(*this);
+
+		// Run the game
 		while (true) {
+			// Updates
+			application.Update(*this);
+			impl->objectComponentSystem->Update();
+
+			// Rendering
 			if(impl->renderer->BeginFrame()) break; // Call render, if it returns 1, SDL_EVENT_QUIT was called, so finish the game loop
 
 			impl->objectComponentSystem->Update(); // Update all game objects (including render at the moment, might change later)
@@ -44,10 +53,16 @@ namespace Solar {
 		};
 
 
+
 		return 0;
 	}
+
 	Renderer& Solar::Engine::GetRenderer()
 	{
-		return *impl->renderer;
+		return *impl->renderer.get();
+	}
+	ObjectComponentSystem& Solar::Engine::GetOCS()
+	{
+		return *impl->objectComponentSystem.get();
 	}
 }

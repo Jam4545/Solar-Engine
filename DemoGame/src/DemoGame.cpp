@@ -1,22 +1,23 @@
-#include "DemoGame.h"
 #include "Engine.h"
+#include "DemoGame.h"
 #include "GameObject.h"
 #include "Component.h"
+#include "ObjectComponentSystem.h"
 
-void Demo::DemoGame::Begin()
+void Demo::DemoGame::Begin(Solar::Engine& engine)
 {
-	Solar::GameObject testObj;
-	//testObj.AddComponent<Solar::Transform>();
+	auto& testObj = engine.GetOCS().CreateGameObject();
 
-	testObj.AddComponent<Solar::RenderComponent>();
+	testObj.AddComponent<Solar::Transform>();
+	testObj.AddComponent<Solar::RenderComponent>(engine.GetRenderer());
 }
 
-void Demo::DemoGame::Update()
+void Demo::DemoGame::Update(Solar::Engine& engine)
 {
-
+	
 }
 
-void Demo::DemoGame::Render()
+void Demo::DemoGame::Render(Solar::Engine& engine)
 {
 
 }

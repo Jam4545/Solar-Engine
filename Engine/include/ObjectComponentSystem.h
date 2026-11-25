@@ -2,6 +2,8 @@
 #include <memory>
 namespace Solar {
 
+	class GameObject;
+
 	class ObjectComponentSystem {
 	private:
 
@@ -12,11 +14,7 @@ namespace Solar {
 		~ObjectComponentSystem();
 
 		void Init();
-
-		template<typename T>
-		inline void InitComponent(T newComponent) {
-
-		}
+		GameObject& CreateGameObject();
 
 		void Update();
 
