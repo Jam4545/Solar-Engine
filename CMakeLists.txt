@@ -41,7 +41,33 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(SDL3_image)
 
-############################################# ADD ENGINE LIBRARY AND GAME .EXE
+# ImGui
+FetchContent_Declare(
+	ImGui
+	GIT_REPOSITORY https://github.com/ocornut/imgui.git
+	GIT_TAG v1.93.1
+	GIT_SHALLOW TRUE
+	
+)
+FetchContent_MakeAvailable(ImGui)
+
+add_library(ImGui STATIC
+	imgui.cpp
+	imgui_demo.cpp
+	imgui_draw.cpp
+	imgui_tables.cpp
+	imgui_widgets.cpp
+	backends/imgui_impl_sdl3.cpp
+	backends/imgui_impl_sdlrenderer3.cpp
+)
+
+target_include_directories( ImGui PUBLIC 
+	${ImGui_SOURCE_DIR}
+	${ImGui_SOURCE_DIR}/backends
+)
+
+target_link_libraries(ImGui PUBLIC SDL3::SDL3)
+########################################### ADD ENGINE LIBRARY AND GAME .EXE
 # Define the engine as a library
 add_library(Engine STATIC 
 	Engine/src/Engine.cpp
@@ -52,11 +78,11 @@ add_library(Engine STATIC
 )
 target_include_directories(Engine PUBLIC Engine/include)
 target_compile_features(Engine PUBLIC cxx_std_20)
-target_link_libraries(Engine PRIVATE SDL3::SDL3 SDL3_image::SDL3_image)
+target_link_libraries(Engine PRIVATE SDL3::SDL3 SDL3_image::SDL3_image ImGui)
 
 # Define DemoGame as a library
 add_library(DemoGame STATIC DemoGame/src/DemoGame.cpp)
-target_include_directories(DemoGame PUBLIC DemoGame/include)
+target_include_directories(DemoGame PUBLIC DemoGame/include imgui)
 target_link_libraries(DemoGame PUBLIC Engine)
 
 # Define CoreGame as an executable

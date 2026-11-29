@@ -1,5 +1,6 @@
 #include "Component.h"
 #include "Renderer.h"
+#include "GameObject.h"
 
 namespace Solar {
 
@@ -11,7 +12,8 @@ namespace Solar {
 	}
 
 	void RenderComponent::Update() {
-		Rect testRect = Rect(30, 30, 600, 300);
+		auto transform = parentObject->GetComponent<Transform>();
+		Rect testRect = Rect(transform->translation.x, transform->translation.y, transform->scale.x, transform->scale.y);
 		renderer->RenderSprite(testRect, Colour(1, 1, 1, 1), "Resources/cat.png");
 	}
 }

@@ -15,18 +15,17 @@ namespace Solar {
 		virtual void Init() = 0;
 		virtual void Update() = 0;
 
-	private:
+	protected:
 		GameObject* parentObject;
 	};
 
 	// TRANSFORM COMPONENT //
 
 	class Transform : public Solar::Component {
-	private:
-		float2 translation = { 0.f,0.f };
-		float2 scale = { 1.f, 1.f };
-		float rotation = 0.f;
 	public:
+		float2 translation = { 0.f,0.f };	// Location in pixels
+		float2 scale = { 100.f, 100.f }; // Size in pixels
+		float rotation = 0.f;
 
 		Transform(GameObject* _parentObject) : Component( _parentObject ) {}
 		void Init() {};
