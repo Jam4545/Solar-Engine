@@ -43,30 +43,26 @@ FetchContent_MakeAvailable(SDL3_image)
 
 # ImGui
 FetchContent_Declare(
-	ImGui
+	imgui
 	GIT_REPOSITORY https://github.com/ocornut/imgui.git
-	GIT_TAG v1.93.1
+	GIT_TAG v1.93.1-docking
 	GIT_SHALLOW TRUE
 	
 )
-FetchContent_MakeAvailable(ImGui)
+FetchContent_MakeAvailable(imgui)
 
-add_library(ImGui STATIC
-	imgui.cpp
-	imgui_demo.cpp
-	imgui_draw.cpp
-	imgui_tables.cpp
-	imgui_widgets.cpp
-	backends/imgui_impl_sdl3.cpp
-	backends/imgui_impl_sdlrenderer3.cpp
+add_library(imgui STATIC
+	${imgui_SOURCE_DIR}/imgui.cpp
+    ${imgui_SOURCE_DIR}/imgui_draw.cpp
+    ${imgui_SOURCE_DIR}/imgui_tables.cpp
+    ${imgui_SOURCE_DIR}/imgui_widgets.cpp
+	${imgui_SOURCE_DIR}/imgui_demo.cpp
+    ${imgui_SOURCE_DIR}/backends/imgui_impl_sdl3.cpp
+    ${imgui_SOURCE_DIR}/backends/imgui_impl_sdlgpu3.cpp
 )
+target_include_directories(imgui PUBLIC ${imgui_SOURCE_DIR})
+target_link_libraries(imgui PUBLIC SDL3::SDL3)
 
-target_include_directories( ImGui PUBLIC 
-	${ImGui_SOURCE_DIR}
-	${ImGui_SOURCE_DIR}/backends
-)
-
-target_link_libraries(ImGui PUBLIC SDL3::SDL3)
 ########################################### ADD ENGINE LIBRARY AND GAME .EXE
 # Define the engine as a library
 add_library(Engine STATIC 
@@ -76,13 +72,14 @@ add_library(Engine STATIC
 	Engine/src/Component.cpp
 	Engine/src/GameObject.cpp
 )
-target_include_directories(Engine PUBLIC Engine/include)
+
+target_include_directories(Engine PUBLIC Engine/include ${imgui_SOURCE_DIR} ${imgui_SOURCE_DIR}/backends)
 target_compile_features(Engine PUBLIC cxx_std_20)
-target_link_libraries(Engine PRIVATE SDL3::SDL3 SDL3_image::SDL3_image ImGui)
+target_link_libraries(Engine PRIVATE SDL3::SDL3 SDL3_image::SDL3_image imgui)
 
 # Define DemoGame as a library
 add_library(DemoGame STATIC DemoGame/src/DemoGame.cpp)
-target_include_directories(DemoGame PUBLIC DemoGame/include imgui)
+target_include_directories(DemoGame PUBLIC DemoGame/include)
 target_link_libraries(DemoGame PUBLIC Engine)
 
 # Define CoreGame as an executable
@@ -102,6 +99,8 @@ foreach(app IN ITEMS DemoGame)
                 $<TARGET_FILE:SDL3::SDL3> $<TARGET_FILE_DIR:${app}>
             COMMAND ${CMAKE_COMMAND} -E copy_if_different
                 $<TARGET_FILE:SDL3_image::SDL3_image> $<TARGET_FILE_DIR:${app}>
+				COMMAND ${CMAKE_COMMAND} -E copy_if_different
+                $<TARGET_FILE:imgui> $<TARGET_FILE_DIR:${app}>
             VERBATIM
         )
     endif()

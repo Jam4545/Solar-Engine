@@ -1,5 +1,4 @@
 #include "Engine.h"
-#include "Engine.h"
 #include "Renderer.h"
 #include "GameObject.h"
 #include "Component.h"
@@ -11,6 +10,10 @@
 #include <memory>
 #include <vector>
 #include <iostream>
+
+#include "imgui.h"
+#include "imgui_impl_sdl3.h"
+#include "imgui_impl_sdlgpu3.h"
 
 namespace Solar {
 
@@ -48,6 +51,12 @@ namespace Solar {
 			if(impl->renderer->BeginFrame()) break; // Call render, if it returns 1, SDL_EVENT_QUIT was called, so finish the game loop
 
 			impl->objectComponentSystem->Update(); // Update all game objects (including render at the moment, might change later)
+
+			ImGui::Begin("Hello");
+
+			ImGui::Text("I am text");
+
+			ImGui::End();
 
 			impl->renderer->EndFrame();
 		};
