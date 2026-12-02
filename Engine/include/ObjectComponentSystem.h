@@ -17,6 +17,5 @@ namespace Solar {
 		GameObject& CreateGameObject();
 
 		void Update();
-
 	};
 }

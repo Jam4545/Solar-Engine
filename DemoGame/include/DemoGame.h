@@ -8,6 +8,5 @@ namespace Demo {
 		void Update(Solar::Engine& engine);
 		void Render(Solar::Engine& engine);
 	private:
-
 	};
 }

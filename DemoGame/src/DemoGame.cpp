@@ -23,6 +23,6 @@ void Demo::DemoGame::Update(Solar::Engine& engine)
 void Demo::DemoGame::Render(Solar::Engine& engine)
 {
 	ImGui::Begin("ImGuiWindow");
-	ImGui::Text("Hello!");
+	ImGui::ShowDemoWindow();
 	ImGui::End();
 }

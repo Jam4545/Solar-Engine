@@ -52,11 +52,7 @@ namespace Solar {
 
 			impl->objectComponentSystem->Update(); // Update all game objects (including render at the moment, might change later)
 
-			ImGui::Begin("Hello");
-
-			ImGui::Text("I am text");
-
-			ImGui::End();
+			application.Render(*this);
 
 			impl->renderer->EndFrame();
 		};
