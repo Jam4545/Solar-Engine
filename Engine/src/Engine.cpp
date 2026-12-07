@@ -66,6 +66,7 @@ namespace Solar {
 	{
 		return *impl->renderer.get();
 	}
+
 	ObjectComponentSystem& Solar::Engine::GetOCS()
 	{
 		return *impl->objectComponentSystem.get();
