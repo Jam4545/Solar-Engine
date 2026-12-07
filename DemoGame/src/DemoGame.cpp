@@ -24,10 +24,10 @@ void Demo::DemoGame::Render(Solar::Engine& engine)
 {
 	ImGui::Begin("ImGuiWindow");
 
-	auto& transformables = engine.GetOCS().FindObjectsWithComponent<Solar::Transform>();
-	for (int i = 0; i < transformables.size(); i++) {
-		auto* transform = transformables[i].GetComponent<Solar::Transform>();
-		ImGui::SliderFloat2(std::to_string(i).c_str(), &transform->translation.x, 0, 1000);
-	}
+	//auto& transformables = engine.GetOCS().FindObjectsWithComponent<Solar::Transform>();
+	//for (int i = 0; i < transformables.size(); i++) {
+	//	auto transform = transformables[i].GetComponent<Solar::Transform>();
+	//	ImGui::SliderFloat2(std::to_string(i).c_str(), &transform->translation.x, 0, 1000);
+	//}
 	ImGui::End();
 }

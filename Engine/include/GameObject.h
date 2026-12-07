@@ -30,7 +30,7 @@ namespace Solar {
 			}
 			return nullptr; 
 		}
-
+		
 		std::vector<std::unique_ptr<Component>>& GetComponents() { return components; };
 
 	private:
