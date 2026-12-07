@@ -3,6 +3,7 @@
 #include <string>
 
 #include "SolarTypes.h"
+#include "ObjectComponentSystem.h"
 
 namespace Solar {
 

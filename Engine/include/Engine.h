@@ -2,18 +2,9 @@
 #include <memory>
 
 namespace Solar {
-
-	class Engine;
 	class Renderer;
 	class ObjectComponentSystem;
-
-	class BaseApplication {
-	public:
-		virtual void Begin(Engine& engine) = 0;
-		virtual void Update(Engine& engine) = 0;
-		virtual void Render(Engine& engine) = 0;
-	};
-
+	class BaseApplication;
 
 
 	class Engine {

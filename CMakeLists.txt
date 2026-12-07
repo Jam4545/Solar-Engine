@@ -67,7 +67,7 @@ target_link_libraries(imgui PUBLIC SDL3::SDL3)
 FetchContent_Declare(
 	EnTT
 	GIT_REPOSITORY https://github.com/skypjack/entt.git
-	GIT_TAG v4.0.0
+	GIT_TAG v3.16.0
 )
 
 set(ENTT_INSTALL TRUE)
@@ -78,6 +78,7 @@ FetchContent_MakeAvailable(EnTT)
 # Define the engine as a library
 add_library(Engine STATIC 
 	Engine/src/Engine.cpp
+	Engine/src/BaseApplication.cpp
 	Engine/src/Renderer.cpp
 	Engine/src/ObjectComponentSystem.cpp
 	Engine/src/Component.cpp

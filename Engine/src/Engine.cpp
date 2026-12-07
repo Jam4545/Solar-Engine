@@ -3,6 +3,7 @@
 #include "GameObject.h"
 #include "Component.h"
 #include "ObjectComponentSystem.h"
+#include "BaseApplication.h"
 
 #include <SDL3/SDL.h>
 #include <SDL3_image/SDL_image.h>

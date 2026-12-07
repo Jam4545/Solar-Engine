@@ -2,10 +2,12 @@
 #include <memory>
 #include <vector>
 
+namespace entt {
+	enum class entity : std::uint32_t;
+}
+
 namespace Solar {
-
 	class GameObject;
-
 
 	class ObjectComponentSystem {
 	private:
@@ -17,9 +19,9 @@ namespace Solar {
 		~ObjectComponentSystem();
 
 		void Init();
-		GameObject& CreateGameObject();
-		int GetNumObjects();
-		template<typename Comp> std::vector<GameObject>& FindObjectsWithComponent(); // Returns a vector of all objects with the given component, returns null if none are found
+		entt::entity CreateGameObject();
+		template<typename Comp, class... Args> void AddComponent(entt::entity ent, Args&&... args);
+		//template<typename Comp> std::vector<GameObject>& FindObjectsWithComponent(); // Returns a vector of all objects with the given component, returns null if none are found
 
 		void Update();
 	};

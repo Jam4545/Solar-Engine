@@ -8,49 +8,32 @@
 namespace Solar {
 
 	struct ObjectComponentSystem::Impl {
-		std::vector<GameObject> gameObjects;
+		entt::registry registry;
 	};
 
-	ObjectComponentSystem::ObjectComponentSystem() { }
+	ObjectComponentSystem::ObjectComponentSystem() = default;
 
-	ObjectComponentSystem::~ObjectComponentSystem() { }
+	ObjectComponentSystem::~ObjectComponentSystem() = default;
 
 	void ObjectComponentSystem::Init() {
 		impl = std::make_unique<Impl>();
 	}
 
-	GameObject& ObjectComponentSystem::CreateGameObject() { // Creates and returns a reference to a new game object
-		impl->gameObjects.push_back(GameObject());
-		return impl->gameObjects[impl->gameObjects.size() - 1];
-	}
-
-	int ObjectComponentSystem::GetNumObjects()
+	entt::entity ObjectComponentSystem::CreateGameObject()
 	{
-		return impl->gameObjects.size();
-	}
-
-	template<class Comp> std::vector<GameObject>& ObjectComponentSystem::FindObjectsWithComponent()
-	{
-		std::vector<GameObject> result;
-		for(int i = 0; i < impl->gameObjects.size(); i++)
-		{
-			auto component = impl->gameObjects[i].GetComponent<Comp>();
-			if (component) {
-				result.push_back(impl->gameObjects[i]);
-			}
-		}
-
-		return result;
+		auto object = impl->registry.create();
+		return object;
 	};
 
-	template std::vector<GameObject>& ObjectComponentSystem::FindObjectsWithComponent<Solar::Component>();
+	template<class Comp, class... Args> void ObjectComponentSystem::AddComponent(entt::entity ent, Args&&... args)
+	{
+		auto comp = impl->registry.emplace<Comp>(ent, std::forward<Args>(args)...);
+	}
+
+	template void ObjectComponentSystem::AddComponent<Solar::Transform>(entt::entity ent);
 
 	void ObjectComponentSystem::Update()
 	{
-		for (auto& object : impl->gameObjects) {
-			for (auto& component : object.GetComponents()) {
-				component.get()->Update();
-			}
-		}
-	}
+
+	};
 }
