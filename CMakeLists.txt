@@ -63,6 +63,17 @@ add_library(imgui STATIC
 target_include_directories(imgui PUBLIC ${imgui_SOURCE_DIR})
 target_link_libraries(imgui PUBLIC SDL3::SDL3)
 
+#EnTT
+FetchContent_Declare(
+	EnTT
+	GIT_REPOSITORY https://github.com/skypjack/entt.git
+	GIT_TAG v4.0.0
+)
+
+set(ENTT_INSTALL TRUE)
+set(ENTT_INCLUDE_HEADERS TRUE)
+
+FetchContent_MakeAvailable(EnTT)
 ########################################### ADD ENGINE LIBRARY AND GAME .EXE
 # Define the engine as a library
 add_library(Engine STATIC 
@@ -75,7 +86,7 @@ add_library(Engine STATIC
 
 target_include_directories(Engine PUBLIC Engine/include ${imgui_SOURCE_DIR} ${imgui_SOURCE_DIR}/backends)
 target_compile_features(Engine PUBLIC cxx_std_20)
-target_link_libraries(Engine PRIVATE SDL3::SDL3 SDL3_image::SDL3_image imgui)
+target_link_libraries(Engine PRIVATE SDL3::SDL3 SDL3_image::SDL3_image imgui EnTT::EnTT)
 
 # Define DemoGame as a library
 add_library(DemoGame STATIC DemoGame/src/DemoGame.cpp)

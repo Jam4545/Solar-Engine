@@ -3,6 +3,7 @@
 #include "GameObject.h"
 
 #include <vector>
+#include <entt/entt.hpp>
 
 namespace Solar {
 
