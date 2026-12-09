@@ -94,6 +94,11 @@ namespace Solar {
 		return 0;
 	}
 
+	int Renderer::Update() {
+
+		return 0;
+	}
+
 	int Renderer::EndFrame()
 	{
 

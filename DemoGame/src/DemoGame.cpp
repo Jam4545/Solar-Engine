@@ -11,7 +11,7 @@ void Demo::DemoGame::Begin(Solar::Engine& engine)
 	auto testObj = OCS.CreateGameObject();
 	OCS.AddComponent<Solar::Transform>(testObj);
 
-	//OCS.AddComponent<Solar::RenderComponent>(testObj, engine.GetRenderer());
+	OCS.AddComponent<Solar::RenderComponent>(testObj, engine.GetRenderer());
 }
 
 void Demo::DemoGame::Update(Solar::Engine& engine)

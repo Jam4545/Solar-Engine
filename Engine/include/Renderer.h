@@ -13,6 +13,7 @@ namespace Solar {
 
 		int BeginFrame();
 		int RenderSprite(Rect rect, Colour col, const char* texFilePath);
+		int Update();
 		int EndFrame();
 
 	private:

@@ -5,19 +5,22 @@
 #include "SolarTypes.h"
 #include "ObjectComponentSystem.h"
 
+
+namespace entt {
+	enum class entity : std::uint32_t;
+}
+
 namespace Solar {
-
 	// BASE COMPONENT //
-	class GameObject;
-
 	class Component {
 	public:
-		Component(GameObject* _parentObject) : parentObject(_parentObject) {}
-		virtual void Init() = 0;
+		Component(entt::entity);
+		~Component();
 		virtual void Update() = 0;
 
 	protected:
-		GameObject* parentObject;
+		struct Impl;
+		std::unique_ptr<Impl> impl;
 	};
 
 	// TRANSFORM COMPONENT //
@@ -28,8 +31,7 @@ namespace Solar {
 		float2 scale = { 100.f, 100.f }; // Size in pixels
 		float rotation = 0.f;
 
-		Transform(GameObject* _parentObject) : Component( _parentObject ) {}
-		void Init() {};
+		Transform(entt::entity _parentObject);
 		void Update() {};
 	};
 
@@ -42,8 +44,7 @@ namespace Solar {
 		std::string tex; //File path to texture
 		std::shared_ptr<Renderer> renderer;
 	public:
-		RenderComponent(GameObject* _parentObject, Renderer& _renderer);
-		void Init();
+		RenderComponent(entt::entity _parentObject, Renderer& _renderer);
 		void Update();
 	};
 }

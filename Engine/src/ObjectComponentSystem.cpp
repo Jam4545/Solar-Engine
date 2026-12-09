@@ -1,6 +1,7 @@
 #include "ObjectComponentSystem.h"
 #include "Component.h"
 #include "GameObject.h"
+#include "Engine.h"
 
 #include <vector>
 #include <entt/entt.hpp>
@@ -27,10 +28,10 @@ namespace Solar {
 
 	template<class Comp, class... Args> void ObjectComponentSystem::AddComponent(entt::entity ent, Args&&... args)
 	{
-		auto comp = impl->registry.emplace<Comp>(ent, std::forward<Args>(args)...);
+		impl->registry.emplace<Comp>(ent, ent, std::forward<Args>(args)...);
 	}
-
 	template void ObjectComponentSystem::AddComponent<Solar::Transform>(entt::entity ent);
+	template void ObjectComponentSystem::AddComponent<Solar::RenderComponent>(entt::entity ent, Renderer& render);
 
 	void ObjectComponentSystem::Update()
 	{
