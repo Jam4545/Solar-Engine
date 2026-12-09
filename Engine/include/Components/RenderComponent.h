@@ -12,10 +12,9 @@ namespace Solar {
 
 	// RENDER COMPONENT //
 	struct RenderComponent : public Component {
-		private:
+			RenderComponent(Renderer& _renderer);
+
 			std::string tex; //File path to texture
 			Renderer& renderer;
-		public:
-			RenderComponent(Renderer& _renderer) :  renderer(_renderer) {};
 	};
 }

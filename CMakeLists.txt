@@ -81,10 +81,15 @@ add_library(Engine STATIC
 	Engine/src/BaseApplication.cpp
 	Engine/src/Renderer.cpp
 	Engine/src/ObjectComponentSystem.cpp
-	Engine/src/Components/Component.cpp
 	Engine/src/GameObject.cpp
 	Engine/src/Scene.cpp
 	Engine/src/System.cpp
+
+	Engine/src/Components/Component.cpp
+	Engine/src/Components/TransformComponent.cpp
+	Engine/src/Components/RenderComponent.cpp
+
+	Engine/src/Systems/RenderSystem.cpp
 )
 
 target_include_directories(Engine PUBLIC Engine/include  ${imgui_SOURCE_DIR} ${imgui_SOURCE_DIR}/backends ${EnTT_SOURCE_DIR}/single_include)

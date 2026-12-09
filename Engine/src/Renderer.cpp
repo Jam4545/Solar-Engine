@@ -80,7 +80,6 @@ namespace Solar {
 	int Renderer::RenderSprite(Rect rect, Colour col, const char* texFilePath)
 	{
 		SDL_Texture* texture = IMG_LoadTexture(impl->renderer.get(), texFilePath);
-
 		SDL_Vertex vertices[4] = {
 			{{rect.x, rect.y}, {col.r, col.g, col.b, col.a}, {0.f,0.f}}, // Top-left
 			{{rect.x + rect.width, rect.y}, {col.r, col.g, col.b, col.a}, {1.f,0.f}}, // Top-right

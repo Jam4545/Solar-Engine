@@ -22,7 +22,7 @@ void Demo::DemoGame::Begin(Solar::Engine& engine)
 
 void Demo::DemoGame::Update(Solar::Engine& engine)
 {
-
+	currentScene->Update();
 }
 
 void Demo::DemoGame::Render(Solar::Engine& engine)
