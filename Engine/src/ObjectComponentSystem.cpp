@@ -1,5 +1,7 @@
 #include "ObjectComponentSystem.h"
-#include "Component.h"
+#include "Components/Component.h"
+#include "Components/TransformComponent.h"
+#include "Components/RenderComponent.h"
 #include "GameObject.h"
 #include "Engine.h"
 
@@ -8,30 +10,25 @@
 
 namespace Solar {
 
-	struct ObjectComponentSystem::Impl {
-		entt::registry registry;
-	};
-
 	ObjectComponentSystem::ObjectComponentSystem() = default;
 
 	ObjectComponentSystem::~ObjectComponentSystem() = default;
 
 	void ObjectComponentSystem::Init() {
-		impl = std::make_unique<Impl>();
 	}
 
-	entt::entity ObjectComponentSystem::CreateGameObject()
+	entt::entity ObjectComponentSystem::CreateGameObject(entt::registry& reg)
 	{
-		auto object = impl->registry.create();
+		auto object = reg.create();
 		return object;
 	};
 
-	template<class Comp, class... Args> void ObjectComponentSystem::AddComponent(entt::entity ent, Args&&... args)
-	{
-		impl->registry.emplace<Comp>(ent, ent, std::forward<Args>(args)...);
-	}
-	template void ObjectComponentSystem::AddComponent<Solar::Transform>(entt::entity ent);
-	template void ObjectComponentSystem::AddComponent<Solar::RenderComponent>(entt::entity ent, Renderer& render);
+	//template<class Comp, class... Args> void ObjectComponentSystem::AddComponent(entt::entity ent, Args&&... args)
+	//{
+	//	impl->registry.emplace<Comp>(ent, ent, std::forward<Args>(args)...);
+	//}
+	//template void ObjectComponentSystem::AddComponent<Solar::Transform>(entt::entity ent);
+	//template void ObjectComponentSystem::AddComponent<Solar::RenderComponent>(entt::entity ent, Renderer& render);
 
 	void ObjectComponentSystem::Update()
 	{

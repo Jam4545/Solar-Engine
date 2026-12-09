@@ -1,17 +1,23 @@
 #include "Engine.h"
 #include "DemoGame.h"
 #include "GameObject.h"
-#include "Component.h"
 #include "ObjectComponentSystem.h"
 #include "imgui.h"
+#include "Components/TransformComponent.h"
+#include "Components/RenderComponent.h"
+#include "Systems/RenderSystem.h"
 
 void Demo::DemoGame::Begin(Solar::Engine& engine)
 {
+	currentScene = new Solar::Scene();
 	auto& OCS = engine.GetOCS();
-	auto testObj = OCS.CreateGameObject();
-	OCS.AddComponent<Solar::Transform>(testObj);
+	auto testObj = OCS.CreateGameObject(currentScene->registry);
 
-	OCS.AddComponent<Solar::RenderComponent>(testObj, engine.GetRenderer());
+	OCS.AddComponent<Solar::Transform>(currentScene->registry, testObj);
+
+	OCS.AddComponent<Solar::RenderComponent>(currentScene->registry, testObj, engine.GetRenderer());
+
+	currentScene->systems.push_back(std::make_unique<Solar::RenderSystem>());
 }
 
 void Demo::DemoGame::Update(Solar::Engine& engine)
