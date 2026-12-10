@@ -12,22 +12,6 @@
 #include <string>
 
 namespace Solar {
-
-	struct SDLWindowDeleter {
-		void operator()(SDL_Window* window) { SDL_DestroyWindow(window); };
-	};
-	struct SDLRendererDeleter {
-		void operator()(SDL_Renderer* renderer) { SDL_DestroyRenderer(renderer); };
-	};
-
-	struct Renderer::Impl {
-		std::unique_ptr<SDL_Window, SDLWindowDeleter> window;
-		std::unique_ptr<SDL_Renderer, SDLRendererDeleter> renderer;
-
-		int winSizeX = 800;
-		int winSizeY = 600;
-	};
-
 	Renderer::Renderer() = default;
 	Renderer::~Renderer() = default;
 
@@ -37,18 +21,20 @@ namespace Solar {
 			std::cout << "SDL initialisation failed\n";
 		};
 
-		// Init impl
-		impl = std::make_unique<Impl>();
-		impl->window.reset(SDL_CreateWindow("Solar Engine", impl->winSizeX, impl->winSizeY, SDL_WINDOW_RESIZABLE));
-		impl->renderer.reset(SDL_CreateRenderer(impl->window.get(), nullptr));
+		// Init renderer and window
+		window = std::make_unique<SDL_Window>();
+		renderer = std::make_unique<SDL_Renderer>();
+
+		window.reset(SDL_CreateWindow("Solar Engine", winSizeX, winSizeY, SDL_WINDOW_RESIZABLE));
+		renderer.reset(SDL_CreateRenderer(window.get(), "SDLRenderer"));
 
 		// Setup Dear ImGui context
 		IMGUI_CHECKVERSION();
 		ImGui::CreateContext();
 
 		// Setup Platform/Renderer backends
-		ImGui_ImplSDL3_InitForSDLRenderer(impl->window.get(), impl->renderer.get());
-		ImGui_ImplSDLRenderer3_Init(impl->renderer.get());
+		ImGui_ImplSDL3_InitForSDLRenderer(window.get(), renderer.get());
+		ImGui_ImplSDLRenderer3_Init(renderer.get());
 	}
 
 	int Renderer::BeginFrame()
@@ -70,8 +56,8 @@ namespace Solar {
 		ImGui_ImplSDLRenderer3_NewFrame();
 		ImGui_ImplSDL3_NewFrame();
 		ImGui::NewFrame();
-		SDL_SetRenderDrawColor(impl->renderer.get(), 255, 223, 186, 255);
-		SDL_RenderClear(impl->renderer.get());
+		SDL_SetRenderDrawColor(renderer.get(), 255, 223, 186, 255);
+		SDL_RenderClear(renderer.get());
 
 
 		return 0;
@@ -79,7 +65,7 @@ namespace Solar {
 
 	int Renderer::RenderSprite(Rect rect, Colour col, const char* texFilePath)
 	{
-		SDL_Texture* texture = IMG_LoadTexture(impl->renderer.get(), texFilePath);
+		SDL_Texture* texture = IMG_LoadTexture(renderer.get(), texFilePath);
 		SDL_Vertex vertices[4] = {
 			{{rect.x, rect.y}, {col.r, col.g, col.b, col.a}, {0.f,0.f}}, // Top-left
 			{{rect.x + rect.width, rect.y}, {col.r, col.g, col.b, col.a}, {1.f,0.f}}, // Top-right
@@ -88,7 +74,9 @@ namespace Solar {
 		};
 		int indices[] = { 0,1,2,0,2,3 };
 
-		SDL_RenderGeometry(impl->renderer.get(), texture, vertices, 4, indices, 6);
+		SDL_RenderGeometry(renderer.get(), texture, vertices, 4, indices, 6);
+
+
 
 		return 0;
 	}
@@ -104,10 +92,10 @@ namespace Solar {
 		ImGui::Render();
 
 		ImGuiIO& io = ImGui::GetIO();
-		SDL_SetRenderScale(impl->renderer.get(), io.DisplayFramebufferScale.x, io.DisplayFramebufferScale.y);
+		SDL_SetRenderScale(renderer.get(), io.DisplayFramebufferScale.x, io.DisplayFramebufferScale.y);
 
-		ImGui_ImplSDLRenderer3_RenderDrawData(ImGui::GetDrawData(), impl->renderer.get());
-		SDL_RenderPresent(impl->renderer.get());
+		ImGui_ImplSDLRenderer3_RenderDrawData(ImGui::GetDrawData(), renderer.get());
+		SDL_RenderPresent(renderer.get());
 
 		return 0;
 	}

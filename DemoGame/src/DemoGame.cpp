@@ -13,9 +13,9 @@ void Demo::DemoGame::Begin(Solar::Engine& engine)
 	auto& OCS = engine.GetOCS();
 	auto testObj = OCS.CreateGameObject(currentScene->registry);
 
-	OCS.AddComponent<Solar::Transform>(currentScene->registry, testObj);
+	auto& trans = OCS.AddComponent<Solar::Transform>(currentScene->registry, testObj);
 
-	OCS.AddComponent<Solar::RenderComponent>(currentScene->registry, testObj, engine.GetRenderer());
+	auto& renderComp = OCS.AddComponent<Solar::RenderComponent>(currentScene->registry, testObj, engine.GetRenderer());
 
 	currentScene->systems.push_back(std::make_unique<Solar::RenderSystem>());
 }

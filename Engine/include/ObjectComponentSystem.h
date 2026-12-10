@@ -12,7 +12,7 @@ namespace Solar {
 		void Init();
 		entt::entity CreateGameObject(entt::registry& reg);
 		template<typename Comp, class... Args> 
-		inline void AddComponent(entt::registry& reg, entt::entity ent, Args&&... args) {
+		inline Comp& AddComponent(entt::registry& reg, entt::entity ent, Args&&... args) {
 			reg.emplace<Comp>(ent, std::forward<Args>(args)...);
 		}
 

@@ -5,7 +5,7 @@
 #include <entt/entt.hpp>
 
 namespace Solar {
-	RenderComponent::RenderComponent(Renderer& _renderer) : renderer(_renderer) {
-		tex = "Resources/cat.png"; // Set default texture
+	RenderComponent::RenderComponent(Renderer& _renderer, std::string texFilePath) : renderer(_renderer) {
+		texture = std::make_unique<SDL_Texture>(IMG_LoadTexture(renderer.renderer.get(), "Resources/cat.png")); // Set default texture
 	};
 }
