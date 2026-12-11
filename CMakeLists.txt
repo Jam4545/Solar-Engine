@@ -102,7 +102,7 @@ ${imgui_SOURCE_DIR}/backends
 ${EnTT_SOURCE_DIR}/single_include
 )
 target_compile_features(Engine PUBLIC cxx_std_20)
-target_link_libraries(Engine PRIVATE SDL3::SDL3 SDL3_image::SDL3_image imgui EnTT::EnTT)
+target_link_libraries(Engine PUBLIC SDL3::SDL3 SDL3_image::SDL3_image imgui EnTT::EnTT)
 
 # Define DemoGame as a library
 add_library(DemoGame STATIC DemoGame/src/DemoGame.cpp)

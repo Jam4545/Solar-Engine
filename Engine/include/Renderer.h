@@ -1,5 +1,6 @@
 #pragma once
 #include <SolarTypes.h>
+#include <SDL3/SDL.h>
 #include <memory>
 #include <SDL3/SDL.h>
 
@@ -11,11 +12,13 @@ namespace Solar {
 		~Renderer();
 
 		void Init();
+		void Shutdown();
 
 		int BeginFrame();
 		int RenderSprite(Rect rect, Colour col, SDL_Texture& tex);
 		int Update();
 		int EndFrame();
+
 
 	private:
 		struct SDLWindowDeleter {
