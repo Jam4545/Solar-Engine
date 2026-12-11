@@ -36,4 +36,9 @@ namespace Solar
 		S,
 		D
 	};
+
+	enum class MouseButton {
+		LEFT_BUTTON,
+		RIGHT_BUTTON
+	};
 }

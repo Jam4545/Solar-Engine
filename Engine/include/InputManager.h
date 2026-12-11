@@ -10,6 +10,7 @@ namespace Solar {
 		bool IsKeyPressed(Key key);
 		bool IsKeyReleased(Key key);
 
+		bool IsMouseButtonPressed(MouseButton button);
 	private:
 		bool keyStates[512];
 		bool prevKeyStates[512];

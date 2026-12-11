@@ -20,7 +20,14 @@ namespace Solar {
 		default: return SDL_SCANCODE_UNKNOWN;
 		}
 	}
-
+	
+	//int MouseButtonToSdlButton(MouseButton button) {
+	//	switch (button)
+	//	{
+	//	case MouseButton::LEFT_BUTTON: return SDL_BUTTON_LEFT;
+	//	case MouseButton::RIGHT_BUTTON: return SDL_BUTTON_RIGHT;
+	//	}
+	//}
 	void InputManager::Update() {
 		for (int i = 0; i < SDL_SCANCODE_COUNT; i++)
 		{
@@ -48,6 +55,20 @@ namespace Solar {
 		if (prevKeyStates[KeyToSDLScancode(key)] && !keyStates[KeyToSDLScancode(key)]) {
 			return true;
 		}
+		return false;
+	}
+
+	bool InputManager::IsMouseButtonPressed(MouseButton button) {
+		SDL_Event event;
+		SDL_PollEvent(&event);
+
+		switch (button)
+		{
+		case MouseButton::LEFT_BUTTON: {
+
+			} break;
+		}
+
 		return false;
 	}
 }
