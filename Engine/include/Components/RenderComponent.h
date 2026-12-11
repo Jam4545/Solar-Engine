@@ -8,6 +8,7 @@
 #include "SolarTypes.h"
 #include "ObjectComponentSystem.h"
 #include "Renderer.h"
+
 #include <iostream>
 
 namespace Solar {

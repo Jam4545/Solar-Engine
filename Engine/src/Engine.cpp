@@ -1,7 +1,9 @@
 #include "Engine.h"
+#include "Engine.h"
 #include "Renderer.h"
 #include "ObjectComponentSystem.h"
 #include "BaseApplication.h"
+#include "InputManager.h"
 
 #include <SDL3/SDL.h>
 #include <SDL3_image/SDL_image.h>
@@ -19,6 +21,7 @@ namespace Solar {
 	struct Engine::Impl {
 		std::shared_ptr<Renderer> renderer;
 		std::unique_ptr<ObjectComponentSystem> objectComponentSystem;
+		std::unique_ptr<InputManager> inputManager;
 	};
 
 
@@ -34,6 +37,8 @@ namespace Solar {
 
 		impl->objectComponentSystem = std::make_unique<ObjectComponentSystem>();
 		impl->objectComponentSystem->Init();
+
+		impl->inputManager = std::make_unique<InputManager>();
 	}
 
 	int Engine::Run(BaseApplication& application)
@@ -43,6 +48,7 @@ namespace Solar {
 		// Run the game
 		while (true) {
 			// Handle input
+			impl->inputManager->Update();
 			application.HandleInput(*this);
 
 			// Update
@@ -70,5 +76,10 @@ namespace Solar {
 	ObjectComponentSystem& Solar::Engine::GetOCS()
 	{
 		return *impl->objectComponentSystem.get();
+	}
+
+	InputManager& Solar::Engine::GetInputManager()
+	{
+		return *impl->inputManager.get();
 	}
 }

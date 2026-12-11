@@ -1,12 +1,18 @@
 #include "DemoScene.h"
-#include "Scene.cpp"
 
-DemoScene::Init() {
-	impl->systems.push_back(std::make_unique<Solar::RenderSystem>())
+void DemoScene::Init() {
+	systems.push_back(std::make_unique<Solar::RenderSystem>());
 }
 
-DemoScene::Update() {
+void DemoScene::Update() {
 
 	Scene::Update();
+}
 
+void DemoScene::Render() {
+	Scene::Render();
+}
+
+void DemoScene::ImGuiRender() {
+	Scene::ImGuiRender();
 }

@@ -1,10 +1,9 @@
-#include "Engine.h"
 #include "DemoGame.h"
-#include "ObjectComponentSystem.h"
-#include "imgui.h"
-#include "Components/TransformComponent.h"
-#include "Components/RenderComponent.h"
-#include "Systems/RenderSystem.h"
+
+#include "Solar.h"
+
+#include "Components/PlayerInputComponent.h"
+#include "Systems/PlayerInputSystem.h"
 
 void Demo::DemoGame::Begin(Solar::Engine& engine)
 {
@@ -17,8 +16,10 @@ void Demo::DemoGame::Begin(Solar::Engine& engine)
 	trans.scale = { 200.f, 200.f };
 	
 	OCS.AddComponent<Solar::RenderComponent>(currentScene->registry, testObj, engine.GetRenderer(), "Resources/cat.png");
+	OCS.AddComponent<PlayerInputComponent>(currentScene->registry, testObj);
 
 	currentScene->systems.push_back(std::make_unique<Solar::RenderSystem>());
+	currentScene->systems.push_back(std::make_unique<PlayerInputSystem>(engine.GetInputManager()));
 }
 
 void Demo::DemoGame::HandleInput(Solar::Engine& engine)

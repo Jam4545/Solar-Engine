@@ -23,4 +23,17 @@ namespace Solar
 	struct float3 {
 		float x, y, z;
 	};
+
+	enum class Key {
+		ESCAPE,
+		SPACE,
+		UP,
+		DOWN,
+		LEFT,
+		RIGHT,
+		W,
+		A,
+		S,
+		D
+	};
 }

@@ -79,13 +79,15 @@ FetchContent_MakeAvailable(EnTT)
 add_library(Engine STATIC 
 	Engine/src/Engine.cpp
 	Engine/src/BaseApplication.cpp
+
 	Engine/src/Renderer.cpp
 	Engine/src/ObjectComponentSystem.cpp
-	Engine/src/Scene.cpp
-	Engine/src/System.cpp
+	Engine/src/InputManager.cpp
 
+	Engine/src/Scene.cpp
 	Engine/src/Components/Component.cpp
 
+	Engine/src/System.cpp
 	Engine/src/Systems/RenderSystem.cpp
 )
 
@@ -102,7 +104,12 @@ target_compile_features(Engine PUBLIC cxx_std_20)
 target_link_libraries(Engine PUBLIC SDL3::SDL3 SDL3_image::SDL3_image imgui EnTT::EnTT)
 
 # Define DemoGame as a library
-add_library(DemoGame STATIC DemoGame/src/DemoGame.cpp)
+add_library(DemoGame STATIC 
+	DemoGame/src/DemoGame.cpp
+	DemoGame/src/DemoScene.cpp
+
+	DemoGame/src/Systems/PlayerInputSystem.cpp
+)
 target_include_directories(DemoGame PUBLIC DemoGame/include)
 target_link_libraries(DemoGame PUBLIC Engine)
 

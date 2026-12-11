@@ -5,7 +5,7 @@ namespace Solar {
 	class Renderer;
 	class ObjectComponentSystem;
 	class BaseApplication;
-
+	class InputManager;
 
 	class Engine {
 	public:
@@ -17,6 +17,8 @@ namespace Solar {
 
 		Renderer& GetRenderer();
 		ObjectComponentSystem& GetOCS();
+		InputManager& GetInputManager();
+
 	private:
 		struct Impl;
 		std::unique_ptr<Impl> impl;
