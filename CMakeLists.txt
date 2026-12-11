@@ -83,6 +83,7 @@ add_library(Engine STATIC
 	Engine/src/Renderer.cpp
 	Engine/src/ObjectComponentSystem.cpp
 	Engine/src/InputManager.cpp
+	Engine/src/TimeManager.cpp
 
 	Engine/src/Scene.cpp
 	Engine/src/Components/Component.cpp
