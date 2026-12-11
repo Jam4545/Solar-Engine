@@ -86,8 +86,6 @@ add_library(Engine STATIC
 	Engine/src/System.cpp
 
 	Engine/src/Components/Component.cpp
-	Engine/src/Components/TransformComponent.cpp
-	Engine/src/Components/RenderComponent.cpp
 
 	Engine/src/Systems/RenderSystem.cpp
 )

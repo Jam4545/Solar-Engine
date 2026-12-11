@@ -16,8 +16,11 @@ namespace Solar {
 
 		void InitApplication(Engine& engine);
 		virtual void Begin(Engine& engine) = 0;
-		virtual void Update(Engine& engine) = 0;
-		virtual void Render(Engine& engine) = 0;
+
+		virtual void HandleInput(Engine& engine);
+		virtual void Update(Engine& engine);
+		virtual void Render(Engine& engine);
+		virtual void ImGuiRender(Engine& engine);
 
 		Scene* currentScene;
 	};

@@ -11,8 +11,12 @@ namespace Solar {
 	public:
 		Scene();
 		virtual void Init();
+
+		virtual void HandleInput();
 		virtual void Update();
 		virtual void Render();
+		virtual void ImGuiRender();
+
 		entt::registry registry;
 		std::vector<std::unique_ptr<Solar::BaseSystem>> systems;
 	};

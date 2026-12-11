@@ -6,8 +6,10 @@ namespace Demo {
 	class DemoGame : public Solar::BaseApplication {
 	public:
 		void Begin(Solar::Engine& engine);
+
+		void HandleInput(Solar::Engine& engine);
 		void Update(Solar::Engine& engine);
 		void Render(Solar::Engine& engine);
-	private:
+		void ImGuiRender(Solar::Engine& engine);
 	};
 }

@@ -22,19 +22,27 @@ void Demo::DemoGame::Begin(Solar::Engine& engine)
 	currentScene->systems.push_back(std::make_unique<Solar::RenderSystem>());
 }
 
+void Demo::DemoGame::HandleInput(Solar::Engine& engine)
+{
+	BaseApplication::HandleInput(engine);
+}
+
 void Demo::DemoGame::Update(Solar::Engine& engine)
 {
-	currentScene->Update();
+	BaseApplication::Update(engine);
 }
 
 void Demo::DemoGame::Render(Solar::Engine& engine)
 {
+	BaseApplication::Render(engine);
+}
+
+void Demo::DemoGame::ImGuiRender(Solar::Engine& engine) {
+	BaseApplication::ImGuiRender(engine);
+
 	ImGui::Begin("ImGuiWindow");
 
-	//auto& transformables = engine.GetOCS().FindObjectsWithComponent<Solar::Transform>();
-	//for (int i = 0; i < transformables.size(); i++) {
-	//	auto transform = transformables[i].GetComponent<Solar::Transform>();
-	//	ImGui::SliderFloat2(std::to_string(i).c_str(), &transform->translation.x, 0, 1000);
-	//}
+
 	ImGui::End();
+
 }

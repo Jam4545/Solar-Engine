@@ -43,24 +43,23 @@ namespace Solar {
 
 		// Run the game
 		while (true) {
+			// Handle input
+			application.HandleInput(*this);
 
+			// Update
+			application.Update(*this);
 
 			// Rendering
 			if(impl->renderer->BeginFrame()) break; // Call render, if it returns 1, SDL_EVENT_QUIT was called, so finish the game loop
 
-			impl->objectComponentSystem->Update(); // Update all game objects (including render at the moment, might change later)
-
-			// Updates
-			application.Update(*this);
-			impl->objectComponentSystem->Update();
-
+			// Base render
 			application.Render(*this);
+
+			// ImGui render
+			application.ImGuiRender(*this);
 
 			impl->renderer->EndFrame();
 		};
-
-
-
 		return 0;
 	}
 

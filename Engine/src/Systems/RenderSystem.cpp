@@ -3,15 +3,15 @@
 #include "Components/TransformComponent.h"
 
 namespace Solar {
-	void RenderSystem::Update(entt::registry& reg)
+	void RenderSystem::Render(entt::registry& reg)
 	{
 		auto view = reg.view<RenderComponent, Solar::Transform>();
 
 		for (auto entity : view) {
 			auto& renderComp = view.get<RenderComponent>(entity);
 			auto& transComp = view.get<Solar::Transform>(entity);
-			Rect testRect = Rect(transComp.translation.x, transComp.translation.y, transComp.scale.x, transComp.scale.y);
-			renderComp.renderer.RenderSprite(testRect, Colour(1, 1, 1, 1), *renderComp.texture.get());
+			Rect rect = Rect(transComp.translation.x, transComp.translation.y, transComp.scale.x, transComp.scale.y);
+			renderComp.renderer.RenderSprite(rect, Colour(1, 1, 1, 1), *renderComp.texture.get());
 
 		}
 	}
