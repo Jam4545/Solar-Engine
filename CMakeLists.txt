@@ -92,7 +92,15 @@ add_library(Engine STATIC
 	Engine/src/Systems/RenderSystem.cpp
 )
 
-target_include_directories(Engine PUBLIC Engine/include  ${imgui_SOURCE_DIR} ${imgui_SOURCE_DIR}/backends ${EnTT_SOURCE_DIR}/single_include)
+target_include_directories(Engine PUBLIC Engine/include
+${SDL3_SOURCE_DIR}/include
+${SDL3_image_SOURCE_DIR}/include
+
+${imgui_SOURCE_DIR}
+${imgui_SOURCE_DIR}/backends
+
+${EnTT_SOURCE_DIR}/single_include
+)
 target_compile_features(Engine PUBLIC cxx_std_20)
 target_link_libraries(Engine PRIVATE SDL3::SDL3 SDL3_image::SDL3_image imgui EnTT::EnTT)
 

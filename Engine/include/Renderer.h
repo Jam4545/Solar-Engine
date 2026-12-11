@@ -1,6 +1,7 @@
 #pragma once
 #include <SolarTypes.h>
 #include <memory>
+#include <SDL3/SDL.h>
 
 namespace Solar {
 
@@ -12,12 +13,24 @@ namespace Solar {
 		void Init();
 
 		int BeginFrame();
-		int RenderSprite(Rect rect, Colour col, const char* texFilePath);
+		int RenderSprite(Rect rect, Colour col, SDL_Texture& tex);
 		int Update();
 		int EndFrame();
 
 	private:
-		struct Impl;
-		std::unique_ptr<Impl> impl;
+		struct SDLWindowDeleter {
+			void operator()(SDL_Window* window) { SDL_DestroyWindow(window); };
+		};
+		struct SDLRendererDeleter {
+			void operator()(SDL_Renderer* renderer) { SDL_DestroyRenderer(renderer); };
+		};
+
+		std::unique_ptr<SDL_Window, SDLWindowDeleter> window;
+		std::unique_ptr<SDL_Renderer, SDLRendererDeleter> renderer;
+
+		int winSizeX = 800;
+		int winSizeY = 600;
+
+		friend class RenderComponent;
 	};
 }

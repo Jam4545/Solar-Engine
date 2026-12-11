@@ -23,13 +23,6 @@ namespace Solar {
 		return object;
 	};
 
-	//template<class Comp, class... Args> void ObjectComponentSystem::AddComponent(entt::entity ent, Args&&... args)
-	//{
-	//	impl->registry.emplace<Comp>(ent, ent, std::forward<Args>(args)...);
-	//}
-	//template void ObjectComponentSystem::AddComponent<Solar::Transform>(entt::entity ent);
-	//template void ObjectComponentSystem::AddComponent<Solar::RenderComponent>(entt::entity ent, Renderer& render);
-
 	void ObjectComponentSystem::Update()
 	{
 

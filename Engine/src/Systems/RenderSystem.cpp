@@ -11,7 +11,7 @@ namespace Solar {
 			auto& renderComp = view.get<RenderComponent>(entity);
 			auto& transComp = view.get<Solar::Transform>(entity);
 			Rect testRect = Rect(transComp.translation.x, transComp.translation.y, transComp.scale.x, transComp.scale.y);
-			renderComp.renderer.RenderSprite(testRect, Colour(1, 1, 1, 1), "Resources/cat.png");
+			renderComp.renderer.RenderSprite(testRect, Colour(1, 1, 1, 1), *renderComp.texture.get());
 
 		}
 	}
