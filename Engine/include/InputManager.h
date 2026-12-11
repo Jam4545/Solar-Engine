@@ -7,9 +7,11 @@ namespace Solar {
 		void Update();
 
 		bool IsKeyDown(Key key);
+		bool IsKeyPressed(Key key);
+		bool IsKeyReleased(Key key);
 
 	private:
-		const bool* keyStates;
-		const bool* prevKeyStates;
+		bool keyStates[512];
+		bool prevKeyStates[512];
 	};
 }

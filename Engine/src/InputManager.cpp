@@ -3,7 +3,7 @@
 
 namespace Solar {
 
-	SDL_Scancode KeyToScancode(Key key)
+	SDL_Scancode KeyToSDLScancode(Key key)
 	{
 		switch (key)
 		{
@@ -22,11 +22,32 @@ namespace Solar {
 	}
 
 	void InputManager::Update() {
-		prevKeyStates = keyStates;
-   		keyStates = SDL_GetKeyboardState(NULL);
+		for (int i = 0; i < SDL_SCANCODE_COUNT; i++)
+		{
+			prevKeyStates[i] = keyStates[i];
+		}
+		const bool* SDLKeyStates = SDL_GetKeyboardState(NULL);
+		for (int i = 0; i < SDL_SCANCODE_COUNT; i++)
+		{
+			keyStates[i] = SDLKeyStates[i];
+		}
 	}
 
 	bool InputManager::IsKeyDown(Key key){
-		return keyStates[KeyToScancode(key)];
+		return keyStates[KeyToSDLScancode(key)];
+	}
+
+	bool InputManager::IsKeyPressed(Key key) {
+		if (!prevKeyStates[KeyToSDLScancode(key)] && keyStates[KeyToSDLScancode(key)]) {
+			return true;
+		};
+		return false;
+	}
+
+	bool InputManager::IsKeyReleased(Key key) {
+		if (prevKeyStates[KeyToSDLScancode(key)] && !keyStates[KeyToSDLScancode(key)]) {
+			return true;
+		}
+		return false;
 	}
 }
