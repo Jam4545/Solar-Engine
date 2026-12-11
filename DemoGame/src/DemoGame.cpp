@@ -1,7 +1,5 @@
 #include "DemoGame.h"
 
-#include "Solar.h"
-
 #include "Components/PlayerInputComponent.h"
 #include "Systems/PlayerInputSystem.h"
 
@@ -22,26 +20,28 @@ void Demo::DemoGame::Begin(Solar::Engine& engine)
 	currentScene->systems.push_back(std::make_unique<PlayerInputSystem>(engine.GetInputManager()));
 }
 
-void Demo::DemoGame::HandleInput(Solar::Engine& engine)
+void Demo::DemoGame::HandleInput(Solar::Engine& engine, Solar::TimeManager& time)
 {
-	BaseApplication::HandleInput(engine);
+	BaseApplication::HandleInput(engine, time);
 }
 
-void Demo::DemoGame::Update(Solar::Engine& engine)
+void Demo::DemoGame::Update(Solar::Engine& engine, Solar::TimeManager& time)
 {
-	BaseApplication::Update(engine);
+	BaseApplication::Update(engine, time);
 }
 
-void Demo::DemoGame::Render(Solar::Engine& engine)
+void Demo::DemoGame::Render(Solar::Engine& engine, Solar::TimeManager& time)
 {
-	BaseApplication::Render(engine);
+	BaseApplication::Render(engine, time);
 }
 
-void Demo::DemoGame::ImGuiRender(Solar::Engine& engine) {
-	BaseApplication::ImGuiRender(engine);
+void Demo::DemoGame::ImGuiRender(Solar::Engine& engine, Solar::TimeManager& time) {
+	BaseApplication::ImGuiRender(engine, time);
 
 	ImGui::Begin("ImGuiWindow");
 
+	ImGui::Text(("FPS: " + std::to_string(engine.GetTimeManager().FPS())).c_str());
+	ImGui::Text(("Delta time: " + std::to_string(engine.GetTimeManager().DeltaTime())).c_str());
 
 	ImGui::End();
 

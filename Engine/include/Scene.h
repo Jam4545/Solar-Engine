@@ -2,7 +2,9 @@
 #include <vector>
 #include <memory>
 #include <entt/entt.hpp>
-#include "System.h"
+#include "Systems/System.h"
+#include "Engine.h"
+#include "TimeManager.h"
 
 namespace Solar {
 
@@ -12,10 +14,10 @@ namespace Solar {
 		Scene();
 		virtual void Init();
 
-		virtual void HandleInput();
-		virtual void Update();
-		virtual void Render();
-		virtual void ImGuiRender();
+		virtual void HandleInput(Engine& engine, TimeManager& time);
+		virtual void Update(Engine& engine, TimeManager& time);
+		virtual void Render(Engine& engine, TimeManager& time);
+		virtual void ImGuiRender(Engine& engine, TimeManager& time);
 
 		entt::registry registry;
 		std::vector<std::unique_ptr<Solar::BaseSystem>> systems;

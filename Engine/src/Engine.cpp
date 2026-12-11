@@ -1,9 +1,9 @@
 #include "Engine.h"
-#include "Engine.h"
 #include "Renderer.h"
 #include "ObjectComponentSystem.h"
 #include "BaseApplication.h"
 #include "InputManager.h"
+#include "TimeManager.h"
 
 #include <SDL3/SDL.h>
 #include <SDL3_image/SDL_image.h>
@@ -22,6 +22,7 @@ namespace Solar {
 		std::shared_ptr<Renderer> renderer;
 		std::unique_ptr<ObjectComponentSystem> objectComponentSystem;
 		std::unique_ptr<InputManager> inputManager;
+		std::unique_ptr<TimeManager> timeManager;
 	};
 
 
@@ -39,6 +40,8 @@ namespace Solar {
 		impl->objectComponentSystem->Init();
 
 		impl->inputManager = std::make_unique<InputManager>();
+
+		impl->timeManager = std::make_unique<TimeManager>();
 	}
 
 	int Engine::Run(BaseApplication& application)
@@ -47,21 +50,24 @@ namespace Solar {
 
 		// Run the game
 		while (true) {
+			// Update time
+			impl->timeManager->Update();
+
 			// Handle input
 			impl->inputManager->Update();
-			application.HandleInput(*this);
+			application.HandleInput(*this, *impl->timeManager.get());
 
 			// Update
-			application.Update(*this);
+			application.Update(*this, *impl->timeManager.get());
 
 			// Rendering
 			if(impl->renderer->BeginFrame()) break; // Call render, if it returns 1, SDL_EVENT_QUIT was called, so finish the game loop
 
 			// Base render
-			application.Render(*this);
+			application.Render(*this, *impl->timeManager.get());
 
 			// ImGui render
-			application.ImGuiRender(*this);
+			application.ImGuiRender(*this, *impl->timeManager.get());
 
 			impl->renderer->EndFrame();
 		};
@@ -81,5 +87,10 @@ namespace Solar {
 	InputManager& Solar::Engine::GetInputManager()
 	{
 		return *impl->inputManager.get();
+	}
+
+	TimeManager& Solar::Engine::GetTimeManager()
+	{
+		return *impl->timeManager.get();
 	}
 }

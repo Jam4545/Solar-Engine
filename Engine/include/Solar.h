@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Engine.h"
-#include "System.h"
+
 #include "BaseApplication.h"
 #include "Scene.h"
 #include "SolarTypes.h"
@@ -10,9 +10,18 @@
 #include "Components/TransformComponent.h"
 #include "Components/RenderComponent.h"
 
-#include "Systems/RenderSystem.h"
+#include "Renderer.h"
+#include "ObjectComponentSystem.h"
 #include "InputManager.h"
+#include "TimeManager.h"
+
+#include "Systems/System.h"
+#include "Systems/RenderSystem.h"
 
 #include <iostream>
+#include <memory>
+#include <vector>
+#include <string>
+
 #include <entt/entt.hpp>
 #include <imgui.h>

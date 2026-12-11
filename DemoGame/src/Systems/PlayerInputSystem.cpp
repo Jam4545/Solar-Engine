@@ -2,7 +2,7 @@
 
 #include "Components/PlayerInputComponent.h"
 
-void PlayerInputSystem::HandleInput(entt::registry& reg)
+void PlayerInputSystem::HandleInput(entt::registry& reg, Solar::TimeManager& time)
 {
 	auto view = reg.view<Solar::Transform, PlayerInputComponent>();
 
@@ -11,10 +11,10 @@ void PlayerInputSystem::HandleInput(entt::registry& reg)
 		auto& inputComp = reg.get<PlayerInputComponent>(entity);
 
 		if (input.IsKeyDown(inputComp.leftKey)) {
-			transComp.translation.x -= 1.f;
+			transComp.translation.x -= 10.f * time.DeltaTime();
 		}
 		if (input.IsKeyDown(inputComp.rightKey)) {
-			transComp.translation.x += 1.f;
+			transComp.translation.x += 10.f * time.DeltaTime();
 		}
 	}
 }

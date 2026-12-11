@@ -3,7 +3,7 @@
 #include "Components/TransformComponent.h"
 
 namespace Solar {
-	void RenderSystem::Render(entt::registry& reg)
+	void RenderSystem::Render(entt::registry& reg, Solar::TimeManager& time)
 	{
 		auto view = reg.view<RenderComponent, Solar::Transform>();
 

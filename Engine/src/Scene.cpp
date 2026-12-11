@@ -1,5 +1,5 @@
 #include "Scene.h"
-#include "System.h"
+#include "Systems/System.h"
 #include <entt/entt.hpp>
 
 namespace Solar {
@@ -14,31 +14,31 @@ namespace Solar {
 
 	}
 
-	void Scene::HandleInput()
+	void Scene::HandleInput(Engine& engine, TimeManager& time)
 	{
 		for (auto& system : systems) {
-			system->HandleInput(registry);
+			system->HandleInput(registry, time);
 		}
 	}
 
-	void Scene::Update()
+	void Scene::Update(Engine& engine, TimeManager& time)
 	{
 		for (auto& system : systems) {
-			system->Update(registry);
+			system->Update(registry, time);
 		}
 	}
 
-	void Scene::Render()
+	void Scene::Render(Engine& engine, TimeManager& time)
 	{
 		for (auto& system : systems) {
-			system->Render(registry);
+			system->Render(registry, time);
 		}
 	}
 
-	void Solar::Scene::ImGuiRender()
+	void Solar::Scene::ImGuiRender(Engine& engine, TimeManager& time)
 	{
 		for (auto& system : systems) {
-			system->ImGuiRender(registry);
+			system->ImGuiRender(registry, time);
 		}
 	}
 }

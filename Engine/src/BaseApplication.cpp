@@ -1,6 +1,4 @@
 #include "BaseApplication.h"
-#include "BaseApplication.h"
-#include "BaseApplication.h"
 #include "Engine.h"
 #include "entt/entt.hpp"
 #include "Scene.h"
@@ -14,29 +12,29 @@ namespace Solar {
 
 	}
 
-	void BaseApplication::HandleInput(Engine& engine)
+	void BaseApplication::HandleInput(Engine& engine, TimeManager& time)
 	{
 		if (currentScene) {
-			currentScene->HandleInput();
+			currentScene->HandleInput(engine, time);
 		}
 	}
 
-	void BaseApplication::Update(Engine& engine) {
+	void BaseApplication::Update(Engine& engine, TimeManager& time) {
 		if (currentScene) {
-			currentScene->Update();
+			currentScene->Update(engine, time);
 		}
 	}
 
-	void BaseApplication::Render(Engine& engine) {
+	void BaseApplication::Render(Engine& engine, TimeManager& time) {
 		if (currentScene) {
-			currentScene->Render();
+			currentScene->Render(engine, time);
 		}
 
 	}
-	void Solar::BaseApplication::ImGuiRender(Engine& engine)
+	void Solar::BaseApplication::ImGuiRender(Engine& engine, TimeManager& time)
 	{
 		if (currentScene) {
-			currentScene->ImGuiRender();
+			currentScene->ImGuiRender(engine, time);
 		}
 	}
 }

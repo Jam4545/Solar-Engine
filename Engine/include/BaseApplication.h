@@ -3,6 +3,7 @@
 #include <entt/entt.hpp>
 #include "imgui.h"
 #include "Scene.h"
+#include "TimeManager.h"
 
 namespace Solar {
 	class Engine;
@@ -17,10 +18,10 @@ namespace Solar {
 		void InitApplication(Engine& engine);
 		virtual void Begin(Engine& engine) = 0;
 
-		virtual void HandleInput(Engine& engine);
-		virtual void Update(Engine& engine);
-		virtual void Render(Engine& engine);
-		virtual void ImGuiRender(Engine& engine);
+		virtual void HandleInput(Engine& engine, TimeManager& time);
+		virtual void Update(Engine& engine, TimeManager& time);
+		virtual void Render(Engine& engine, TimeManager& time);
+		virtual void ImGuiRender(Engine& engine, TimeManager& time);
 
 		Scene* currentScene;
 	};
