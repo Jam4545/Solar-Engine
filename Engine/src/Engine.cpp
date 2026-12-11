@@ -1,6 +1,5 @@
 #include "Engine.h"
 #include "Renderer.h"
-#include "GameObject.h"
 #include "ObjectComponentSystem.h"
 #include "BaseApplication.h"
 

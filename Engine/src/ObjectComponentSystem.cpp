@@ -2,7 +2,6 @@
 #include "Components/Component.h"
 #include "Components/TransformComponent.h"
 #include "Components/RenderComponent.h"
-#include "GameObject.h"
 #include "Engine.h"
 
 #include <vector>

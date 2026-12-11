@@ -81,7 +81,6 @@ add_library(Engine STATIC
 	Engine/src/BaseApplication.cpp
 	Engine/src/Renderer.cpp
 	Engine/src/ObjectComponentSystem.cpp
-	Engine/src/GameObject.cpp
 	Engine/src/Scene.cpp
 	Engine/src/System.cpp
 

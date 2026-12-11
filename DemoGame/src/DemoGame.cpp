@@ -1,6 +1,5 @@
 #include "Engine.h"
 #include "DemoGame.h"
-#include "GameObject.h"
 #include "ObjectComponentSystem.h"
 #include "imgui.h"
 #include "Components/TransformComponent.h"
