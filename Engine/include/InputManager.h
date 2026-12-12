@@ -15,11 +15,15 @@ namespace Solar {
 		bool IsMouseButtonDown(MouseButton button);
 		bool IsMouseButtonPressed(MouseButton button);
 		bool IsMouseButtonReleased(MouseButton button);
+
+		float2 GetMousePos();
 	private:
 		bool keyStates[512];
 		bool prevKeyStates[512];
 
 		bool mouseButtonStates[3];
 		bool prevMouseButtonStates[3];
+
+		float2 mousePosition;
 	};
 }

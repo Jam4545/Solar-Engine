@@ -40,7 +40,7 @@ namespace Solar {
 			keyStates[i] = SDLKeyStates[i];
 		}
 
-		// Get mouse state
+		// Get mouse button state
 		for (int i = 0; i < 3; i++) {
 			prevMouseButtonStates[i] = mouseButtonStates[i];
 		}
@@ -59,6 +59,9 @@ namespace Solar {
 			if (event.button.button == SDL_BUTTON_MIDDLE) mouseButtonStates[1] = false;
 			if (event.button.button == SDL_BUTTON_RIGHT) mouseButtonStates[2] = false;
 		}
+
+		// Get mouse positon
+		SDL_GetMouseState(&mousePosition.x, &mousePosition.y);
 	}
 
 	bool InputManager::IsKeyDown(Key key){
@@ -91,5 +94,9 @@ namespace Solar {
 	bool InputManager::IsMouseButtonReleased(MouseButton button) {
 		if (prevMouseButtonStates[button]) return !mouseButtonStates[button];
 		return false;
+	}
+
+	float2 InputManager::GetMousePos() {
+		return mousePosition;
 	}
 }
