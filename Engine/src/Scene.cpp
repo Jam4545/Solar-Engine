@@ -9,7 +9,7 @@ namespace Solar {
 
 	}
 
-	void Scene::Init()
+	void Scene::Begin(Engine& engine)
 	{
 
 	}

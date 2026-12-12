@@ -12,7 +12,7 @@ namespace Solar {
 	{
 	public:
 		Scene();
-		virtual void Init();
+		virtual void Begin(Engine& engine);
 
 		virtual void HandleInput(Engine& engine, TimeManager& time);
 		virtual void Update(Engine& engine, TimeManager& time);

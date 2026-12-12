@@ -3,7 +3,7 @@
 
 class DemoScene : public Solar::Scene {
 public:
-	void Init();
+	void Begin(Solar::Engine& engine);
 	void HandleInput(Solar::Engine& engine, Solar::TimeManager& time);
 	void Update(Solar::Engine& engine, Solar::TimeManager& time);
 	void Render(Solar::Engine& engine, Solar::TimeManager& time);
