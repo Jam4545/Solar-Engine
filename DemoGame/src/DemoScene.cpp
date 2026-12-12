@@ -5,8 +5,11 @@
 
 void DemoScene::Begin(Solar::Engine& engine) {
 
-	systems.push_back(std::make_unique<Solar::RenderSystem>());
+	Scene::Begin(engine);
+
 	auto& OCS = engine.GetOCS();
+
+	// Create object 1
 	testObj = OCS.CreateGameObject(registry);
 
 	auto& trans = OCS.AddComponent<Solar::Transform>(registry, testObj);
@@ -15,8 +18,19 @@ void DemoScene::Begin(Solar::Engine& engine) {
 
 	OCS.AddComponent<Solar::RenderComponent>(registry, testObj, engine.GetRenderer(), "Resources/cat.png");
 	OCS.AddComponent<PlayerInputComponent>(registry, testObj);
+	OCS.AddComponent<Solar::ParentChildComponent>(registry, testObj);
 
-	systems.push_back(std::make_unique<Solar::RenderSystem>());
+	// Create object 2
+	childTestObj = OCS.CreateGameObject(registry);
+
+	auto& trans2 = OCS.AddComponent<Solar::Transform>(registry, childTestObj);
+	trans2.scale = { 500.f, 500.f };
+
+	OCS.AddComponent<Solar::RenderComponent>(registry, childTestObj, engine.GetRenderer(), "Resources/cat.png");
+
+	auto& pc2 = OCS.AddComponent<Solar::ParentChildComponent>(registry, childTestObj, testObj);
+	pc2.inheritTranslation = true;
+
 	systems.push_back(std::make_unique<PlayerInputSystem>(engine.GetInputManager()));
 }
 

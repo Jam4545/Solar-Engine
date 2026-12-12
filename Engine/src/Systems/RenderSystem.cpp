@@ -7,7 +7,7 @@ namespace Solar {
 	{
 		auto view = reg.view<RenderComponent, Solar::Transform>();
 
-		for (auto entity : view) {
+		for (auto& entity : view) {
 			auto& renderComp = view.get<RenderComponent>(entity);
 			auto& transComp = view.get<Solar::Transform>(entity);
 			Rect rect = Rect(transComp.translation.x, transComp.translation.y, transComp.scale.x, transComp.scale.y);

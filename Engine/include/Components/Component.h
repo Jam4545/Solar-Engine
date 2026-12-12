@@ -14,7 +14,7 @@ namespace Solar {
 	// BASE COMPONENT //
 	class Component {
 	public:
-		Component();
-		~Component();
+		Component() = default;
+		~Component() = default;
 	};
 }

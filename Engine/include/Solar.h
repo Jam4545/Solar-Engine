@@ -9,6 +9,7 @@
 #include "Components/Component.h"
 #include "Components/TransformComponent.h"
 #include "Components/RenderComponent.h"
+#include "Components/ParentChildComponent.h"
 
 #include "Renderer.h"
 #include "ObjectComponentSystem.h"

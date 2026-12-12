@@ -86,10 +86,10 @@ add_library(Engine STATIC
 	Engine/src/TimeManager.cpp
 
 	Engine/src/Scene.cpp
-	Engine/src/Components/Component.cpp
 
 	Engine/src/System.cpp
 	Engine/src/Systems/RenderSystem.cpp
+	Engine/src/Systems/ParentChildSystem.cpp
 )
 
 target_include_directories(Engine PUBLIC Engine/include

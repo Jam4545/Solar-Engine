@@ -1,5 +1,7 @@
 #include "Scene.h"
 #include "Systems/System.h"
+#include "Systems/RenderSystem.h"
+#include "Systems/ParentChildSystem.h"
 #include <entt/entt.hpp>
 
 namespace Solar {
@@ -11,7 +13,8 @@ namespace Solar {
 
 	void Scene::Begin(Engine& engine)
 	{
-
+		systems.push_back(std::make_unique<Solar::RenderSystem>());
+		systems.push_back(std::make_unique<Solar::ParentChildSystem>());
 	}
 
 	void Scene::HandleInput(Engine& engine, TimeManager& time)

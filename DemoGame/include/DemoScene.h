@@ -10,4 +10,5 @@ public:
 	void ImGuiRender(Solar::Engine& engine, Solar::TimeManager& time);
 private:
 	entt::entity testObj;
+	entt::entity childTestObj;
 };
