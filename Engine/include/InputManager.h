@@ -17,6 +17,7 @@ namespace Solar {
 		bool IsMouseButtonReleased(MouseButton button);
 
 		float2 GetMousePos();
+		int GetMouseScrollWheelDelta();
 	private:
 		bool keyStates[512];
 		bool prevKeyStates[512];
@@ -25,5 +26,7 @@ namespace Solar {
 		bool prevMouseButtonStates[3];
 
 		float2 mousePosition;
+
+		int mouseScrollDelta;
 	};
 }

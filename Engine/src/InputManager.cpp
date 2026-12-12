@@ -60,8 +60,17 @@ namespace Solar {
 			if (event.button.button == SDL_BUTTON_RIGHT) mouseButtonStates[2] = false;
 		}
 
+		// Mouse scrolling state
+		mouseScrollDelta = 0;
+
+		if (event.button.type == SDL_EVENT_MOUSE_WHEEL) {
+			mouseScrollDelta = event.wheel.y;
+		}
+
 		// Get mouse positon
 		SDL_GetMouseState(&mousePosition.x, &mousePosition.y);
+
+
 	}
 
 	bool InputManager::IsKeyDown(Key key){
@@ -98,5 +107,9 @@ namespace Solar {
 
 	float2 InputManager::GetMousePos() {
 		return mousePosition;
+	}
+
+	int InputManager::GetMouseScrollWheelDelta() {
+		return mouseScrollDelta;
 	}
 }
