@@ -13,8 +13,8 @@ void PlayerInputSystem::HandleInput(entt::registry& reg, Solar::TimeManager& tim
 		if (input.IsKeyDown(inputComp.leftKey)) {
 			transComp.translation.x -= 10.f * time.DeltaTime();
 		}
-		if (input.IsKeyDown(inputComp.rightKey)) {
-			transComp.translation.x += 10.f * time.DeltaTime();
+		if (input.IsMouseButtonDown(Solar::MouseButton::RIGHT_BUTTON)) {
+			transComp.translation.x += 100.f/* * time.DeltaTime()*/;
 		}
 	}
 }

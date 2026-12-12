@@ -4,15 +4,22 @@
 namespace Solar {
 	class InputManager {
 	public:
+		
+		void Init();
 		void Update();
 
 		bool IsKeyDown(Key key);
 		bool IsKeyPressed(Key key);
 		bool IsKeyReleased(Key key);
 
+		bool IsMouseButtonDown(MouseButton button);
 		bool IsMouseButtonPressed(MouseButton button);
+		bool IsMouseButtonReleased(MouseButton button);
 	private:
 		bool keyStates[512];
 		bool prevKeyStates[512];
+
+		bool mouseButtonStates[3];
+		bool prevMouseButtonStates[3];
 	};
 }

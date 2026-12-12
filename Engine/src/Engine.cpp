@@ -40,6 +40,7 @@ namespace Solar {
 		impl->objectComponentSystem->Init();
 
 		impl->inputManager = std::make_unique<InputManager>();
+		impl->inputManager->Init();
 
 		impl->timeManager = std::make_unique<TimeManager>();
 	}

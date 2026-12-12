@@ -21,14 +21,15 @@ namespace Solar {
 		}
 	}
 	
-	//int MouseButtonToSdlButton(MouseButton button) {
-	//	switch (button)
-	//	{
-	//	case MouseButton::LEFT_BUTTON: return SDL_BUTTON_LEFT;
-	//	case MouseButton::RIGHT_BUTTON: return SDL_BUTTON_RIGHT;
-	//	}
-	//}
+	void InputManager::Init() {
+		for (int i = 0; i < 3; i++)
+		{
+			mouseButtonStates[i] = false;
+			prevMouseButtonStates[i] = false;
+		}
+	}
 	void InputManager::Update() {
+		// Ket keyboard state
 		for (int i = 0; i < SDL_SCANCODE_COUNT; i++)
 		{
 			prevKeyStates[i] = keyStates[i];
@@ -37,6 +38,26 @@ namespace Solar {
 		for (int i = 0; i < SDL_SCANCODE_COUNT; i++)
 		{
 			keyStates[i] = SDLKeyStates[i];
+		}
+
+		// Get mouse state
+		for (int i = 0; i < 3; i++) {
+			prevMouseButtonStates[i] = mouseButtonStates[i];
+		}
+
+		SDL_Event event;
+		SDL_PollEvent(&event);
+
+		if (event.button.type == SDL_EVENT_MOUSE_BUTTON_DOWN) {
+			if (event.button.button == SDL_BUTTON_LEFT) mouseButtonStates[0] = true;
+			if (event.button.button == SDL_BUTTON_MIDDLE) mouseButtonStates[1] = true;
+			if (event.button.button == SDL_BUTTON_RIGHT) mouseButtonStates[2] = true;
+		}
+
+		if (event.button.type == SDL_EVENT_MOUSE_BUTTON_UP) {
+			if (event.button.button == SDL_BUTTON_LEFT) mouseButtonStates[0] = false;
+			if (event.button.button == SDL_BUTTON_MIDDLE) mouseButtonStates[1] = false;
+			if (event.button.button == SDL_BUTTON_RIGHT) mouseButtonStates[2] = false;
 		}
 	}
 
@@ -58,17 +79,17 @@ namespace Solar {
 		return false;
 	}
 
+	bool InputManager::IsMouseButtonDown(MouseButton button) {
+		return mouseButtonStates[button];
+	}
+
 	bool InputManager::IsMouseButtonPressed(MouseButton button) {
-		SDL_Event event;
-		SDL_PollEvent(&event);
+		if (!prevMouseButtonStates[button]) return mouseButtonStates[button];
+		return false;
+	}
 
-		switch (button)
-		{
-		case MouseButton::LEFT_BUTTON: {
-
-			} break;
-		}
-
+	bool InputManager::IsMouseButtonReleased(MouseButton button) {
+		if (prevMouseButtonStates[button]) return !mouseButtonStates[button];
 		return false;
 	}
 }
