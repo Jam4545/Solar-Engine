@@ -1,4 +1,5 @@
 #include "Renderer.h"
+#include "Renderer.h"
 
 #include "imgui.h"
 #include "imgui_impl_sdl3.h"
@@ -97,5 +98,10 @@ namespace Solar {
 		SDL_RenderPresent(renderer.get());
 
 		return 0;
+	}
+
+	SDL_Renderer& Solar::Renderer::GetSDLRenderer()
+	{
+		return *renderer.get();
 	}
 }

@@ -4,6 +4,7 @@
 #include "BaseApplication.h"
 #include "InputManager.h"
 #include "TimeManager.h"
+#include "ResourceManager.h"
 
 #include <SDL3/SDL.h>
 #include <SDL3_image/SDL_image.h>
@@ -23,6 +24,7 @@ namespace Solar {
 		std::unique_ptr<ObjectComponentSystem> objectComponentSystem;
 		std::unique_ptr<InputManager> inputManager;
 		std::unique_ptr<TimeManager> timeManager;
+		std::unique_ptr<ResourceManager> resourceManager;
 	};
 
 
@@ -43,6 +45,8 @@ namespace Solar {
 		impl->inputManager->Init();
 
 		impl->timeManager = std::make_unique<TimeManager>();
+
+		impl->resourceManager = std::make_unique<ResourceManager>(impl->renderer->GetSDLRenderer());
 	}
 
 	int Engine::Run(BaseApplication& application)
@@ -93,5 +97,9 @@ namespace Solar {
 	TimeManager& Solar::Engine::GetTimeManager()
 	{
 		return *impl->timeManager.get();
+	}
+	ResourceManager& Solar::Engine::GetResourceManager()
+	{
+		return *impl->resourceManager.get();
 	}
 }

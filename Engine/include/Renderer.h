@@ -19,6 +19,7 @@ namespace Solar {
 		int Update();
 		int EndFrame();
 
+		SDL_Renderer& GetSDLRenderer();
 
 	private:
 		struct SDLWindowDeleter {

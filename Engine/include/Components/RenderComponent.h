@@ -15,24 +15,10 @@ namespace Solar {
 
 	struct RenderComponent : public Component {
 
-		RenderComponent(Renderer& _renderer, std::string texFilePath) : renderer(_renderer) {
-			SDL_Texture* tex = IMG_LoadTexture(renderer.renderer.get(), texFilePath.c_str());
-
-			if (tex) {
-				texture = std::unique_ptr<SDL_Texture, SDLTextureDeleter>(tex);
-			}
-			else {
-				std::cout << "ERROR: Failed to load file " + texFilePath << std::endl;
-			}
+		RenderComponent(SDL_Texture* _tex) {
+			tex = std::make_shared<SDL_Texture>(_tex);
 		};
 
-		struct SDLTextureDeleter {
-			void operator()(SDL_Texture* tex) { SDL_DestroyTexture(tex); };
-		};
-
-		std::unique_ptr<SDL_Texture, SDLTextureDeleter> texture;
-		Renderer& renderer;
-
-
+		std::shared_ptr<SDL_Texture> tex;
 	};
 }

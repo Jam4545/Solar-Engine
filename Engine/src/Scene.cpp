@@ -13,7 +13,7 @@ namespace Solar {
 
 	void Scene::Begin(Engine& engine)
 	{
-		systems.push_back(std::make_unique<Solar::RenderSystem>());
+		systems.push_back(std::make_unique<Solar::RenderSystem>(engine.GetRenderer()));
 		systems.push_back(std::make_unique<Solar::ParentChildSystem>());
 	}
 

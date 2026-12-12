@@ -7,6 +7,10 @@ void DemoScene::Begin(Solar::Engine& engine) {
 
 	Scene::Begin(engine);
 
+	auto& resources = engine.GetResourceManager();
+
+	resources.CreateTexture("cat", "Resources/cat.png");
+
 	auto& OCS = engine.GetOCS();
 
 	// Create object 1
@@ -16,7 +20,7 @@ void DemoScene::Begin(Solar::Engine& engine) {
 	trans.translation = { 100.f, 100.f };
 	trans.scale = { 200.f, 200.f };
 
-	OCS.AddComponent<Solar::RenderComponent>(registry, testObj, engine.GetRenderer(), "Resources/cat.png");
+	OCS.AddComponent<Solar::RenderComponent>(registry, testObj, resources.GetTexture("cat"));
 	OCS.AddComponent<PlayerInputComponent>(registry, testObj);
 	OCS.AddComponent<Solar::ParentChildComponent>(registry, testObj);
 
@@ -26,7 +30,7 @@ void DemoScene::Begin(Solar::Engine& engine) {
 	auto& trans2 = OCS.AddComponent<Solar::Transform>(registry, childTestObj);
 	trans2.scale = { 500.f, 500.f };
 
-	OCS.AddComponent<Solar::RenderComponent>(registry, childTestObj, engine.GetRenderer(), "Resources/cat.png");
+	OCS.AddComponent<Solar::RenderComponent>(registry, childTestObj, resources.GetTexture("cat"));
 
 	auto& pc2 = OCS.AddComponent<Solar::ParentChildComponent>(registry, childTestObj, testObj);
 	pc2.inheritTranslation = true;

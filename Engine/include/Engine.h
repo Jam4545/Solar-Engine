@@ -7,6 +7,7 @@ namespace Solar {
 	class BaseApplication;
 	class InputManager;
 	class TimeManager;
+	class ResourceManager;
 
 	class Engine {
 	public:
@@ -20,6 +21,7 @@ namespace Solar {
 		ObjectComponentSystem& GetOCS();
 		InputManager& GetInputManager();
 		TimeManager& GetTimeManager();
+		ResourceManager& GetResourceManager();
 
 	private:
 		struct Impl;

@@ -15,6 +15,7 @@
 #include "ObjectComponentSystem.h"
 #include "InputManager.h"
 #include "TimeManager.h"
+#include "ResourceManager.h"
 
 #include "Systems/System.h"
 #include "Systems/RenderSystem.h"
