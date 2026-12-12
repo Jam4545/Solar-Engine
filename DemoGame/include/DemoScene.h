@@ -9,4 +9,5 @@ public:
 	void Render(Solar::Engine& engine, Solar::TimeManager& time);
 	void ImGuiRender(Solar::Engine& engine, Solar::TimeManager& time);
 private:
+	entt::entity testObj;
 };

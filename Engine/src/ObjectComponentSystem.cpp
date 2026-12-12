@@ -1,4 +1,5 @@
 #include "ObjectComponentSystem.h"
+#include "ObjectComponentSystem.h"
 #include "Components/Component.h"
 #include "Components/TransformComponent.h"
 #include "Components/RenderComponent.h"
@@ -20,7 +21,16 @@ namespace Solar {
 	{
 		auto object = reg.create();
 		return object;
+	}
+
+	void ObjectComponentSystem::DestroyGameObject(entt::registry& reg, entt::entity ent)
+	{
+		if (reg.valid(ent)) {
+			reg.destroy(ent);
+		}
 	};
+
+	
 
 	void ObjectComponentSystem::Update()
 	{
