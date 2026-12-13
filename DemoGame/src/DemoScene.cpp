@@ -22,7 +22,7 @@ void DemoScene::Begin(Solar::Engine& engine) {
 	trans.translation = { 100.f, 100.f };
 	trans.scale = { 200.f, 200.f };
 
-	OCS.AddComponent<Solar::RenderComponent>(registry, testObj, "cat");
+	OCS.AddComponent<Solar::RenderComponent>(registry, testObj, "cat", 5);
 	OCS.AddComponent<PlayerInputComponent>(registry, testObj);
 	OCS.AddComponent<Solar::ParentChildComponent>(registry, testObj);
 
@@ -32,7 +32,7 @@ void DemoScene::Begin(Solar::Engine& engine) {
 	auto& trans2 = OCS.AddComponent<Solar::Transform>(registry, childTestObj);
 	trans2.scale = { 500.f, 500.f };
 
-	OCS.AddComponent<Solar::RenderComponent>(registry, childTestObj, "transparentCat");
+	OCS.AddComponent<Solar::RenderComponent>(registry, childTestObj, "transparentCat", 1);
 
 	auto& pc2 = OCS.AddComponent<Solar::ParentChildComponent>(registry, childTestObj, testObj);
 	pc2.inheritTranslation = true;

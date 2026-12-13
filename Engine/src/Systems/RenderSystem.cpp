@@ -7,12 +7,16 @@ namespace Solar {
 	{
 		auto view = reg.view<RenderComponent, Solar::Transform>();
 
-		for (auto& entity : view) {
-			auto& renderComp = view.get<RenderComponent>(entity);
-			auto& transComp = view.get<Solar::Transform>(entity);
-			Rect rect = Rect(transComp.translation.x, transComp.translation.y, transComp.scale.x, transComp.scale.y);
+		for (int i = RenderComponent::minRenderLayer; i < RenderComponent::maxRenderLayer; i++) {
+			for (auto& entity : view) {
+				auto& renderComp = view.get<RenderComponent>(entity);
+				if (renderComp.renderLayer == i) {
+					auto& transComp = view.get<Solar::Transform>(entity);
+					Rect rect = Rect(transComp.translation.x, transComp.translation.y, transComp.scale.x, transComp.scale.y);
 
-			renderer.RenderSprite(rect, Colour(1, 1, 1, 1), resources.GetTexture(renderComp.tex));
+					renderer.RenderSprite(rect, Colour(1, 1, 1, 1), resources.GetTexture(renderComp.tex));
+				}
+			}
 		}
 	}
 }
