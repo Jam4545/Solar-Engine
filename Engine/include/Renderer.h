@@ -2,7 +2,6 @@
 #include <SolarTypes.h>
 #include <SDL3/SDL.h>
 #include <memory>
-#include <SDL3/SDL.h>
 
 namespace Solar {
 
@@ -15,7 +14,8 @@ namespace Solar {
 		void Shutdown();
 
 		int BeginFrame();
-		int RenderSprite(Rect rect, Colour col, SDL_Texture& tex);
+		int RenderSprite(Rect rect, float angle, Colour col, SDL_Texture& tex);
+		int RenderSprite(Rect rect, float angle, Colour col, SDL_Texture& tex, float flipHorizontal, float flipVertical);
 		int Update();
 		int EndFrame();
 
@@ -32,8 +32,8 @@ namespace Solar {
 		std::unique_ptr<SDL_Window, SDLWindowDeleter> window;
 		std::unique_ptr<SDL_Renderer, SDLRendererDeleter> renderer;
 
-		int winSizeX = 800;
-		int winSizeY = 600;
+		int winSizeX = 1200;
+		int winSizeY = 800;
 
 		friend class RenderComponent;
 	};

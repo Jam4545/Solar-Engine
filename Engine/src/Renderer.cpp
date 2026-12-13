@@ -1,5 +1,6 @@
 #include "Renderer.h"
 #include "Renderer.h"
+#include "Renderer.h"
 
 #include "imgui.h"
 #include "imgui_impl_sdl3.h"
@@ -62,20 +63,27 @@ namespace Solar {
 		return 0;
 	}
 
-	int Renderer::RenderSprite(Rect rect, Colour col, SDL_Texture& tex)
+	int Renderer::RenderSprite(Rect rect, float angle, Colour col, SDL_Texture& tex)
 	{
-		SDL_Vertex vertices[4] = {
-			{{rect.x, rect.y}, {col.r, col.g, col.b, col.a}, {0.f,0.f}}, // Top-left
-			{{rect.x + rect.width, rect.y}, {col.r, col.g, col.b, col.a}, {1.f,0.f}}, // Top-right
-			{{rect.x + rect.width, rect.y + rect.height}, {col.r, col.g, col.b, col.a}, {1.f,1.f}}, // Bottom-right
-			{{rect.x, rect.y + rect.height}, {col.r, col.g, col.b, col.a}, {0.f,1.f}}, // Bottom-left
-		};
-		int indices[] = { 0,1,2,0,2,3 };
+		return RenderSprite(rect, angle, col, tex, false, false);
+	}
 
-		if (SDL_RenderGeometry(renderer.get(), &tex, vertices, 4, indices, 6)) {
+	int Renderer::RenderSprite(Rect rect, float angle, Colour col, SDL_Texture& tex, float flipHorizontal, float flipVertical)
+	{
+		SDL_FRect frect;
+		frect.h = rect.height;
+		frect.w = rect.width;
+		frect.x = rect.x;
+		frect.y = rect.y;
+
+		SDL_FlipMode flipMode = SDL_FLIP_NONE;
+		if (flipHorizontal && flipVertical) flipMode = SDL_FLIP_HORIZONTAL_AND_VERTICAL;
+		else if (flipHorizontal) flipMode = SDL_FLIP_HORIZONTAL;
+		else if (flipVertical) flipMode = SDL_FLIP_VERTICAL;
+
+		if (!SDL_RenderTextureRotated(renderer.get(), &tex, NULL, &frect, angle, NULL, flipMode)) {
 			std::cout << SDL_GetError();
 		};
-
 		return 0;
 	}
 

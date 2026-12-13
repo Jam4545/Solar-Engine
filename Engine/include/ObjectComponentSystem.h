@@ -18,6 +18,11 @@ namespace Solar {
 			return reg.emplace<Comp>(ent, std::forward<Args>(args)...);
 		}
 
+		template<typename Comp>
+		inline Comp& GetComponent(entt::registry& reg, entt::entity ent) {
+			return reg.get<Comp>(ent);
+		}
+
 		void Update();
 	};
 }

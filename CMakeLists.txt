@@ -88,9 +88,10 @@ add_library(Engine STATIC
 
 	Engine/src/Scene.cpp
 
-	Engine/src/System.cpp
+	Engine/src/Systems/System.cpp
 	Engine/src/Systems/RenderSystem.cpp
 	Engine/src/Systems/ParentChildSystem.cpp
+	Engine/src/Systems/CollisionSystem.cpp
 )
 
 target_include_directories(Engine PUBLIC Engine/include

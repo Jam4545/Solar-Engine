@@ -14,7 +14,7 @@ namespace Solar {
 					auto& transComp = view.get<Solar::Transform>(entity);
 					Rect rect = Rect(transComp.translation.x, transComp.translation.y, transComp.scale.x, transComp.scale.y);
 
-					renderer.RenderSprite(rect, Colour(1, 1, 1, 1), resources.GetTexture(renderComp.tex));
+					renderer.RenderSprite(rect, transComp.rotation, Colour(1, 1, 1, 1), resources.GetTexture(renderComp.tex), renderComp.flipHorizontal, renderComp.flipVertical);
 				}
 			}
 		}

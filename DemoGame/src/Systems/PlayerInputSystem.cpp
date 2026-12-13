@@ -18,6 +18,6 @@ void PlayerInputSystem::HandleInput(entt::registry& reg, Solar::TimeManager& tim
 		}
 
 		//transComp.translation = input.GetMousePos();
-		transComp.translation.y += input.GetMouseScrollWheelDelta();
+		transComp.rotation += input.GetMouseScrollWheelDelta() * 10.f;
 	}
 }

@@ -16,18 +16,22 @@ void DemoScene::Begin(Solar::Engine& engine) {
 	auto& OCS = engine.GetOCS();
 
 	// Create object 1
-	testObj = OCS.CreateGameObject(registry);
+	{
+		testObj = OCS.CreateGameObject(registry);
 
-	auto& trans = OCS.AddComponent<Solar::Transform>(registry, testObj);
-	trans.translation = { 100.f, 100.f };
-	trans.scale = { 200.f, 200.f };
+		auto& trans = OCS.AddComponent<Solar::Transform>(registry, testObj);
+		trans.translation = { 100.f, 100.f };
+		trans.scale = { 200.f, 200.f };
 
-	OCS.AddComponent<Solar::RenderComponent>(registry, testObj, "cat", 5);
-	OCS.AddComponent<PlayerInputComponent>(registry, testObj);
-	OCS.AddComponent<Solar::ParentChildComponent>(registry, testObj);
+		auto& Col = OCS.AddComponent<Solar::BoxColliderComponent>(registry, testObj);
 
-	// Create object 2
-	childTestObj = OCS.CreateGameObject(registry);
+		OCS.AddComponent<Solar::RenderComponent>(registry, testObj, "cat", 5);
+		OCS.AddComponent<PlayerInputComponent>(registry, testObj);
+		OCS.AddComponent<Solar::ParentChildComponent>(registry, testObj);
+
+		// Create object 2
+		childTestObj = OCS.CreateGameObject(registry);
+	}
 
 	auto& trans2 = OCS.AddComponent<Solar::Transform>(registry, childTestObj);
 	trans2.scale = { 500.f, 500.f };
@@ -52,6 +56,11 @@ void DemoScene::Update(Solar::Engine& engine, Solar::TimeManager& time) {
 
 	if (engine.GetInputManager().IsKeyDown(Solar::Key::S)) {
 		engine.GetResourceManager().UnloadAll();
+	}
+
+	if (engine.GetInputManager().IsKeyPressed(Solar::Key::W)) {
+		auto& renderComp = engine.GetOCS().GetComponent<Solar::RenderComponent>(registry, testObj);
+		renderComp.flipVertical = !renderComp.flipVertical;
 	}
 
 	engine.GetResourceManager();
