@@ -12,10 +12,7 @@ namespace Solar {
 			auto& transComp = view.get<Solar::Transform>(entity);
 			Rect rect = Rect(transComp.translation.x, transComp.translation.y, transComp.scale.x, transComp.scale.y);
 
-			if (renderComp.tex) {
-				renderer.RenderSprite(rect, Colour(1, 1, 1, 1), *renderComp.tex);
-			}
-
+			renderer.RenderSprite(rect, Colour(1, 1, 1, 1), resources.GetTexture(renderComp.tex));
 		}
 	}
 }

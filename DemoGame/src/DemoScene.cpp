@@ -22,7 +22,7 @@ void DemoScene::Begin(Solar::Engine& engine) {
 	trans.translation = { 100.f, 100.f };
 	trans.scale = { 200.f, 200.f };
 
-	OCS.AddComponent<Solar::RenderComponent>(registry, testObj, resources.GetTexture("cat"));
+	OCS.AddComponent<Solar::RenderComponent>(registry, testObj, "cat");
 	OCS.AddComponent<PlayerInputComponent>(registry, testObj);
 	OCS.AddComponent<Solar::ParentChildComponent>(registry, testObj);
 
@@ -32,7 +32,7 @@ void DemoScene::Begin(Solar::Engine& engine) {
 	auto& trans2 = OCS.AddComponent<Solar::Transform>(registry, childTestObj);
 	trans2.scale = { 500.f, 500.f };
 
-	OCS.AddComponent<Solar::RenderComponent>(registry, childTestObj, resources.GetTexture("transparentCat"));
+	OCS.AddComponent<Solar::RenderComponent>(registry, childTestObj, "transparentCat");
 
 	auto& pc2 = OCS.AddComponent<Solar::ParentChildComponent>(registry, childTestObj, testObj);
 	pc2.inheritTranslation = true;
@@ -51,7 +51,7 @@ void DemoScene::Update(Solar::Engine& engine, Solar::TimeManager& time) {
 	}
 
 	if (engine.GetInputManager().IsKeyDown(Solar::Key::S)) {
-		engine.GetResourceManager().UnloadTexture("cat");
+		engine.GetResourceManager().UnloadAll();
 	}
 
 	engine.GetResourceManager();

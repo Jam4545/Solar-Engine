@@ -15,10 +15,10 @@ namespace Solar {
 
 	struct RenderComponent : public Component {
 
-		RenderComponent(std::shared_ptr<SDL_Texture> _tex) {
+		RenderComponent(std::string _tex) {
 			tex = _tex;
 		};
 
-		std::shared_ptr<SDL_Texture> tex;
+		std::string tex;
 	};
 }

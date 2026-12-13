@@ -3,13 +3,24 @@
 #include <iostream>
 
 namespace Solar {
+	ResourceManager::ResourceManager(SDL_Renderer& _renderer) : renderer(_renderer)
+	{
+		SDL_Texture* texture = IMG_LoadTexture(&renderer, std::string(ErrorTexFilePath).c_str());
+		if (texture) {
+			errorTexture = std::unique_ptr<SDL_Texture, SDLTextureDeleter>(texture);
+		}
+		else {
+			std::cout << "Engine error: The error texture was not loaded! If you're reading this something has gone very wrong!" << std::endl;
+		}
+	}
+
 	ResourceManager::~ResourceManager() {
 		UnloadAll();
 	}
 
 	void ResourceManager::LoadTexture(std::string name, std::string texFilePath)
 	{
-		// Check if texture already exists
+		// Check if texture is valid
 		if (textures.contains(name)) {
 			std::cout << "Error: texture already exists with name: " << name << std::endl;
 			return;
@@ -18,7 +29,7 @@ namespace Solar {
 		// Load texture
 		SDL_Texture* texture = IMG_LoadTexture(&renderer, texFilePath.c_str());
 		if (texture) {
-			textures.insert(std::pair<std::string, std::shared_ptr<SDL_Texture>>( name, texture));
+			textures[name] = std::unique_ptr<SDL_Texture, SDLTextureDeleter>(texture);
 		}
 		else {
 			std::cout << "Error: could not open file with path: " << texFilePath << std::endl;
@@ -28,23 +39,25 @@ namespace Solar {
 	void ResourceManager::UnloadTexture(std::string name)
 	{
 		if (textures.contains(name)) {
-			SDL_DestroyTexture(textures[name].get());
+			//SDL_DestroyTexture(textures[name].get());
 			textures[name].reset();
 			textures.erase(name);
 		}
 	}
 
 	void ResourceManager::UnloadAll() {
-		for (auto& x : textures) {
-			
-		}
+		// Delete all textures
+		for (auto& x : textures) x.second.reset();
+
+		textures.clear();
 	}
 
-	std::shared_ptr<SDL_Texture>  ResourceManager::GetTexture(std::string name) {
+	SDL_Texture&  ResourceManager::GetTexture(std::string name) {
 		if (textures.contains(name)) {
-			return textures[name];
+			return *textures[name].get();
 		}
 		
 		std::cout << "Error: could not find texture with name: " << name << std::endl;
+		return *errorTexture;
 	}
 }
