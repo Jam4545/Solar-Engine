@@ -15,8 +15,8 @@ namespace Solar {
 
 	struct RenderComponent : public Component {
 
-		RenderComponent(SDL_Texture* _tex) {
-			tex = std::make_shared<SDL_Texture>(_tex);
+		RenderComponent(std::shared_ptr<SDL_Texture> _tex) {
+			tex = _tex;
 		};
 
 		std::shared_ptr<SDL_Texture> tex;
