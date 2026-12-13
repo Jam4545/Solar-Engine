@@ -1,11 +1,10 @@
 #pragma once
-
-#include "Component.h"
-#include "SolarTypes.h"
+#include <box2d/box2d.h>
+#include "Components/ColliderComponent.h"
 
 namespace Solar {
-	class BoxColliderComponent : public Component {
-		Rect shape;
+	class BoxColliderComponent : public BaseColliderComponent {
+		
 		bool inheritRectFromTransform = false; // If true, shape will be set based on transform component each frame
 	};
 }
