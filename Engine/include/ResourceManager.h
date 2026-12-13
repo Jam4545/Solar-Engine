@@ -8,7 +8,11 @@ namespace Solar {
 	class ResourceManager {
 	public:
 		ResourceManager(SDL_Renderer& _renderer) : renderer(_renderer) {};
-		void CreateTexture(std::string name, std::string texFilePath);
+		~ResourceManager();
+
+		void LoadTexture(std::string name, std::string texFilePath);
+		void UnloadTexture(std::string name);
+		void UnloadAll();
 		std::shared_ptr<SDL_Texture> GetTexture(std::string name);
 
 	private:

@@ -3,8 +3,19 @@
 #include <iostream>
 
 namespace Solar {
-	void ResourceManager::CreateTexture(std::string name, std::string texFilePath)
+	ResourceManager::~ResourceManager() {
+		UnloadAll();
+	}
+
+	void ResourceManager::LoadTexture(std::string name, std::string texFilePath)
 	{
+		// Check if texture already exists
+		if (textures.contains(name)) {
+			std::cout << "Error: texture already exists with name: " << name << std::endl;
+			return;
+		}
+
+		// Load texture
 		SDL_Texture* texture = IMG_LoadTexture(&renderer, texFilePath.c_str());
 		if (texture) {
 			textures.insert(std::pair<std::string, std::shared_ptr<SDL_Texture>>( name, texture));
@@ -14,6 +25,20 @@ namespace Solar {
 		}
 	}
 
+	void ResourceManager::UnloadTexture(std::string name)
+	{
+		if (textures.contains(name)) {
+			SDL_DestroyTexture(textures[name].get());
+			textures[name].reset();
+			textures.erase(name);
+		}
+	}
+
+	void ResourceManager::UnloadAll() {
+		for (auto& x : textures) {
+			
+		}
+	}
 
 	std::shared_ptr<SDL_Texture>  ResourceManager::GetTexture(std::string name) {
 		if (textures.contains(name)) {

@@ -9,7 +9,9 @@ void DemoScene::Begin(Solar::Engine& engine) {
 
 	auto& resources = engine.GetResourceManager();
 
-	resources.CreateTexture("cat", "Resources/cat.png");
+	resources.LoadTexture("cat", "Resources/cat.png");
+	resources.LoadTexture("catty", "Resources/catty.png");
+	resources.LoadTexture("transparentCat", "Resources/catTransparent.png");
 
 	auto& OCS = engine.GetOCS();
 
@@ -30,7 +32,7 @@ void DemoScene::Begin(Solar::Engine& engine) {
 	auto& trans2 = OCS.AddComponent<Solar::Transform>(registry, childTestObj);
 	trans2.scale = { 500.f, 500.f };
 
-	OCS.AddComponent<Solar::RenderComponent>(registry, childTestObj, resources.GetTexture("cat"));
+	OCS.AddComponent<Solar::RenderComponent>(registry, childTestObj, resources.GetTexture("transparentCat"));
 
 	auto& pc2 = OCS.AddComponent<Solar::ParentChildComponent>(registry, childTestObj, testObj);
 	pc2.inheritTranslation = true;
@@ -47,6 +49,12 @@ void DemoScene::Update(Solar::Engine& engine, Solar::TimeManager& time) {
 	if (engine.GetInputManager().IsKeyDown(Solar::Key::SPACE)) {
 		engine.GetOCS().DestroyGameObject(registry, testObj);
 	}
+
+	if (engine.GetInputManager().IsKeyDown(Solar::Key::S)) {
+		engine.GetResourceManager().UnloadTexture("cat");
+	}
+
+	engine.GetResourceManager();
 }
 
 void DemoScene::Render(Solar::Engine& engine, Solar::TimeManager& time) {
