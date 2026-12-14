@@ -25,6 +25,7 @@ namespace Solar {
 		// Vector of systems, should already contain: RenderSystem, ParentChildSystem
 		std::vector<std::unique_ptr<Solar::BaseSystem>> systems;
 		
+		b2WorldDef worldDef;
 		b2WorldId worldId;
 	};
 }

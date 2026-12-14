@@ -75,6 +75,9 @@ set(ENTT_INCLUDE_HEADERS TRUE)
 
 FetchContent_MakeAvailable(EnTT)
 
+set(LIBRARY_OUTPUT_PATH "${CMAKE_BINARY_DIR}")
+set(EXECUTABLE_OUTPUT_PATH "${CMAKE_BINARY_DIR}")
+
 # Box2d
 FetchContent_Declare(
 	box2d

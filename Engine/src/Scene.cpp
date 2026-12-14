@@ -16,7 +16,7 @@ namespace Solar {
 
 	void Scene::Begin(Engine& engine)
 	{
-		b2WorldDef worldDef = b2DefaultWorldDef();
+		worldDef = b2DefaultWorldDef();
 		worldDef.gravity = b2Vec2(0.0f, -9.8f);
 		worldId = b2CreateWorld(&worldDef);
 
