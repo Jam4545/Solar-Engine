@@ -1,5 +1,4 @@
 #include "InputManager.h"
-#include <SDL3/SDL.h>
 
 namespace Solar {
 
@@ -28,7 +27,7 @@ namespace Solar {
 			prevMouseButtonStates[i] = false;
 		}
 	}
-	void InputManager::Update() {
+	void InputManager::Update(SDL_Event* event) {
 		// Ket keyboard state
 		for (int i = 0; i < SDL_SCANCODE_COUNT; i++)
 		{
@@ -45,26 +44,23 @@ namespace Solar {
 			prevMouseButtonStates[i] = mouseButtonStates[i];
 		}
 
-		SDL_Event event;
-		SDL_PollEvent(&event);
-
-		if (event.button.type == SDL_EVENT_MOUSE_BUTTON_DOWN) {
-			if (event.button.button == SDL_BUTTON_LEFT) mouseButtonStates[0] = true;
-			if (event.button.button == SDL_BUTTON_MIDDLE) mouseButtonStates[1] = true;
-			if (event.button.button == SDL_BUTTON_RIGHT) mouseButtonStates[2] = true;
+		if (event->button.type == SDL_EVENT_MOUSE_BUTTON_DOWN) {
+			if (event->button.button == SDL_BUTTON_LEFT) mouseButtonStates[0] = true;
+			if (event->button.button == SDL_BUTTON_MIDDLE) mouseButtonStates[1] = true;
+			if (event->button.button == SDL_BUTTON_RIGHT) mouseButtonStates[2] = true;
 		}
 
-		if (event.button.type == SDL_EVENT_MOUSE_BUTTON_UP) {
-			if (event.button.button == SDL_BUTTON_LEFT) mouseButtonStates[0] = false;
-			if (event.button.button == SDL_BUTTON_MIDDLE) mouseButtonStates[1] = false;
-			if (event.button.button == SDL_BUTTON_RIGHT) mouseButtonStates[2] = false;
+		if (event->button.type == SDL_EVENT_MOUSE_BUTTON_UP) {
+			if (event->button.button == SDL_BUTTON_LEFT) mouseButtonStates[0] = false;
+			if (event->button.button == SDL_BUTTON_MIDDLE) mouseButtonStates[1] = false;
+			if (event->button.button == SDL_BUTTON_RIGHT) mouseButtonStates[2] = false;
 		}
 
 		// Mouse scrolling state
 		mouseScrollDelta = 0;
 
-		if (event.button.type == SDL_EVENT_MOUSE_WHEEL) {
-			mouseScrollDelta = event.wheel.y;
+		if (event->button.type == SDL_EVENT_MOUSE_WHEEL) {
+			mouseScrollDelta = event->wheel.y;
 		}
 
 		// Get mouse positon

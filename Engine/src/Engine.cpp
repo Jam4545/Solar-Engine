@@ -58,8 +58,20 @@ namespace Solar {
 			// Update time
 			impl->timeManager->Update();
 
-			// Handle input
-			impl->inputManager->Update();
+
+			SDL_Event event;
+			while (SDL_PollEvent(&event)) {
+				ImGui_ImplSDL3_ProcessEvent(&event);
+				impl->inputManager->Update(&event);
+				if (event.type == SDL_EVENT_QUIT) {
+					std::cout << "SDL EVENT QUIT\n";
+					return 1;
+				}
+			}
+
+
+
+
 			application.HandleInput(*this, *impl->timeManager.get());
 
 			// Update

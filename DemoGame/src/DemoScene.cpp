@@ -5,13 +5,19 @@
 
 void DemoScene::Begin(Solar::Engine& engine) {
 
+	// Default scene function
 	Scene::Begin(engine);
 
+	// Load textures
 	auto& resources = engine.GetResourceManager();
 
 	resources.LoadTexture("cat", "Resources/cat.png");
 	resources.LoadTexture("catty", "Resources/catty.png");
 	resources.LoadTexture("transparentCat", "Resources/catTransparent.png");
+
+	// Systems
+	systems.push_back(std::make_unique<PlayerInputSystem>(engine.GetInputManager()));
+
 
 	auto& OCS = engine.GetOCS();
 
@@ -28,20 +34,31 @@ void DemoScene::Begin(Solar::Engine& engine) {
 		OCS.AddComponent<Solar::RenderComponent>(registry, testObj, "cat", 5);
 		OCS.AddComponent<PlayerInputComponent>(registry, testObj);
 		OCS.AddComponent<Solar::ParentChildComponent>(registry, testObj);
-
-		// Create object 2
-		childTestObj = OCS.CreateGameObject(registry);
 	}
 
-	auto& trans2 = OCS.AddComponent<Solar::Transform>(registry, childTestObj);
-	trans2.scale = { 500.f, 500.f };
+	// Create object 2
+	{
 
-	OCS.AddComponent<Solar::RenderComponent>(registry, childTestObj, "transparentCat", 1);
+		childTestObj = OCS.CreateGameObject(registry);
 
-	auto& pc2 = OCS.AddComponent<Solar::ParentChildComponent>(registry, childTestObj, testObj);
-	pc2.inheritTranslation = true;
 
-	systems.push_back(std::make_unique<PlayerInputSystem>(engine.GetInputManager()));
+		auto& trans2 = OCS.AddComponent<Solar::Transform>(registry, childTestObj);
+		trans2.scale = { 500.f, 500.f };
+
+		OCS.AddComponent<Solar::RenderComponent>(registry, childTestObj, "transparentCat", 1);
+
+		auto& pc2 = OCS.AddComponent<Solar::ParentChildComponent>(registry, childTestObj, testObj);
+		pc2.inheritTranslation = true;
+	}
+
+	// Create object 3
+	{
+		floorObj = OCS.CreateGameObject(registry);
+
+		auto& trans3 = OCS.AddComponent<Solar::Transform>(registry, floorObj);
+		auto& rend3 = OCS.AddComponent<Solar::RenderComponent>(registry, floorObj);
+		rend3.tex = "catty";
+	}
 }
 
 void DemoScene::HandleInput(Solar::Engine& engine, Solar::TimeManager& time) {
@@ -72,4 +89,14 @@ void DemoScene::Render(Solar::Engine& engine, Solar::TimeManager& time) {
 
 void DemoScene::ImGuiRender(Solar::Engine& engine, Solar::TimeManager& time) {
 	Scene::ImGuiRender(engine, time);
+	ImGui::Begin("ImGuiWindow");
+
+	ImGui::Text(("FPS: " + std::to_string(engine.GetTimeManager().FPS())).c_str());
+	//ImGui::Text(("Delta time: " + std::to_string(engine.GetTimeManager().DeltaTime())).c_str());
+
+	auto& trans = engine.GetOCS().GetComponent<Solar::Transform>(registry, floorObj);
+
+	ImGui::SliderFloat2("Floor pos", &trans.translation.x, 0.f, 800.f);
+
+	ImGui::End();
 }

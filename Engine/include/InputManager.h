@@ -1,12 +1,13 @@
 #pragma once
 #include "SolarTypes.h"
+#include <SDL3/SDL.h>
 
 namespace Solar {
 	class InputManager {
 	public:
 		
 		void Init();
-		void Update();
+		void Update(SDL_Event* event);
 
 		bool IsKeyDown(Key key);
 		bool IsKeyPressed(Key key);

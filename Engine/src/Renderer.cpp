@@ -32,6 +32,10 @@ namespace Solar {
 		IMGUI_CHECKVERSION();
 		ImGui::CreateContext();
 
+		ImGuiIO& io = ImGui::GetIO(); 
+		io.ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard;
+		io.ConfigFlags |= ImGuiConfigFlags_DockingEnable;
+
 		// Setup Platform/Renderer backends
 		ImGui_ImplSDL3_InitForSDLRenderer(window.get(), renderer.get());
 		ImGui_ImplSDLRenderer3_Init(renderer.get());
@@ -39,23 +43,11 @@ namespace Solar {
 
 	int Renderer::BeginFrame()
 	{
-		
-		SDL_Event event;
-		while (SDL_PollEvent(&event)) {
-			ImGui_ImplSDL3_ProcessEvent(&event);
-			if (event.type == SDL_EVENT_QUIT) {
-				std::cout << "SDL EVENT QUIT\n";
-				return 1;
-			}
-		}
-
-		ImGuiIO& io = ImGui::GetIO();
-		io.ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard;
-		io.ConfigFlags |= ImGuiConfigFlags_DockingEnable;
 
 		ImGui_ImplSDLRenderer3_NewFrame();
 		ImGui_ImplSDL3_NewFrame();
 		ImGui::NewFrame();
+
 		SDL_SetRenderDrawColor(renderer.get(), 255, 223, 186, 255);
 		SDL_RenderClear(renderer.get());
 

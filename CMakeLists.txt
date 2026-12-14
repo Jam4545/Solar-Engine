@@ -101,6 +101,7 @@ add_library(Engine STATIC
 	Engine/src/Systems/RenderSystem.cpp
 	Engine/src/Systems/ParentChildSystem.cpp
 	Engine/src/Systems/CollisionSystem.cpp
+	Engine/src/Systems/PhysicsSystem.cpp
 )
 
 target_include_directories(Engine PUBLIC Engine/include
