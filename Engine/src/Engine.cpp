@@ -8,6 +8,7 @@
 
 #include <SDL3/SDL.h>
 #include <SDL3_image/SDL_image.h>
+#include <box2d/box2d.h>
 
 #include <memory>
 #include <vector>
@@ -110,6 +111,7 @@ namespace Solar {
 	{
 		return *impl->timeManager.get();
 	}
+
 	ResourceManager& Solar::Engine::GetResourceManager()
 	{
 		return *impl->resourceManager.get();

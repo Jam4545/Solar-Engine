@@ -5,6 +5,7 @@
 #include "Systems/System.h"
 #include "Engine.h"
 #include "TimeManager.h"
+#include <box2d/box2d.h>
 
 namespace Solar {
 
@@ -19,7 +20,11 @@ namespace Solar {
 		virtual void Render(Engine& engine, TimeManager& time);
 		virtual void ImGuiRender(Engine& engine, TimeManager& time);
 
+		b2WorldId& GetB2WorldId();
+
 		entt::registry registry;
+
+		// Vector of systems, should already contain: RenderSystem, ParentChildSystem
 		std::vector<std::unique_ptr<Solar::BaseSystem>> systems;
 	};
 }

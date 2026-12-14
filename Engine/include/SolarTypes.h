@@ -17,7 +17,10 @@ namespace Solar
 	};
 
 	struct float2 {
-		float x, y;
+		float2() = default;
+		float2(float _x, float _y) : x(_x), y(_y) {};
+
+		float x = 0, y = 0;
 	};
 
 	struct float3 {
