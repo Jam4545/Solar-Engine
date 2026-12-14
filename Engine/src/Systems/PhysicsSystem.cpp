@@ -14,6 +14,15 @@ namespace Solar {
 			auto& trans = view.get<Solar::Transform>(entity);
 			auto& col = view.get<ColliderComponent>(entity);
 
+			if (!col.posInitialised) {
+				b2Vec2 pos = { trans.translation.x, trans.translation.y };
+				b2Rot rot;
+				rot.s = sin(trans.rotation);
+				rot.c = cos(trans.rotation);
+				b2Body_SetTransform(col.bodyId, pos, rot);
+				col.posInitialised = true;
+			}
+
 			auto b2Pos = b2Body_GetPosition(col.bodyId);
 			trans.translation.x = b2Pos.x;
 			trans.translation.y = b2Pos.y;

@@ -34,7 +34,9 @@ void DemoScene::Begin(Solar::Engine& engine) {
 		OCS.AddComponent<Solar::RenderComponent>(registry, testObj, "cat", 5);
 		OCS.AddComponent<PlayerInputComponent>(registry, testObj);
 		OCS.AddComponent<Solar::ParentChildComponent>(registry, testObj);
-		OCS.AddComponent<Solar::ColliderComponent>(registry, testObj, worldId);
+		auto& col = OCS.AddComponent<Solar::ColliderComponent>(registry, testObj, worldId);
+		col.SetBoxCollider(trans.scale);
+		col.SetBodyType(b2BodyType::b2_dynamicBody);
 	}
 
 	// Create object 2
@@ -56,12 +58,16 @@ void DemoScene::Begin(Solar::Engine& engine) {
 	{
 		floorObj = OCS.CreateGameObject(registry);
 
-		auto& trans3 = OCS.AddComponent<Solar::Transform>(registry, floorObj);
-		trans3.translation = Solar::float2(200.f, 600.f);
-		trans3.scale = Solar::float2(800.f, 100.f);
+		auto& trans = OCS.AddComponent<Solar::Transform>(registry, floorObj);
+		trans.translation = Solar::float2(200.f, 600.f);
+		trans.scale = Solar::float2(800.f, 100.f);
 
-		auto& rend3 = OCS.AddComponent<Solar::RenderComponent>(registry, floorObj);
-		rend3.tex = "catty";
+		auto& rend = OCS.AddComponent<Solar::RenderComponent>(registry, floorObj);
+		rend.tex = "catty";
+
+		auto& col = OCS.AddComponent<Solar::ColliderComponent>(registry, floorObj, worldId);
+		col.SetBoxCollider(trans.scale);
+		col.SetBodyType(b2BodyType::b2_staticBody);
 	}
 }
 
@@ -84,6 +90,14 @@ void DemoScene::Update(Solar::Engine& engine, Solar::TimeManager& time) {
 		renderComp.flipVertical = !renderComp.flipVertical;
 	}
 
+	auto& catCol = engine.GetOCS().GetComponent<Solar::ColliderComponent>(registry, testObj);
+	if (engine.GetInputManager().IsKeyDown(Solar::Key::UP)) {
+		b2Body_ApplyForce(catCol.bodyId, b2Vec2(0,-10), )
+	}
+
+	auto& trans = engine.GetOCS().GetComponent<Solar::Transform>(registry, floorObj);
+	auto& col = engine.GetOCS().GetComponent<Solar::ColliderComponent>(registry, floorObj);
+	col.SetBoxCollider(trans.scale);
 	engine.GetResourceManager();
 }
 

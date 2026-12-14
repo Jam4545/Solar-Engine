@@ -4,12 +4,13 @@
 
 namespace Solar {
 	struct ColliderComponent : public Component {
-		ColliderComponent(b2WorldId& worldId) {
+	public:
+		ColliderComponent(b2WorldId& _worldId) : worldId(_worldId) {
 			bodyDef = b2DefaultBodyDef();
 			bodyDef.position = b2Pos_zero;
-			bodyDef.type = b2_dynamicBody;
+			//bodyDef.type = b2_dynamicBody;
 			bodyId = b2CreateBody(worldId, &bodyDef);
-			colliderShape = b2MakeBox(50.f, 10.f);
+			colliderShape = b2MakeBox(10.f, 10.f);
 
 			shapeDef = b2DefaultShapeDef();
 			shapeDef.density = 1.f;
@@ -17,9 +18,30 @@ namespace Solar {
 			b2CreatePolygonShape(bodyId, &shapeDef, &colliderShape);
 		};
 
-		b2BodyDef bodyDef;
+		void SetBoxCollider(float2 size) {
+			colliderShape = b2MakeBox(size.x / 2, size.y / 2);
+			RemakeBody();
+		};
+		
+		void SetBodyType(b2BodyType type) {
+			bodyDef.type = type;
+			RemakeBody();
+		};
+
 		b2BodyId bodyId;
+	private:
+		b2BodyDef bodyDef;
 		b2Polygon colliderShape;
 		b2ShapeDef shapeDef;
+		bool posInitialised = false;
+		b2WorldId& worldId;
+
+		friend class PhysicsSystem;
+
+		void RemakeBody() {
+			bodyId = b2CreateBody(worldId, &bodyDef);
+			b2CreatePolygonShape(bodyId, &shapeDef, &colliderShape);
+			posInitialised = false;
+		}
 	};
 }
