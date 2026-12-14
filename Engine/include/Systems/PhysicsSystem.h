@@ -7,14 +7,9 @@
 namespace Solar {
 	class PhysicsSystem : public BaseSystem {
 	public:
-		PhysicsSystem();
-
-		b2WorldId& GetB2WorldId();
+		//PhysicsSystem(b2WorldId& _worldId) : worldId(_worldId) {};
 
 	private:
-		b2WorldDef worldDef;
-		b2WorldId worldId;
-
-		friend class Engine;
+		//b2WorldId& worldId;
 	};
 }

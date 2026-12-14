@@ -16,8 +16,13 @@ namespace Solar {
 
 	void Scene::Begin(Engine& engine)
 	{
+		b2WorldDef worldDef = b2DefaultWorldDef();
+		worldDef.gravity = b2Vec2(0.0f, -9.8f);
+		worldId = b2CreateWorld(&worldDef);
+
 		systems.push_back(std::make_unique<Solar::RenderSystem>(engine.GetRenderer(), engine.GetResourceManager()));
 		systems.push_back(std::make_unique<Solar::ParentChildSystem>());
+		//systems.push_back(std::make_unique<Solar::PhysicsSystem>(worldId));
 	}
 
 	void Scene::HandleInput(Engine& engine, TimeManager& time)
@@ -46,16 +51,5 @@ namespace Solar {
 		for (auto& system : systems) {
 			system->ImGuiRender(registry, time);
 		}
-	}
-
-	b2WorldId& Solar::Scene::GetB2WorldId()
-	{
-		for (int i = 0; i < systems.size(); i++) {
-			
-			if (PhysicsSystem* x = dynamic_cast<PhysicsSystem*>(systems[i].get())) {
-				return x->GetB2WorldId();
-			}
-		}
-		std::cout << "Error: B2WorldId could not be found, does systems contain PhysicsSystem?\n";
 	}
 }

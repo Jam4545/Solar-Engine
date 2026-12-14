@@ -77,11 +77,12 @@ FetchContent_MakeAvailable(EnTT)
 
 # Box2d
 FetchContent_Declare(
-	Box2D
+	box2d
 	GIT_REPOSITORY https://github.com/erincatto/box2d.git
 	GIT_TAG v3.2.0
+	GIT_SHALLOW TRUE
 )
-FetchContent_MakeAvailable(Box2D)
+FetchContent_MakeAvailable(box2d)
 
 ########################################### ADD ENGINE LIBRARY AND GAME .EXE
 # Define the engine as a library
@@ -114,7 +115,7 @@ ${imgui_SOURCE_DIR}/backends
 ${EnTT_SOURCE_DIR}/single_include
 )
 target_compile_features(Engine PUBLIC cxx_std_20)
-target_link_libraries(Engine PUBLIC SDL3::SDL3 SDL3_image::SDL3_image imgui EnTT::EnTT box2d::box2d)
+target_link_libraries(Engine PUBLIC SDL3::SDL3 SDL3_image::SDL3_image imgui EnTT::EnTT box2d)
 
 # Define DemoGame as a library
 add_library(DemoGame STATIC 
