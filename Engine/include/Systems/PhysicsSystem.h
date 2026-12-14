@@ -7,9 +7,11 @@
 namespace Solar {
 	class PhysicsSystem : public BaseSystem {
 	public:
-		//PhysicsSystem(b2WorldId& _worldId) : worldId(_worldId) {};
-
+		PhysicsSystem(b2WorldId& _worldId) : worldId(_worldId) {};
+		void Update(entt::registry& reg, TimeManager& time);
 	private:
-		//b2WorldId& worldId;
+		b2WorldId& worldId;
+		float timeStep = 1.f / 60.f;
+		int subStepCount = 4;
 	};
 }

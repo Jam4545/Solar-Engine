@@ -34,6 +34,7 @@ void DemoScene::Begin(Solar::Engine& engine) {
 		OCS.AddComponent<Solar::RenderComponent>(registry, testObj, "cat", 5);
 		OCS.AddComponent<PlayerInputComponent>(registry, testObj);
 		OCS.AddComponent<Solar::ParentChildComponent>(registry, testObj);
+		OCS.AddComponent<Solar::ColliderComponent>(registry, testObj, worldId);
 	}
 
 	// Create object 2
