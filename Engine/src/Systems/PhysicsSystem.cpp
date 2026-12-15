@@ -23,6 +23,7 @@ namespace Solar {
 				trans.SetPosition(float2(_b2Pos.x, _b2Pos.y));
 
 				b2Rot _b2Rot = b2Body_GetRotation(col.bodyId);
+				
 				trans.SetRotation(float2(_b2Rot.c, _b2Rot.s));
 			}
 		}

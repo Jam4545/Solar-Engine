@@ -1,4 +1,5 @@
 #include "InputManager.h"
+#include "InputManager.h"
 
 namespace Solar {
 
@@ -27,18 +28,8 @@ namespace Solar {
 			prevMouseButtonStates[i] = false;
 		}
 	}
-	void InputManager::Update(SDL_Event* event) {
-		// Ket keyboard state
-		for (int i = 0; i < SDL_SCANCODE_COUNT; i++)
-		{
-			prevKeyStates[i] = keyStates[i];
-		}
-		const bool* SDLKeyStates = SDL_GetKeyboardState(NULL);
-		for (int i = 0; i < SDL_SCANCODE_COUNT; i++)
-		{
-			keyStates[i] = SDLKeyStates[i];
-		}
 
+	void InputManager::UpdateMouse(SDL_Event* event) {
 		// Get mouse button state
 		for (int i = 0; i < 3; i++) {
 			prevMouseButtonStates[i] = mouseButtonStates[i];
@@ -69,6 +60,20 @@ namespace Solar {
 
 	}
 
+	void InputManager::UpdateKeyboard()
+	{
+		// Ket keyboard state
+		for (int i = 0; i < SDL_SCANCODE_COUNT; i++)
+		{
+			prevKeyStates[i] = keyStates[i];
+		}
+		const bool* SDLKeyStates = SDL_GetKeyboardState(NULL);
+		for (int i = 0; i < SDL_SCANCODE_COUNT; i++)
+		{
+			keyStates[i] = SDLKeyStates[i];
+		}
+	}
+
 	bool InputManager::IsKeyDown(Key key){
 		return keyStates[KeyToSDLScancode(key)];
 	}
@@ -92,12 +97,16 @@ namespace Solar {
 	}
 
 	bool InputManager::IsMouseButtonPressed(MouseButton button) {
-		if (!prevMouseButtonStates[button]) return mouseButtonStates[button];
+		if (!prevMouseButtonStates[button] && mouseButtonStates[button]) {
+			return true;
+		}
 		return false;
 	}
 
 	bool InputManager::IsMouseButtonReleased(MouseButton button) {
-		if (prevMouseButtonStates[button]) return !mouseButtonStates[button];
+		if (prevMouseButtonStates[button] && !mouseButtonStates[button]) {
+			return true;
+		}
 		return false;
 	}
 

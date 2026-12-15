@@ -61,14 +61,16 @@ namespace Solar {
 
 
 			SDL_Event event;
+			bool test = true;
 			while (SDL_PollEvent(&event)) {
 				ImGui_ImplSDL3_ProcessEvent(&event);
-				impl->inputManager->Update(&event);
+				impl->inputManager->UpdateMouse(&event);
 				if (event.type == SDL_EVENT_QUIT) {
 					std::cout << "SDL EVENT QUIT\n";
 					return 1;
 				}
 			}
+			impl->inputManager->UpdateKeyboard();
 
 
 

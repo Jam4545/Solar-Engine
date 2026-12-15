@@ -20,6 +20,8 @@ namespace Solar {
 
 		b2BodyId* bodyId;
 		bool boundToB2Body = false;
+		bool colliderInheritsFromShape = false;
+
 	public:
 		inline void BindToB2Body(b2BodyId* _bodyId) { 
 			bodyId = _bodyId; 
@@ -27,6 +29,10 @@ namespace Solar {
 			b2Body_SetTransform(*bodyId, b2Pos(translation.x, translation.y), b2Rot(rotation.x, rotation.y));
 		}; // Binds the transfrom to a box2d body
 		inline void UnbindB2Body() { boundToB2Body = false; };
+
+		inline void SetColliderShapeInheritence(bool x) { // If true, automatically sets collider equal to the size of this object
+			colliderInheritsFromShape = x;
+		}
 
 		inline void SetPosition(float2 newPos) {
 			translation = newPos;

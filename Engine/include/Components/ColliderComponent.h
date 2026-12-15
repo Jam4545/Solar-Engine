@@ -9,12 +9,13 @@ namespace Solar {
 			bodyDef = b2DefaultBodyDef();
 			bodyDef.position = b2Pos_zero;
 			bodyDef.type = b2_dynamicBody;
+			bodyDef.motionLocks.angularZ = false;
 			bodyId = b2CreateBody(worldId, &bodyDef);
 			colliderShape = b2MakeBox(10.f, 10.f);
 
 			shapeDef = b2DefaultShapeDef();
-			shapeDef.density = 1.f;
-			shapeDef.material.friction = 0.3f;
+			shapeDef.density = 10.f;
+			shapeDef.material.friction = 1.3f;
 			shapeId = b2CreatePolygonShape(bodyId, &shapeDef, &colliderShape);
 		};
 
@@ -24,6 +25,12 @@ namespace Solar {
 			shapeId = b2CreatePolygonShape(bodyId, &shapeDef, &colliderShape);
 		};
 		
+		//void SetCircleCollider(float radius) {
+		//	b2DestroyShape(shapeId, false);
+		//	colliderShape = b2MakeRoundedBox(radius, radius, radius);
+		//	shapeId = b2CreatePolygonShape(bodyId, &shapeDef, &colliderShape);
+		//}
+
 		void SetBodyType(b2BodyType type) {
 			b2Body_SetType(bodyId, type);
 		};
