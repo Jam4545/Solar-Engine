@@ -20,11 +20,10 @@ namespace Solar {
 				auto& col = view.get<ColliderComponent>(entity);
 
 				b2Pos _b2Pos = b2Body_GetPosition(col.bodyId);
-				trans.SetPosition(float2(_b2Pos.x, _b2Pos.y));
+				trans.translation = float2(_b2Pos.x, _b2Pos.y);
 
 				b2Rot _b2Rot = b2Body_GetRotation(col.bodyId);
-				
-				trans.SetRotation(float2(_b2Rot.c, _b2Rot.s));
+				trans.rotation = float2(_b2Rot.c, _b2Rot.s);
 			}
 		}
 	}

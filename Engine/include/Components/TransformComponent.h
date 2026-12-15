@@ -39,8 +39,9 @@ namespace Solar {
 			if(boundToB2Body) b2Body_SetTransform(*bodyId, b2Pos(translation.x, translation.y), b2Rot(rotation.x, rotation.y));
 		};
 
-		inline void Move(float2 move) {
+		inline void Move(float2 move) { // Moves the position by the given amount (This is not affected by physics and will override colliders, use b2Body_ApplyForce() for a physical move
 			translation += move;
+			if(boundToB2Body) b2Body_SetTransform(*bodyId, b2Pos(translation.x, translation.y), b2Rot(rotation.x, rotation.y));
 		}
 
 		inline void SetScale(float2 newScale) {
@@ -57,13 +58,11 @@ namespace Solar {
 		inline float2 GetRotation() { return rotation; };
 
 		inline void SetRotationAngleDegrees(float angle) { // Sets rotation to angle in radians
-			rotation.x = cos(angle * deg2rad);
-			rotation.y = sin(angle * deg2rad);
+			SetRotation(float2(cos(angle * deg2rad), sin(angle * deg2rad)));
 		};
 
 		inline void SetRotationAngleRadians(float angle) { // Sets rotation to angle in radians
-			rotation.x = cos(angle);
-			rotation.y = sin(angle);
+			SetRotation(float2(angle * deg2rad, angle * deg2rad));
 		};
 
 		inline float GetRotationAngleDegrees() {
@@ -76,6 +75,7 @@ namespace Solar {
 			return x;
 		};
 
+		friend class PhysicsSystem;
 		Transform() = default;
 	};
 }
