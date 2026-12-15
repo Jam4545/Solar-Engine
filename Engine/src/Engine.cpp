@@ -87,6 +87,8 @@ namespace Solar {
 			// ImGui render
 			application.ImGuiRender(*this, *impl->timeManager.get());
 
+
+
 			impl->renderer->EndFrame();
 		};
 		return 0;

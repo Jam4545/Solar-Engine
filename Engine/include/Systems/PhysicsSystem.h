@@ -11,7 +11,8 @@ namespace Solar {
 		void Update(entt::registry& reg, TimeManager& time);
 	private:
 		b2WorldId& worldId;
-		float timeStep = 1.f / 60.f;
+		float fixedTimeStep = 1.f / 60.f;
 		int subStepCount = 4;
+		float timeSinceLastStep = 0;
 	};
 }
