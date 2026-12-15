@@ -31,7 +31,7 @@ void DemoScene::Begin(Solar::Engine& engine) {
 
 		trans.SetPosition({ 400.f, 0.f });
 		trans.SetScale({ 200.f, 200.f });
-		col.SetBoxCollider(trans.GetScale());
+		col.SetCircleCollider(trans.GetScale().x / 2);
 
 		trans.BindToB2Body(&col.bodyId);
 
@@ -105,7 +105,7 @@ void DemoScene::Update(Solar::Engine& engine, Solar::TimeManager& time) {
 
 		trans.SetPosition({ 400.f, 0.f });
 		trans.SetScale({ 200.f, 200.f });
-		col.SetBoxCollider(trans.GetScale());
+		col.SetCircleCollider(trans.GetScale().x / 2);
 
 		trans.BindToB2Body(&col.bodyId);
 

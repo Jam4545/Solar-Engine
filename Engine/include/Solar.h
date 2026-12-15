@@ -10,7 +10,7 @@
 #include "Components/TransformComponent.h"
 #include "Components/RenderComponent.h"
 #include "Components/ParentChildComponent.h"
-#include "Components/BoxColliderComponent.h"
+#include "Components/ColliderComponent.h"
 
 #include "Renderer.h"
 #include "ObjectComponentSystem.h"
