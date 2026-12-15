@@ -29,12 +29,7 @@ namespace Solar {
 		}
 	}
 
-	void InputManager::UpdateMouse(SDL_Event* event) {
-		// Get mouse button state
-		for (int i = 0; i < 3; i++) {
-			prevMouseButtonStates[i] = mouseButtonStates[i];
-		}
-
+	void InputManager::UpdateEvents(SDL_Event* event) {
 		if (event->button.type == SDL_EVENT_MOUSE_BUTTON_DOWN) {
 			if (event->button.button == SDL_BUTTON_LEFT) mouseButtonStates[0] = true;
 			if (event->button.button == SDL_BUTTON_MIDDLE) mouseButtonStates[1] = true;
@@ -54,13 +49,9 @@ namespace Solar {
 			mouseScrollDelta = event->wheel.y;
 		}
 
-		// Get mouse positon
-		SDL_GetMouseState(&mousePosition.x, &mousePosition.y);
-
-
 	}
 
-	void InputManager::UpdateKeyboard()
+	void InputManager::UpdateFixed()
 	{
 		// Ket keyboard state
 		for (int i = 0; i < SDL_SCANCODE_COUNT; i++)
@@ -72,6 +63,15 @@ namespace Solar {
 		{
 			keyStates[i] = SDLKeyStates[i];
 		}
+
+		// Get mouse button state
+		for (int i = 0; i < 3; i++) {
+			prevMouseButtonStates[i] = mouseButtonStates[i];
+		}
+
+
+		// Get mouse positon
+		SDL_GetMouseState(&mousePosition.x, &mousePosition.y);
 	}
 
 	bool InputManager::IsKeyDown(Key key){
@@ -97,6 +97,9 @@ namespace Solar {
 	}
 
 	bool InputManager::IsMouseButtonPressed(MouseButton button) {
+		if (mouseButtonStates[button]) {
+			int hello = 3 + 2;
+		}
 		if (!prevMouseButtonStates[button] && mouseButtonStates[button]) {
 			return true;
 		}

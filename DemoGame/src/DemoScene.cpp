@@ -90,12 +90,12 @@ void DemoScene::Update(Solar::Engine& engine, Solar::TimeManager& time) {
 		engine.GetResourceManager().UnloadAll();
 	}
 
-	if (engine.GetInputManager().IsKeyReleased(Solar::Key::W)) {
+	if (engine.GetInputManager().IsKeyPressed(Solar::Key::W)) {
 		auto& renderComp = engine.GetOCS().GetComponent<Solar::RenderComponent>(registry, testObj);
 		renderComp.flipVertical = !renderComp.flipVertical;
 	}
 
-	if (engine.GetInputManager().IsMouseButtonReleased(Solar::MouseButton::MIDDLE_BUTTON)) {
+	if (engine.GetInputManager().IsMouseButtonPressed(Solar::MouseButton::MIDDLE_BUTTON)) {
 		auto& OCS = engine.GetOCS();
 		auto x = OCS.CreateGameObject(registry);
 

@@ -7,8 +7,8 @@ namespace Solar {
 	public:
 		
 		void Init();
-		void UpdateMouse(SDL_Event* event);
-		void UpdateKeyboard();
+		void UpdateEvents(SDL_Event* event);
+		void UpdateFixed();
 
 		bool IsKeyDown(Key key);
 		bool IsKeyPressed(Key key);

@@ -60,20 +60,19 @@ namespace Solar {
 			impl->timeManager->Update();
 
 
+			impl->inputManager->UpdateFixed();
+
 			SDL_Event event;
 			bool test = true;
 			while (SDL_PollEvent(&event)) {
 				ImGui_ImplSDL3_ProcessEvent(&event);
-				impl->inputManager->UpdateMouse(&event);
+				impl->inputManager->UpdateEvents(&event);
 				if (event.type == SDL_EVENT_QUIT) {
+
 					std::cout << "SDL EVENT QUIT\n";
 					return 1;
 				}
 			}
-			impl->inputManager->UpdateKeyboard();
-
-
-
 
 			application.HandleInput(*this, *impl->timeManager.get());
 
