@@ -12,9 +12,9 @@ namespace Solar {
 				auto& renderComp = view.get<RenderComponent>(entity);
 				if (renderComp.renderLayer == i) {
 					auto& transComp = view.get<Solar::Transform>(entity);
-					Rect rect = Rect(transComp.translation.x, transComp.translation.y, transComp.scale.x, transComp.scale.y);
+					Rect rect = Rect(transComp.GetPosition().x, transComp.GetPosition().y, transComp.GetScale().x, transComp.GetScale().y);
 
-					renderer.RenderSprite(rect, transComp.rotation, Colour(1, 1, 1, 1), resources.GetTexture(renderComp.tex), renderComp.flipHorizontal, renderComp.flipVertical);
+					renderer.RenderSprite(rect, transComp.GetRotationAngleDegrees(), Colour(1, 1, 1, 1), resources.GetTexture(renderComp.tex), renderComp.flipHorizontal, renderComp.flipVertical);
 				}
 			}
 		}

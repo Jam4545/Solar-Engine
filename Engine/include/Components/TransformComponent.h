@@ -1,19 +1,74 @@
 #pragma once
 #include <memory>
 #include <string>
+#include <box2d/box2d.h>
 
 #include "Component.h"
 #include "SolarTypes.h"
 #include "ObjectComponentSystem.h"
 
+#define deg2rad 0.0174533
+#define rad2deg 57.2958
 
 // TRANSFORM COMPONENT //
 namespace Solar {
 	struct Transform : public Component {
-	public:
+	private:
 		float2 translation = { 0.f,0.f };	// Local location in pixels
 		float2 scale = { 100.f, 100.f }; // Local size in pixels
-		float rotation = 0.f; // Local rotation in degrees 0->360
+		float2 rotation = { 1.f, 0.f }; // Rotation as a float2 (x = cos, y = sin)
+
+		b2BodyId* bodyId;
+		bool boundToB2Body = false;
+	public:
+		inline void BindToB2Body(b2BodyId* _bodyId) { 
+			bodyId = _bodyId; 
+			boundToB2Body = true; 
+			b2Body_SetTransform(*bodyId, b2Pos(translation.x, translation.y), b2Rot(rotation.x, rotation.y));
+		}; // Binds the transfrom to a box2d body
+		inline void UnbindB2Body() { boundToB2Body = false; };
+
+		inline void SetPosition(float2 newPos) {
+			translation = newPos;
+			if(boundToB2Body) b2Body_SetTransform(*bodyId, b2Pos(translation.x, translation.y), b2Rot(rotation.x, rotation.y));
+		};
+
+		inline void Move(float2 move) {
+			translation += move;
+		}
+
+		inline void SetScale(float2 newScale) {
+			scale = newScale;
+		};
+
+		inline void SetRotation(float2 newRotation) {
+			rotation = newRotation;
+			if (boundToB2Body) b2Body_SetTransform(*bodyId, b2Pos(translation.x, translation.y), b2Rot(rotation.x, rotation.y));
+		}
+
+		inline float2 GetPosition() { return translation; };
+		inline float2 GetScale() { return scale; };
+		inline float2 GetRotation() { return rotation; };
+
+		inline void SetRotationAngleDegrees(float angle) { // Sets rotation to angle in radians
+			rotation.x = cos(angle * deg2rad);
+			rotation.y = sin(angle * deg2rad);
+		};
+
+		inline void SetRotationAngleRadians(float angle) { // Sets rotation to angle in radians
+			rotation.x = cos(angle);
+			rotation.y = sin(angle);
+		};
+
+		inline float GetRotationAngleDegrees() {
+			auto x = atan2(rotation.y, rotation.x) * rad2deg;
+			return x;
+		};
+
+		inline float GetRotationAngleRadians() {
+			auto x = atan2(rotation.y, rotation.x);
+			return x;
+		};
 
 		Transform() = default;
 	};

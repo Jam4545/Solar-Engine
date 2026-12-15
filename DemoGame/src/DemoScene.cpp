@@ -26,17 +26,19 @@ void DemoScene::Begin(Solar::Engine& engine) {
 		testObj = OCS.CreateGameObject(registry);
 
 		auto& trans = OCS.AddComponent<Solar::Transform>(registry, testObj);
-		trans.translation = { 400.f, 0.f };
-		trans.scale = { 200.f, 200.f };
+		auto& col = OCS.AddComponent<Solar::ColliderComponent>(registry, testObj, worldId);
+		col.SetBodyType(b2BodyType::b2_dynamicBody);
 
-		//auto& Col = OCS.AddComponent<Solar::ColliderComponent>(registry, testObj, GetB2WorldId());
+		trans.SetPosition({ 400.f, 0.f });
+		trans.SetScale({ 200.f, 200.f });
+		col.SetBoxCollider(trans.GetScale());
+
+		trans.BindToB2Body(&col.bodyId);
 
 		OCS.AddComponent<Solar::RenderComponent>(registry, testObj, "cat", 5);
 		OCS.AddComponent<PlayerInputComponent>(registry, testObj);
 		OCS.AddComponent<Solar::ParentChildComponent>(registry, testObj);
-		auto& col = OCS.AddComponent<Solar::ColliderComponent>(registry, testObj, worldId);
-		col.SetBoxCollider(trans.scale);
-		col.SetBodyType(b2BodyType::b2_dynamicBody);
+
 	}
 
 	// Create object 2
@@ -46,7 +48,7 @@ void DemoScene::Begin(Solar::Engine& engine) {
 
 
 		auto& trans2 = OCS.AddComponent<Solar::Transform>(registry, childTestObj);
-		trans2.scale = { 500.f, 500.f };
+		trans2.SetScale({ 500.f, 500.f });
 
 		OCS.AddComponent<Solar::RenderComponent>(registry, childTestObj, "transparentCat", 1);
 
@@ -59,15 +61,18 @@ void DemoScene::Begin(Solar::Engine& engine) {
 		floorObj = OCS.CreateGameObject(registry);
 
 		auto& trans = OCS.AddComponent<Solar::Transform>(registry, floorObj);
-		trans.translation = Solar::float2(200.f, 600.f);
-		trans.scale = Solar::float2(800.f, 100.f);
+		auto& col = OCS.AddComponent<Solar::ColliderComponent>(registry, floorObj, worldId);
+
+		
+		trans.BindToB2Body(&col.bodyId);
+		col.SetBodyType(b2BodyType::b2_staticBody);
+
+		trans.SetPosition(float2(200.f, 600.f));
+		trans.SetScale(float2(800.f, 100.f));
+		col.SetBoxCollider(float2(800.f, 400.f));
 
 		auto& rend = OCS.AddComponent<Solar::RenderComponent>(registry, floorObj);
 		rend.tex = "catty";
-
-		auto& col = OCS.AddComponent<Solar::ColliderComponent>(registry, floorObj, worldId);
-		col.SetBoxCollider(trans.scale);
-		col.SetBodyType(b2BodyType::b2_staticBody);
 	}
 }
 
@@ -92,12 +97,12 @@ void DemoScene::Update(Solar::Engine& engine, Solar::TimeManager& time) {
 
 	auto& catCol = engine.GetOCS().GetComponent<Solar::ColliderComponent>(registry, testObj);
 	if (engine.GetInputManager().IsKeyDown(Solar::Key::UP)) {
-		b2Body_ApplyForce(catCol.bodyId, b2Vec2(0,-10), )
+		b2Body_ApplyForce(catCol.bodyId, b2Vec2(20, -10), b2Pos(0.5, 0.5), false);
 	}
 
 	auto& trans = engine.GetOCS().GetComponent<Solar::Transform>(registry, floorObj);
 	auto& col = engine.GetOCS().GetComponent<Solar::ColliderComponent>(registry, floorObj);
-	col.SetBoxCollider(trans.scale);
+	//col.SetBoxCollider(trans.scale);
 	engine.GetResourceManager();
 }
 
@@ -114,8 +119,8 @@ void DemoScene::ImGuiRender(Solar::Engine& engine, Solar::TimeManager& time) {
 
 	auto& trans = engine.GetOCS().GetComponent<Solar::Transform>(registry, floorObj);
 
-	ImGui::SliderFloat2("Floor pos", &trans.translation.x, 0.f, 800.f);
-	ImGui::SliderFloat2("Floor size", &trans.scale.x, 0.f, 800.f);
+	//ImGui::SliderFloat2("Floor pos", &trans.translation.x, 0.f, 800.f);
+	//ImGui::SliderFloat2("Floor size", &trans.scale.x, 0.f, 800.f);
 
 	ImGui::End();
 }

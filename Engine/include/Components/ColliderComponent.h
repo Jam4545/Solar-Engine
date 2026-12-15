@@ -18,8 +18,8 @@ namespace Solar {
 			b2CreatePolygonShape(bodyId, &shapeDef, &colliderShape);
 		};
 
-		void SetBoxCollider(float2 size) {
-			colliderShape = b2MakeBox(size.x / 2, size.y / 2);
+		void SetBoxCollider(float2 size) { // Set box collider x and y size
+			colliderShape = b2MakeBox(size.y / 2, size.x / 2);
 			RemakeBody();
 		};
 		
@@ -39,6 +39,9 @@ namespace Solar {
 		friend class PhysicsSystem;
 
 		void RemakeBody() {
+			bodyDef.position = b2Body_GetPosition(bodyId);
+			bodyDef.rotation = b2Body_GetRotation(bodyId);
+
 			bodyId = b2CreateBody(worldId, &bodyDef);
 			b2CreatePolygonShape(bodyId, &shapeDef, &colliderShape);
 			posInitialised = false;

@@ -11,13 +11,13 @@ void PlayerInputSystem::HandleInput(entt::registry& reg, Solar::TimeManager& tim
 		auto& inputComp = reg.get<PlayerInputComponent>(entity);
 
 		if (input.IsKeyDown(inputComp.leftKey)) {
-			transComp.translation.x -= 50.f * time.DeltaTime();
+			transComp.Move(float2(-50.f,0.f) * time.DeltaTime());
 		}
 		if (input.IsMouseButtonDown(Solar::MouseButton::RIGHT_BUTTON)) {
-			transComp.translation.x += 50.f * time.DeltaTime();
+			transComp.Move(float2(50.f,0.f) * time.DeltaTime());
 		}
 
 		//transComp.translation = input.GetMousePos();
-		transComp.rotation += input.GetMouseScrollWheelDelta() * 10.f;
+		//transComp.rotation += input.GetMouseScrollWheelDelta() * 10.f;
 	}
 }

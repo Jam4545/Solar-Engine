@@ -1,5 +1,60 @@
 #pragma once
 
+struct float2 {
+	float2() = default;
+	float2(float _x, float _y) : x(_x), y(_y) {};
+
+	float x = 0, y = 0;
+
+	float2 operator+(const float2& temp)
+	{
+		return float2((x + temp.x), (y + temp.y));
+	};
+
+	float2 operator-(const float2& temp)
+	{
+		return float2((x - temp.x), (y - temp.y));
+	};
+
+	float2 operator*(const float& temp)
+	{
+		return float2((x * temp), (y * temp));
+	};
+
+	float2 operator/(const float& temp)
+	{
+		return float2((x / temp), (y / temp));
+	};
+
+	void operator+=(const float2& temp)
+	{
+		x += temp.x;
+		y += temp.y;
+	};
+
+	void operator-=(const float2& temp)
+	{
+		x -= temp.x;
+		y -= temp.y;
+	};
+
+	void operator*=(const float& temp)
+	{
+		x *= temp;
+		y *= temp;
+	};
+
+	void operator/=(const float& temp)
+	{
+		x /= temp;
+		y /= temp;
+	};
+};
+
+struct float3 {
+	float x, y, z;
+};
+
 namespace Solar
 {
 	struct Rect { // Stores position and size
@@ -14,17 +69,6 @@ namespace Solar
 		float g = 1;
 		float b = 1;
 		float a = 1;
-	};
-
-	struct float2 {
-		float2() = default;
-		float2(float _x, float _y) : x(_x), y(_y) {};
-
-		float x = 0, y = 0;
-	};
-
-	struct float3 {
-		float x, y, z;
 	};
 
 	enum class Key {

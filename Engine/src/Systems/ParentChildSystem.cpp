@@ -13,9 +13,9 @@ namespace Solar {
 			if (view.contains(pc.parent)) {
 				auto& trans = view.get<Transform>(entity);
 				auto& parentTrans = view.get<Transform>(pc.parent);
-				if (pc.inheritTranslation) trans.translation = parentTrans.translation;
-				if (pc.inheritScale) trans.scale = parentTrans.scale;
-				if (pc.inheritRotation) trans.rotation = parentTrans.rotation;
+				if (pc.inheritTranslation) trans.SetPosition(parentTrans.GetPosition());
+				if (pc.inheritScale) trans.SetScale(parentTrans.GetScale());
+				if (pc.inheritRotation) trans.SetRotationAngleDegrees(parentTrans.GetRotationAngleDegrees());
 			}
 		}
 	}
