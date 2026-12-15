@@ -67,9 +67,9 @@ void DemoScene::Begin(Solar::Engine& engine) {
 		trans.BindToB2Body(&col.bodyId);
 		col.SetBodyType(b2BodyType::b2_staticBody);
 
-		trans.SetPosition(float2(200.f, 600.f));
+		trans.SetPosition(float2(400.f, 600.f));
 		trans.SetScale(float2(800.f, 100.f));
-		col.SetBoxCollider(float2(800.f, 400.f));
+		col.SetBoxCollider(trans.GetScale());
 
 		auto& rend = OCS.AddComponent<Solar::RenderComponent>(registry, floorObj);
 		rend.tex = "catty";
@@ -97,7 +97,7 @@ void DemoScene::Update(Solar::Engine& engine, Solar::TimeManager& time) {
 
 	auto& catCol = engine.GetOCS().GetComponent<Solar::ColliderComponent>(registry, testObj);
 	if (engine.GetInputManager().IsKeyDown(Solar::Key::UP)) {
-		b2Body_ApplyForce(catCol.bodyId, b2Vec2(20, -10), b2Pos(0.5, 0.5), false);
+		b2Body_ApplyForce(catCol.bodyId, b2Vec2(20, -10), b2Pos(100, 100), false);
 	}
 
 	auto& trans = engine.GetOCS().GetComponent<Solar::Transform>(registry, floorObj);
@@ -115,12 +115,17 @@ void DemoScene::ImGuiRender(Solar::Engine& engine, Solar::TimeManager& time) {
 	ImGui::Begin("ImGuiWindow");
 
 	ImGui::Text(("FPS: " + std::to_string(engine.GetTimeManager().FPS())).c_str());
-	//ImGui::Text(("Delta time: " + std::to_string(engine.GetTimeManager().DeltaTime())).c_str());
 
-	auto& trans = engine.GetOCS().GetComponent<Solar::Transform>(registry, floorObj);
+	auto& trans2 = engine.GetOCS().GetComponent<Solar::Transform>(registry, floorObj);
+	auto translation2 = trans2.GetPosition();
+	auto scale2 = trans2.GetScale();
+	ImGui::SliderFloat2("Floor pos 2", &translation2.x, 0.f, 2000.f);
+	ImGui::SliderFloat2("Floor size 2", &scale2.x, 1.f, 800.f);
 
-	//ImGui::SliderFloat2("Floor pos", &trans.translation.x, 0.f, 800.f);
-	//ImGui::SliderFloat2("Floor size", &trans.scale.x, 0.f, 800.f);
+	trans2.SetPosition(translation2);
+	trans2.SetScale(scale2);
+	auto& col2 = engine.GetOCS().GetComponent<Solar::ColliderComponent>(registry, floorObj);
+	col2.SetBoxCollider(trans2.GetScale());
 
 	ImGui::End();
 }

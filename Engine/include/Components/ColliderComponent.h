@@ -8,24 +8,24 @@ namespace Solar {
 		ColliderComponent(b2WorldId& _worldId) : worldId(_worldId) {
 			bodyDef = b2DefaultBodyDef();
 			bodyDef.position = b2Pos_zero;
-			//bodyDef.type = b2_dynamicBody;
+			bodyDef.type = b2_dynamicBody;
 			bodyId = b2CreateBody(worldId, &bodyDef);
 			colliderShape = b2MakeBox(10.f, 10.f);
 
 			shapeDef = b2DefaultShapeDef();
 			shapeDef.density = 1.f;
 			shapeDef.material.friction = 0.3f;
-			b2CreatePolygonShape(bodyId, &shapeDef, &colliderShape);
+			shapeId = b2CreatePolygonShape(bodyId, &shapeDef, &colliderShape);
 		};
 
 		void SetBoxCollider(float2 size) { // Set box collider x and y size
-			colliderShape = b2MakeBox(size.y / 2, size.x / 2);
-			RemakeBody();
+			b2DestroyShape(shapeId, false);
+			colliderShape = b2MakeBox(size.x / 2, size.y / 2);
+			shapeId = b2CreatePolygonShape(bodyId, &shapeDef, &colliderShape);
 		};
 		
 		void SetBodyType(b2BodyType type) {
-			bodyDef.type = type;
-			RemakeBody();
+			b2Body_SetType(bodyId, type);
 		};
 
 		b2BodyId bodyId;
@@ -33,18 +33,10 @@ namespace Solar {
 		b2BodyDef bodyDef;
 		b2Polygon colliderShape;
 		b2ShapeDef shapeDef;
+		b2ShapeId shapeId;
 		bool posInitialised = false;
 		b2WorldId& worldId;
 
 		friend class PhysicsSystem;
-
-		void RemakeBody() {
-			bodyDef.position = b2Body_GetPosition(bodyId);
-			bodyDef.rotation = b2Body_GetRotation(bodyId);
-
-			bodyId = b2CreateBody(worldId, &bodyDef);
-			b2CreatePolygonShape(bodyId, &shapeDef, &colliderShape);
-			posInitialised = false;
-		}
 	};
 }
