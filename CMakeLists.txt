@@ -124,6 +124,7 @@ target_link_libraries(Engine PUBLIC SDL3::SDL3 SDL3_image::SDL3_image imgui EnTT
 add_library(DemoGame STATIC 
 	DemoGame/src/DemoGame.cpp
 	DemoGame/src/DemoScene.cpp
+	DemoGame/src/TitleScreenScene.cpp
 
 	DemoGame/src/Systems/PlayerInputSystem.cpp
 )

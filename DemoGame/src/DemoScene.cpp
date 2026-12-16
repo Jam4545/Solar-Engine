@@ -19,7 +19,7 @@ void DemoScene::Begin(Solar::Engine& engine) {
 	systems.push_back(std::make_unique<PlayerInputSystem>(engine.GetInputManager()));
 
 
-	auto& OCS = engine.GetOCS();
+	auto& OCS = engine.GetECS();
 
 	// Create object 1
 	{
@@ -82,8 +82,8 @@ void DemoScene::HandleInput(Solar::Engine& engine, Solar::TimeManager& time) {
 
 void DemoScene::Update(Solar::Engine& engine, Solar::TimeManager& time) {
 	Scene::Update(engine, time);
-	if (engine.GetInputManager().IsKeyDown(Solar::Key::SPACE)) {
-		engine.GetOCS().DestroyGameObject(registry, testObj);
+	if (engine.GetInputManager().IsKeyDown(Solar::Key::A)) {
+		engine.GetECS().DestroyGameObject(registry, testObj);
 	}
 
 	if (engine.GetInputManager().IsKeyDown(Solar::Key::S)) {
@@ -91,12 +91,12 @@ void DemoScene::Update(Solar::Engine& engine, Solar::TimeManager& time) {
 	}
 
 	if (engine.GetInputManager().IsKeyPressed(Solar::Key::W)) {
-		auto& renderComp = engine.GetOCS().GetComponent<Solar::RenderComponent>(registry, testObj);
+		auto& renderComp = engine.GetECS().GetComponent<Solar::RenderComponent>(registry, testObj);
 		renderComp.flipVertical = !renderComp.flipVertical;
 	}
 
 	if (engine.GetInputManager().IsMouseButtonPressed(Solar::MouseButton::MIDDLE_BUTTON)) {
-		auto& OCS = engine.GetOCS();
+		auto& OCS = engine.GetECS();
 		auto x = OCS.CreateGameObject(registry);
 
 		auto& trans = OCS.AddComponent<Solar::Transform>(registry, x);
@@ -114,8 +114,9 @@ void DemoScene::Update(Solar::Engine& engine, Solar::TimeManager& time) {
 		OCS.AddComponent<Solar::ParentChildComponent>(registry, x);
 	}
 
-	auto& trans = engine.GetOCS().GetComponent<Solar::Transform>(registry, floorObj);
-	auto& col = engine.GetOCS().GetComponent<Solar::ColliderComponent>(registry, floorObj);
+	auto& trans = engine.GetECS().GetComponent<Solar::Transform>(registry, testObj);
+	auto& trans2 = engine.GetECS().GetComponent<Solar::Transform>(registry, floorObj);
+	auto& col = engine.GetECS().GetComponent<Solar::ColliderComponent>(registry, floorObj);
 	//col.SetBoxCollider(trans.scale);
 	engine.GetResourceManager();
 }
@@ -130,28 +131,28 @@ void DemoScene::ImGuiRender(Solar::Engine& engine, Solar::TimeManager& time) {
 
 	ImGui::Text(("FPS: " + std::to_string(engine.GetTimeManager().FPS())).c_str());
 
-	auto& trans = engine.GetOCS().GetComponent<Solar::Transform>(registry, testObj);
-	auto angle = trans.GetRotationAngleDegrees();
+	//auto& trans = engine.GetECS().GetComponent<Solar::Transform>(registry, floorObj);
+	//auto angle = trans.GetRotationAngleDegrees();
 
-	ImGui::SliderFloat("Box angle", &angle, -180.f, 180.f);
-	//trans.SetRotationAngleDegrees(angle);
+	//ImGui::SliderFloat("Box angle", &angle, -180.f, 180.f);
+	////trans.SetRotationAngleDegrees(angle);
 
 
-	auto& trans2 = engine.GetOCS().GetComponent<Solar::Transform>(registry, floorObj);
-	auto translation2 = trans2.GetPosition();
-	auto scale2 = trans2.GetScale();
-	auto angle2 = trans2.GetRotationAngleDegrees();
+	//auto& trans2 = engine.GetECS().GetComponent<Solar::Transform>(registry, floorObj);
+	//auto translation2 = trans2.GetPosition();
+	//auto scale2 = trans2.GetScale();
+	//auto angle2 = trans2.GetRotationAngleDegrees();
 
-	ImGui::SliderFloat2("Floor pos", &translation2.x, 0.f, 2000.f);
-	ImGui::SliderFloat2("Floor size", &scale2.x, 1.f, 800.f);
-	ImGui::SliderFloat("Floor angle", &angle2, -180.f, 180.f);
+	//ImGui::SliderFloat2("Floor pos", &translation2.x, 0.f, 2000.f);
+	//ImGui::SliderFloat2("Floor size", &scale2.x, 1.f, 800.f);
+	//ImGui::SliderFloat("Floor angle", &angle2, -180.f, 180.f);
 
-	trans2.SetPosition(translation2);
-	trans2.SetScale(scale2);
+	//trans2.SetPosition(translation2);
+	//trans2.SetScale(scale2);
 
-	auto& col2 = engine.GetOCS().GetComponent<Solar::ColliderComponent>(registry, floorObj);
-	col2.SetBoxCollider(trans2.GetScale());
-	trans2.SetRotationAngleDegrees(angle2);
+	//auto& col2 = engine.GetECS().GetComponent<Solar::ColliderComponent>(registry, floorObj);
+	//col2.SetBoxCollider(trans2.GetScale());
+	//trans2.SetRotationAngleDegrees(angle2);
 
 	ImGui::End();
 }

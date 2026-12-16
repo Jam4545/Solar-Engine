@@ -1,12 +1,10 @@
 #include "DemoGame.h"
+#include "TitleScreenScene.h"
+#include "DemoScene.h"
 
 void Demo::DemoGame::Begin(Solar::Engine& engine)
 {
-	demoScene = new DemoScene();
-
-	currentScene = demoScene;
-
-	currentScene->Begin(engine);
+	engine.GetSceneManager().SwitchScenes<TitleScreenScene>();
 }
 
 void Demo::DemoGame::HandleInput(Solar::Engine& engine, Solar::TimeManager& time)

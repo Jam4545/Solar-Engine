@@ -2,6 +2,7 @@
 #include "Engine.h"
 #include "entt/entt.hpp"
 #include "Scene.h"
+#include "ResourceManager.h"
 
 namespace Solar {
 
@@ -31,6 +32,7 @@ namespace Solar {
 		}
 
 	}
+
 	void Solar::BaseApplication::ImGuiRender(Engine& engine, TimeManager& time)
 	{
 		if (currentScene) {

@@ -17,6 +17,7 @@
 #include "InputManager.h"
 #include "TimeManager.h"
 #include "ResourceManager.h"
+#include "SceneManager.h"
 
 #include "Systems/System.h"
 #include "Systems/RenderSystem.h"

@@ -5,6 +5,7 @@
 #include "InputManager.h"
 #include "TimeManager.h"
 #include "ResourceManager.h"
+#include "SceneManager.h"
 
 #include <SDL3/SDL.h>
 #include <SDL3_image/SDL_image.h>
@@ -26,6 +27,7 @@ namespace Solar {
 		std::unique_ptr<InputManager> inputManager;
 		std::unique_ptr<TimeManager> timeManager;
 		std::unique_ptr<ResourceManager> resourceManager;
+		std::unique_ptr<SceneManager> sceneManager;
 	};
 
 
@@ -48,17 +50,24 @@ namespace Solar {
 		impl->timeManager = std::make_unique<TimeManager>();
 
 		impl->resourceManager = std::make_unique<ResourceManager>(impl->renderer->GetSDLRenderer());
+
+		impl->sceneManager = std::make_unique<SceneManager>();
 	}
 
 	int Engine::Run(BaseApplication& application)
 	{
+		// Give scenemanager a reference to application and engine (this feels icky and I don't like it but it works)
+		impl->sceneManager->application = &application;
+		impl->sceneManager->engine = this;
+
+		// Begin the application
 		application.Begin(*this);
 
 		// Run the game
 		while (true) {
 			// Update time
 			impl->timeManager->Update();
-
+			
 
 			impl->inputManager->UpdateFixed();
 
@@ -100,7 +109,7 @@ namespace Solar {
 		return *impl->renderer.get();
 	}
 
-	ObjectComponentSystem& Solar::Engine::GetOCS()
+	ObjectComponentSystem& Solar::Engine::GetECS()
 	{
 		return *impl->objectComponentSystem.get();
 	}
@@ -118,5 +127,9 @@ namespace Solar {
 	ResourceManager& Solar::Engine::GetResourceManager()
 	{
 		return *impl->resourceManager.get();
+	}
+
+	SceneManager& Solar::Engine::GetSceneManager() {
+		return *impl->sceneManager.get();
 	}
 }

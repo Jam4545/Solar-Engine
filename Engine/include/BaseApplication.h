@@ -23,6 +23,6 @@ namespace Solar {
 		virtual void Render(Engine& engine, TimeManager& time);
 		virtual void ImGuiRender(Engine& engine, TimeManager& time);
 
-		Scene* currentScene;
+		std::unique_ptr<Scene> currentScene;
 	};
 }
