@@ -2,6 +2,7 @@
 #include <memory>
 #include <vector>
 #include <entt/entt.hpp>
+#include <iostream>
 
 #include "Components/Component.h"
 
@@ -17,6 +18,9 @@ namespace Solar {
 
 		template<typename Comp, class... Args> 
 		inline Comp& AddComponent(entt::registry& reg, entt::entity ent, Args&&... args) {
+			if (reg.all_of<Comp>(ent)) {
+				std::cout << "Entity already has component!\n";
+			}
 			return reg.emplace<Comp>(ent, std::forward<Args>(args)...);
 		}
 

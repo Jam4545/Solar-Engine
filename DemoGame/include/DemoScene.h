@@ -12,4 +12,5 @@ private:
 	entt::entity testObj;
 	entt::entity childTestObj;
 	entt::entity floorObj;
+	entt::entity finishBox;
 };

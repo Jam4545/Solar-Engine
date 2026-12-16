@@ -18,6 +18,7 @@ void DemoScene::Begin(Solar::Engine& engine) {
 	resources.LoadTexture("cat", "Resources/cat.png");
 	resources.LoadTexture("catty", "Resources/catty.png");
 	resources.LoadTexture("transparentCat", "Resources/catTransparent.png");
+	resources.LoadTexture("check", "Resources/finish.png");
 
 	// Systems
 	systems.push_back(std::make_unique<PlayerInputSystem>(engine.GetInputManager()));
@@ -79,6 +80,17 @@ void DemoScene::Begin(Solar::Engine& engine) {
 
 		auto& rend = OCS.AddComponent<Solar::RenderComponent>(registry, floorObj);
 		rend.tex = "catty";
+	}
+
+	// Create finish object
+	{
+		finishBox = OCS.CreateGameObject(registry);
+
+		auto& trans = OCS.AddComponent<Solar::Transform>(registry, finishBox);
+		auto& col = OCS.AddComponent<Solar::ColliderComponent>(registry, finishBox, worldId);
+		col.SetBodyType(b2BodyType::b2_staticBody);
+
+		auto& rend = OCS.AddComponent<Solar::RenderComponent>(registry, finishBox, "check");
 	}
 }
 
