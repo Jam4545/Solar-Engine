@@ -3,6 +3,8 @@
 #include <vector>
 #include <entt/entt.hpp>
 
+#include "Components/Component.h"
+
 namespace Solar {
 	class ObjectComponentSystem {
 	public:
@@ -20,6 +22,7 @@ namespace Solar {
 
 		template<typename Comp>
 		inline Comp& GetComponent(entt::registry& reg, entt::entity ent) {
+			assert(reg.valid(ent)); // This is not a valid entity!
 			return reg.get<Comp>(ent);
 		}
 
