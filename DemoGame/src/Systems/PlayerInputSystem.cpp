@@ -1,23 +1,28 @@
 #include "Systems/PlayerInputSystem.h"
 
 #include "Components/PlayerInputComponent.h"
+#include "Components/PlayerMovementComponent.h"
 
 void PlayerInputSystem::HandleInput(entt::registry& reg, Solar::TimeManager& time)
 {
-	auto view = reg.view<Solar::Transform, PlayerInputComponent>();
+	auto view = reg.view<Solar::Transform, PlayerInputComponent, PlayerMovementComponent,Solar::ColliderComponent>();
 
 	for (auto& entity : view) {
 		auto& transComp = reg.get<Solar::Transform>(entity);
 		auto& inputComp = reg.get<PlayerInputComponent>(entity);
+		auto& colComp = reg.get<Solar::ColliderComponent>(entity);
+		auto& moveComp = reg.get<PlayerMovementComponent>(entity);
 
 		if (input.IsKeyDown(inputComp.leftKey)) {
-			transComp.Move(float2(-50.f,0.f) * time.DeltaTime());
+			//transComp.Move(float2(-50.f,0.f) * time.DeltaTime());
+			b2Body_ApplyForceToCenter(colComp.bodyId, b2Vec2(-1, 0) * moveComp.moveSpeed, true);
 		}
-		if (input.IsMouseButtonDown(Solar::MouseButton::RIGHT_BUTTON)) {
-			transComp.Move(float2(50.f,0.f) * time.DeltaTime());
+		if (input.IsKeyDown(inputComp.rightKey)) {
+			//transComp.Move(float2(50.f,0.f) * time.DeltaTime());
+			b2Body_ApplyForceToCenter(colComp.bodyId, b2Vec2(1, 0) * moveComp.moveSpeed, true);
 		}
-
-		//transComp.translation = input.GetMousePos();
-		//transComp.rotation += input.GetMouseScrollWheelDelta() * 10.f;
+		if (input.IsKeyPressed(inputComp.jumpKey)) {
+			b2Body_ApplyForceToCenter(colComp.bodyId, b2Vec2(0, -1) * moveComp.jumpStrength, true);
+		}
 	}
 }

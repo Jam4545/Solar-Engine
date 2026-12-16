@@ -2,6 +2,7 @@
 
 #include "Components/PlayerInputComponent.h"
 #include "Systems/PlayerInputSystem.h"
+#include "Components/PlayerMovementComponent.h"
 
 void DemoScene::Begin(Solar::Engine& engine) {
 
@@ -31,17 +32,19 @@ void DemoScene::Begin(Solar::Engine& engine) {
 		auto& trans = OCS.AddComponent<Solar::Transform>(registry, testObj);
 		auto& col = OCS.AddComponent<Solar::ColliderComponent>(registry, testObj, worldId);
 		col.SetBodyType(b2BodyType::b2_dynamicBody);
-
+		col.shapeDef.material.friction = 1.f;
+		col.shapeDef.density = 0.0001f;
+		col.SetLockRotation(true);
 		trans.SetPosition({ 400.f, 0.f });
 		trans.SetScale({ 200.f, 200.f });
-		col.SetCircleCollider(trans.GetScale().x / 2);
+		col.SetBoxCollider(trans.GetScale());
 
 		trans.BindToB2Body(&col.bodyId);
 
 		OCS.AddComponent<Solar::RenderComponent>(registry, testObj, "cat", 5);
 		OCS.AddComponent<PlayerInputComponent>(registry, testObj);
 		OCS.AddComponent<Solar::ParentChildComponent>(registry, testObj);
-
+		OCS.AddComponent<PlayerMovementComponent>(registry, testObj);
 	}
 
 	// Create object 2
@@ -70,7 +73,7 @@ void DemoScene::Begin(Solar::Engine& engine) {
 		trans.BindToB2Body(&col.bodyId);
 		col.SetBodyType(b2BodyType::b2_staticBody);
 
-		trans.SetPosition(float2(400.f, 600.f));
+		trans.SetPosition(float2(400.f, 800.f));
 		trans.SetScale(float2(800.f, 100.f));
 		col.SetBoxCollider(trans.GetScale());
 
@@ -85,13 +88,6 @@ void DemoScene::HandleInput(Solar::Engine& engine, Solar::TimeManager& time) {
 
 void DemoScene::Update(Solar::Engine& engine, Solar::TimeManager& time) {
 	Scene::Update(engine, time);
-	if (engine.GetInputManager().IsKeyDown(Solar::Key::A)) {
-		engine.GetECS().DestroyGameObject(registry, testObj);
-	}
-
-	if (engine.GetInputManager().IsKeyDown(Solar::Key::S)) {
-		engine.GetResourceManager().UnloadAll();
-	}
 
 	if (engine.GetInputManager().IsKeyPressed(Solar::Key::W)) {
 		auto& renderComp = engine.GetECS().GetComponent<Solar::RenderComponent>(registry, testObj);
@@ -116,8 +112,6 @@ void DemoScene::Update(Solar::Engine& engine, Solar::TimeManager& time) {
 		OCS.AddComponent<PlayerInputComponent>(registry, x);
 		OCS.AddComponent<Solar::ParentChildComponent>(registry, x);
 	}
-
-	engine.GetResourceManager();
 }
 
 void DemoScene::Render(Solar::Engine& engine, Solar::TimeManager& time) {

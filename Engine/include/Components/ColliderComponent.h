@@ -9,6 +9,7 @@ namespace Solar {
 			bodyDef = b2DefaultBodyDef();
 			bodyDef.position = b2Pos_zero;
 			bodyDef.type = b2_dynamicBody;
+			bodyDef.motionLocks.angularZ = false;
 			bodyId = b2CreateBody(worldId, &bodyDef);
 			colliderShape = b2MakeBox(10.f, 10.f);
 
@@ -36,11 +37,17 @@ namespace Solar {
 			b2Body_SetType(bodyId, type);
 		};
 
+		void SetLockRotation(bool lock) {
+			bodyDef.motionLocks.angularZ = lock;
+			bodyId = b2CreateBody(worldId, &bodyDef);
+		}
+
 		b2BodyId bodyId;
+		b2ShapeDef shapeDef;
+
 	private:
 		b2BodyDef bodyDef;
 		b2Polygon colliderShape;
-		b2ShapeDef shapeDef;
 		b2ShapeId shapeId;
 		bool posInitialised = false;
 		b2WorldId& worldId;
