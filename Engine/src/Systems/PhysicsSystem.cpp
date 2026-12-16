@@ -8,11 +8,11 @@ namespace Solar {
 		timeSinceLastStep += time.DeltaTime();
 
 		if (timeSinceLastStep > fixedTimeStep) {
-			timeSinceLastStep = 0;
+			timeSinceLastStep -= fixedTimeStep;
 
 			auto view = reg.view<Solar::Transform, ColliderComponent>();
 
-			b2World_Step(worldId, fixedTimeStep, subStepCount);
+			b2World_Step(worldId, fixedTimeStep * 10, subStepCount);
 
 
 			for (auto& entity : view) {

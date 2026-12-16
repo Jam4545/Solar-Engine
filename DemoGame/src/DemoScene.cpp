@@ -8,6 +8,9 @@ void DemoScene::Begin(Solar::Engine& engine) {
 	// Default scene function
 	Scene::Begin(engine);
 
+	// Set background col
+	engine.GetRenderer().SetBackGroundColour(float4(128.0f, 128.5f, 128.5f, 255.f));
+
 	// Load textures
 	auto& resources = engine.GetResourceManager();
 
@@ -114,10 +117,6 @@ void DemoScene::Update(Solar::Engine& engine, Solar::TimeManager& time) {
 		OCS.AddComponent<Solar::ParentChildComponent>(registry, x);
 	}
 
-	auto& trans = engine.GetECS().GetComponent<Solar::Transform>(registry, testObj);
-	auto& trans2 = engine.GetECS().GetComponent<Solar::Transform>(registry, floorObj);
-	auto& col = engine.GetECS().GetComponent<Solar::ColliderComponent>(registry, floorObj);
-	//col.SetBoxCollider(trans.scale);
 	engine.GetResourceManager();
 }
 
@@ -127,32 +126,24 @@ void DemoScene::Render(Solar::Engine& engine, Solar::TimeManager& time) {
 
 void DemoScene::ImGuiRender(Solar::Engine& engine, Solar::TimeManager& time) {
 	Scene::ImGuiRender(engine, time);
-	ImGui::Begin("ImGuiWindow");
 
-	ImGui::Text(("FPS: " + std::to_string(engine.GetTimeManager().FPS())).c_str());
+	ImGui::Begin("Test window");
 
-	//auto& trans = engine.GetECS().GetComponent<Solar::Transform>(registry, floorObj);
-	//auto angle = trans.GetRotationAngleDegrees();
+	auto& trans2 = engine.GetECS().GetComponent<Solar::Transform>(registry, floorObj);
+	auto translation2 = trans2.GetPosition();
+	auto scale2 = trans2.GetScale();
+	auto angle2 = trans2.GetRotationAngleDegrees();
 
-	//ImGui::SliderFloat("Box angle", &angle, -180.f, 180.f);
-	////trans.SetRotationAngleDegrees(angle);
+	ImGui::SliderFloat2("Floor pos", &translation2.x, 0.f, 2000.f);
+	ImGui::SliderFloat2("Floor size", &scale2.x, 1.f, 800.f);
+	ImGui::SliderFloat("Floor angle", &angle2, -180.f, 180.f);
 
+	trans2.SetPosition(translation2);
+	trans2.SetScale(scale2);
 
-	//auto& trans2 = engine.GetECS().GetComponent<Solar::Transform>(registry, floorObj);
-	//auto translation2 = trans2.GetPosition();
-	//auto scale2 = trans2.GetScale();
-	//auto angle2 = trans2.GetRotationAngleDegrees();
-
-	//ImGui::SliderFloat2("Floor pos", &translation2.x, 0.f, 2000.f);
-	//ImGui::SliderFloat2("Floor size", &scale2.x, 1.f, 800.f);
-	//ImGui::SliderFloat("Floor angle", &angle2, -180.f, 180.f);
-
-	//trans2.SetPosition(translation2);
-	//trans2.SetScale(scale2);
-
-	//auto& col2 = engine.GetECS().GetComponent<Solar::ColliderComponent>(registry, floorObj);
-	//col2.SetBoxCollider(trans2.GetScale());
-	//trans2.SetRotationAngleDegrees(angle2);
+	auto& col2 = engine.GetECS().GetComponent<Solar::ColliderComponent>(registry, floorObj);
+	col2.SetBoxCollider(trans2.GetScale());
+	trans2.SetRotationAngleDegrees(angle2);
 
 	ImGui::End();
 }

@@ -48,7 +48,7 @@ namespace Solar {
 		ImGui_ImplSDL3_NewFrame();
 		ImGui::NewFrame();
 
-		SDL_SetRenderDrawColor(renderer.get(), 255, 223, 186, 255);
+		SDL_SetRenderDrawColor(renderer.get(), backgroundCol.x, backgroundCol.y, backgroundCol.z, backgroundCol.w);
 		SDL_RenderClear(renderer.get());
 
 

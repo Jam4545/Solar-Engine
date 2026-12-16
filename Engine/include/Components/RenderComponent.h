@@ -14,7 +14,6 @@
 namespace Solar {
 
 	struct RenderComponent : public Component {
-
 		RenderComponent() {};
 		RenderComponent(std::string _tex) : tex(_tex) {};
 		RenderComponent(std::string _tex, int _renderLayer) : tex(_tex), renderLayer(_renderLayer) {};
@@ -26,6 +25,8 @@ namespace Solar {
 
 		bool flipHorizontal = false;
 		bool flipVertical = false;
+
+		bool show = true;
 
 		std::string tex;
 	};

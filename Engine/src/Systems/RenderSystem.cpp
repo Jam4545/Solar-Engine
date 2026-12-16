@@ -10,7 +10,7 @@ namespace Solar {
 		for (int i = RenderComponent::minRenderLayer; i < RenderComponent::maxRenderLayer; i++) {
 			for (auto& entity : view) {
 				auto& renderComp = view.get<RenderComponent>(entity);
-				if (renderComp.renderLayer == i) {
+				if (renderComp.show && renderComp.renderLayer == i) {
 					auto& transComp = view.get<Solar::Transform>(entity);
 					Rect rect = Rect(transComp.GetPosition().x, transComp.GetPosition().y, transComp.GetScale().x, transComp.GetScale().y);
 

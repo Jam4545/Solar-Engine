@@ -3,6 +3,8 @@
 #include <SDL3/SDL.h>
 #include <memory>
 
+#include "SolarTypes.h"
+
 namespace Solar {
 
 	class Renderer {
@@ -20,7 +22,7 @@ namespace Solar {
 		int EndFrame();
 
 		SDL_Renderer& GetSDLRenderer();
-
+		void SetBackGroundColour(float4 newCol) { backgroundCol = newCol; };
 	private:
 		struct SDLWindowDeleter {
 			void operator()(SDL_Window* window) { SDL_DestroyWindow(window); };
@@ -34,6 +36,8 @@ namespace Solar {
 
 		int winSizeX = 1200;
 		int winSizeY = 800;
+
+		float4 backgroundCol = { 0.f,0.f,0.f,1.f };
 
 		friend class RenderComponent;
 	};

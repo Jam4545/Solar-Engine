@@ -8,7 +8,7 @@ namespace Solar {
 		timeLastFrame = timeNow;
 		timeNow = clock.now();
 
-		deltaTime = duration_cast<duration<float, std::milli>>(timeNow - timeLastFrame).count() / 100;
+		deltaTime = duration_cast<duration<float, std::milli>>(timeNow - timeLastFrame).count() / 1000;
 		fps = (1.f / deltaTime);
 	}
 
