@@ -18,6 +18,8 @@ namespace Solar {
 		void Init();
 		int Run(BaseApplication& application);
 
+
+
 		Renderer& GetRenderer();
 		ObjectComponentSystem& GetECS();
 		InputManager& GetInputManager();
@@ -28,5 +30,7 @@ namespace Solar {
 	private:
 		struct Impl;
 		std::unique_ptr<Impl> impl;
+
+		void End(BaseApplication& application);
 	};
 }

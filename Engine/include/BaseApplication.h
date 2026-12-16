@@ -23,6 +23,12 @@ namespace Solar {
 		virtual void Render(Engine& engine, TimeManager& time);
 		virtual void ImGuiRender(Engine& engine, TimeManager& time);
 
+		bool IsEnded() { return endApp; };
+		virtual void EndApplication(Engine& engine);
+
 		std::unique_ptr<Scene> currentScene;
+
+	private:
+		bool endApp = false;
 	};
 }

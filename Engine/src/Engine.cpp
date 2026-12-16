@@ -64,7 +64,7 @@ namespace Solar {
 		application.Begin(*this);
 
 		// Run the game
-		while (true) {
+		while (!application.IsEnded()) {
 			// Update time
 			impl->timeManager->Update();
 			
@@ -101,7 +101,19 @@ namespace Solar {
 
 			impl->renderer->EndFrame();
 		};
+
+		End(application);
 		return 0;
+	}
+
+	void Engine::End(BaseApplication& application) {
+		impl->renderer.reset();
+		impl->objectComponentSystem.reset();
+		impl->timeManager.reset();
+		impl->inputManager.reset();
+		impl->resourceManager.reset();
+		impl->sceneManager.reset();
+		impl.reset();
 	}
 
 	Renderer& Solar::Engine::GetRenderer()

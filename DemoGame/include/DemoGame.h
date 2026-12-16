@@ -11,5 +11,7 @@ namespace Demo {
 		void Update(Solar::Engine& engine, Solar::TimeManager& time);
 		void Render(Solar::Engine& engine, Solar::TimeManager& time);
 		void ImGuiRender(Solar::Engine& engine, Solar::TimeManager& time);
+
+		void End(Solar::Engine& engine);
 	};
 }

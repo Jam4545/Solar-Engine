@@ -59,3 +59,8 @@ void TitleScreenScene::Render(Solar::Engine& engine, Solar::TimeManager& time) {
 void TitleScreenScene::ImGuiRender(Solar::Engine& engine, Solar::TimeManager& time) {
 	Scene::ImGuiRender(engine, time);
 }
+
+void TitleScreenScene::End(Solar::Engine& engine) {
+	Scene::End(engine);
+	engine.GetResourceManager().UnloadAll();
+}

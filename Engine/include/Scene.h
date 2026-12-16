@@ -20,6 +20,8 @@ namespace Solar {
 		virtual void Render(Engine& engine, TimeManager& time);
 		virtual void ImGuiRender(Engine& engine, TimeManager& time);
 
+		virtual void End(Engine& engine);
+
 		entt::registry registry;
 
 		// Vector of systems, should already contain: RenderSystem, ParentChildSystem

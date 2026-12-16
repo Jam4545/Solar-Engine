@@ -53,4 +53,11 @@ namespace Solar {
 			system->ImGuiRender(registry, time);
 		}
 	}
+
+	void Scene::End(Engine& engine) {
+		for (auto& system : systems) {
+			system.reset();
+		}
+		systems.clear();
+	}
 }

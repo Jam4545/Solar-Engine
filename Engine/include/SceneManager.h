@@ -7,6 +7,7 @@ namespace Solar {
 	public:
 		template<typename SceneClass>
 		inline void SwitchScenes() {
+			if(application->currentScene) application->currentScene->End(*engine);
 			application->currentScene.reset();
 			application->currentScene = std::make_unique<SceneClass>();
 			application->currentScene->Begin(*engine);

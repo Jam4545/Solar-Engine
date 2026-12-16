@@ -15,6 +15,7 @@ void Demo::DemoGame::HandleInput(Solar::Engine& engine, Solar::TimeManager& time
 void Demo::DemoGame::Update(Solar::Engine& engine, Solar::TimeManager& time)
 {
 	BaseApplication::Update(engine, time);
+	if (engine.GetInputManager().IsKeyPressed(Solar::Key::ESCAPE)) EndApplication(engine);
 }
 
 void Demo::DemoGame::Render(Solar::Engine& engine, Solar::TimeManager& time)

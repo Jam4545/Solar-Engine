@@ -33,10 +33,16 @@ namespace Solar {
 
 	}
 
-	void Solar::BaseApplication::ImGuiRender(Engine& engine, TimeManager& time)
+	void BaseApplication::ImGuiRender(Engine& engine, TimeManager& time)
 	{
 		if (currentScene) {
 			currentScene->ImGuiRender(engine, time);
 		}
+	}
+
+	void BaseApplication::EndApplication(Engine& engine) {
+		currentScene->End(engine);
+		currentScene.reset();
+		endApp = true;
 	}
 }
