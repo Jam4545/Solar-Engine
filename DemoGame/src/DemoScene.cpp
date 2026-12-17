@@ -31,10 +31,10 @@ void DemoScene::Begin(Solar::Engine& engine) {
 
 	// Create player object
 	{
-		player = OCS.CreateGameObject(registry);
+		player = OCS.CreateGameObject(registry, "Player");
 
 		auto& trans = OCS.AddComponent<Solar::Transform>(registry, player);
-		auto& col = OCS.AddComponent<Solar::ColliderComponent>(registry, player, worldId);
+		auto& col = OCS.AddComponent<Solar::ColliderComponent>(registry, player, worldId, player);
 		col.SetBodyType(b2BodyType::b2_dynamicBody);
 		col.shapeDef.material.friction = 1.f;
 		col.shapeDef.density = 10.f;
@@ -68,10 +68,10 @@ void DemoScene::Begin(Solar::Engine& engine) {
 
 	// Create floor objects
 	{
-		floorObj1 = OCS.CreateGameObject(registry);
+		floorObj1 = OCS.CreateGameObject(registry, "floor");
 
 		auto& trans = OCS.AddComponent<Solar::Transform>(registry, floorObj1);
-		auto& col = OCS.AddComponent<Solar::ColliderComponent>(registry, floorObj1, worldId);
+		auto& col = OCS.AddComponent<Solar::ColliderComponent>(registry, floorObj1, worldId, floorObj1);
 
 		
 		trans.BindToB2Body(&col.bodyId);
@@ -86,10 +86,10 @@ void DemoScene::Begin(Solar::Engine& engine) {
 	}
 
 	{
-		floorObj2 = OCS.CreateGameObject(registry);
+		floorObj2 = OCS.CreateGameObject(registry, "floor");
 
 		auto& trans = OCS.AddComponent<Solar::Transform>(registry, floorObj2);
-		auto& col = OCS.AddComponent<Solar::ColliderComponent>(registry, floorObj2, worldId);
+		auto& col = OCS.AddComponent<Solar::ColliderComponent>(registry, floorObj2, worldId, floorObj3);
 
 
 		trans.BindToB2Body(&col.bodyId);
@@ -104,10 +104,10 @@ void DemoScene::Begin(Solar::Engine& engine) {
 	}
 
 	{
-		floorObj3 = OCS.CreateGameObject(registry);
+		floorObj3 = OCS.CreateGameObject(registry, "floor");
 
 		auto& trans = OCS.AddComponent<Solar::Transform>(registry, floorObj3);
-		auto& col = OCS.AddComponent<Solar::ColliderComponent>(registry, floorObj3, worldId);
+		auto& col = OCS.AddComponent<Solar::ColliderComponent>(registry, floorObj3, worldId, floorObj3);
 
 
 		trans.BindToB2Body(&col.bodyId);
@@ -126,7 +126,7 @@ void DemoScene::Begin(Solar::Engine& engine) {
 		finishBox = OCS.CreateGameObject(registry);
 
 		auto& trans = OCS.AddComponent<Solar::Transform>(registry, finishBox);
-		auto& col = OCS.AddComponent<Solar::ColliderComponent>(registry, finishBox, worldId);
+		auto& col = OCS.AddComponent<Solar::ColliderComponent>(registry, finishBox, worldId, finishBox);
 		col.SetBodyType(b2BodyType::b2_staticBody);
 		col.SetIsSensor(true);
 		col.SetBoxCollider(trans.GetScale());
@@ -137,6 +137,12 @@ void DemoScene::Begin(Solar::Engine& engine) {
 
 void DemoScene::HandleInput(Solar::Engine& engine, Solar::TimeManager& time) {
 	Scene::HandleInput(engine, time);
+
+	//if (engine.GetInputManager().IsKeyPressed(Solar::Key::S)) {
+	//	entt::entity player = engine.GetECS().GetAnyObjectByTag(registry, "Player");
+	//	auto& renderComp = engine.GetECS().GetComponent<Solar::RenderComponent>(registry, player);
+	//	renderComp.flipVertical = !renderComp.flipVertical;
+	//}
 }
 
 void DemoScene::Update(Solar::Engine& engine, Solar::TimeManager& time) {

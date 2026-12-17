@@ -14,7 +14,15 @@ namespace Solar {
 
 		void Init();
 		entt::entity CreateGameObject(entt::registry& reg);
+		entt::entity CreateGameObject(entt::registry& reg, std::string tag);
+
 		void DestroyGameObject(entt::registry& reg, entt::entity ent);
+
+		// Returns the first object found with tag, returns entt::null if none are found;
+		entt::entity GetAnyObjectByTag(entt::registry& reg, std::string tag);
+
+		// Returns a vector of all objects found with tag, returns empty vector if none are found;
+		std::vector<entt::entity> GetAllObjectsByTag(entt::registry& reg, std::string tag);
 
 		template<typename Comp, class... Args> 
 		inline Comp& AddComponent(entt::registry& reg, entt::entity ent, Args&&... args) {

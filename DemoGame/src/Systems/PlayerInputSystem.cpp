@@ -30,8 +30,9 @@ void PlayerInputSystem::HandleInput(entt::registry& reg, Solar::TimeManager& tim
 			b2Body_SetLinearVelocity(colComp.bodyId, b2Vec2(0, b2Body_GetLinearVelocity(colComp.bodyId).y));
 		}
 		if (input.IsKeyPressed(inputComp.jumpKey)) {
-			//b2Body_ApplyForceToCenter(colComp.bodyId, b2Vec2(0, -1) * moveComp.jumpStrength, true);
-			b2Body_SetLinearVelocity(colComp.bodyId, b2Vec2(b2Body_GetLinearVelocity(colComp.bodyId).x, -1 * moveComp.jumpStrength));
+   			if (colComp.IsTouchingEntityWithTag(reg, "floor")) {
+				b2Body_SetLinearVelocity(colComp.bodyId, b2Vec2(b2Body_GetLinearVelocity(colComp.bodyId).x, -1 * moveComp.jumpStrength));
+			};
 		}
 	}
 }

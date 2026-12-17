@@ -1,34 +1,35 @@
 #pragma once
 #include "Components/Component.h"
+#include "TagComponent.h"
 #include <box2d/box2d.h>
 
 namespace Solar {
+	// To construct this in AddCompontent, the four params should be: registry, entt::entity, worldId, entt::entity
 	struct ColliderComponent : public Component {
 	public:
-		ColliderComponent(b2WorldId& _worldId) : worldId(_worldId) {
+		ColliderComponent(b2WorldId& _worldId, entt::entity& ent) : worldId(_worldId) {
 			bodyDef = b2DefaultBodyDef();
 			bodyDef.position = b2Pos_zero;
 			bodyDef.type = b2_dynamicBody;
 			bodyDef.motionLocks.angularZ = false;
 			bodyId = b2CreateBody(worldId, &bodyDef);
-			colliderShape = b2MakeBox(10.f, 10.f);
+			b2Body_SetUserData(bodyId, &ent); // Set the user data to the entt::entity
 
 			shapeDef = b2DefaultShapeDef();
 			shapeDef.density = 10.f;
 			shapeDef.material.friction = 1.3f;
-			shapeId = b2CreatePolygonShape(bodyId, &shapeDef, &colliderShape);
 		};
 
 		// Set box collider x and y size
 		void SetBoxCollider(float2 size) {
-			b2DestroyShape(shapeId, false);
+			if(b2Shape_IsValid(shapeId)) b2DestroyShape(shapeId, false);
 			colliderShape = b2MakeBox(size.x / 2, size.y / 2);
 			shapeId = b2CreatePolygonShape(bodyId, &shapeDef, &colliderShape);
 		};
 		
 		// Set circle collider of radius
 		void SetCircleCollider(float radius) {
-			b2DestroyShape(shapeId, false);
+			if (b2Shape_IsValid(shapeId)) b2DestroyShape(shapeId, false);
 			b2Circle circle;
 			circle.center = { 0.f,0.f };
 			circle.radius = radius;
@@ -52,8 +53,33 @@ namespace Solar {
 			shapeDef.isSensor = _tf;
 		};
 
+		bool IsTouching(entt::entity ent) {
+			for (int i = 0; i < entitiesCurrentlyTouching.size(); i++) {
+				if (entitiesCurrentlyTouching[i] == ent) {
+					return true;
+				}
+			}
+			return false;
+		}
+
+		bool IsTouchingEntityWithTag(entt::registry& reg, std::string tag) {
+			auto view = reg.view<TagComponent>();
+			for (auto& ent : view) {
+				if (view.get<TagComponent>(ent).tag == tag) {	
+					for (int i = 0; i < entitiesCurrentlyTouching.size(); i++) {
+						if (ent == entitiesCurrentlyTouching[i]) return true;
+					}
+				}
+			}
+			return false;
+		}
+
 		b2BodyId bodyId;
 		b2ShapeDef shapeDef;
+
+		std::vector<entt::entity> entitiesTouchedThisFrame;
+		std::vector<entt::entity> entitiesCurrentlyTouching;
+		std::vector<entt::entity> entitiesLeftThisFrame;
 
 	private:
 		b2BodyDef bodyDef;
