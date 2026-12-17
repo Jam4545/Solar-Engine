@@ -15,14 +15,23 @@ void PlayerInputSystem::HandleInput(entt::registry& reg, Solar::TimeManager& tim
 
 		if (input.IsKeyDown(inputComp.leftKey)) {
 			//transComp.Move(float2(-50.f,0.f) * time.DeltaTime());
-			b2Body_ApplyForceToCenter(colComp.bodyId, b2Vec2(-1, 0) * moveComp.moveSpeed, true);
+			b2Body_SetLinearVelocity(colComp.bodyId, b2Vec2(-1 * moveComp.moveSpeed, b2Body_GetLinearVelocity(colComp.bodyId).y));
+		}
+		if (input.IsKeyReleased(inputComp.leftKey)) {
+			//transComp.Move(float2(-50.f,0.f) * time.DeltaTime());
+			b2Body_SetLinearVelocity(colComp.bodyId, b2Vec2(0, b2Body_GetLinearVelocity(colComp.bodyId).y));
 		}
 		if (input.IsKeyDown(inputComp.rightKey)) {
 			//transComp.Move(float2(50.f,0.f) * time.DeltaTime());
-			b2Body_ApplyForceToCenter(colComp.bodyId, b2Vec2(1, 0) * moveComp.moveSpeed, true);
+			b2Body_SetLinearVelocity(colComp.bodyId, b2Vec2(1 * moveComp.moveSpeed, b2Body_GetLinearVelocity(colComp.bodyId).y));
+		}
+		if (input.IsKeyReleased(inputComp.rightKey)) {
+			//transComp.Move(float2(-50.f,0.f) * time.DeltaTime());
+			b2Body_SetLinearVelocity(colComp.bodyId, b2Vec2(0, b2Body_GetLinearVelocity(colComp.bodyId).y));
 		}
 		if (input.IsKeyPressed(inputComp.jumpKey)) {
-			b2Body_ApplyForceToCenter(colComp.bodyId, b2Vec2(0, -1) * moveComp.jumpStrength, true);
+			//b2Body_ApplyForceToCenter(colComp.bodyId, b2Vec2(0, -1) * moveComp.jumpStrength, true);
+			b2Body_SetLinearVelocity(colComp.bodyId, b2Vec2(b2Body_GetLinearVelocity(colComp.bodyId).x, -1 * moveComp.jumpStrength));
 		}
 	}
 }

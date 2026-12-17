@@ -9,8 +9,10 @@ public:
 	void Render(Solar::Engine& engine, Solar::TimeManager& time);
 	void ImGuiRender(Solar::Engine& engine, Solar::TimeManager& time);
 private:
-	entt::entity testObj;
-	entt::entity childTestObj;
-	entt::entity floorObj;
+	entt::entity player;
+	entt::entity playerChild;
+	entt::entity floorObj1;
+	entt::entity floorObj2;
+	entt::entity floorObj3;
 	entt::entity finishBox;
 };

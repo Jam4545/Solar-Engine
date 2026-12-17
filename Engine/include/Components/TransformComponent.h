@@ -23,7 +23,7 @@ namespace Solar {
 		bool colliderInheritsFromShape = false;
 
 	public:
-		inline void BindToB2Body(b2BodyId* _bodyId) { 
+		inline void BindToB2Body(b2BodyId* _bodyId) { // If bound, setting transform position and rotation will also affect the collider component, keep unbound if you want full control over the collider
 			bodyId = _bodyId; 
 			boundToB2Body = true; 
 			b2Body_SetTransform(*bodyId, b2Pos(translation.x, translation.y), b2Rot(rotation.x, rotation.y));
@@ -39,7 +39,7 @@ namespace Solar {
 			if(boundToB2Body) b2Body_SetTransform(*bodyId, b2Pos(translation.x, translation.y), b2Rot(rotation.x, rotation.y));
 		};
 
-		inline void Move(float2 move) { // Moves the position by the given amount (This is not affected by physics and will override colliders, use b2Body_ApplyForce() for a physical move
+		inline void Move(float2 move) { // Moves the position by the given amount (This is not affected by physics and will override colliders, use b2Body_SetLinearVelocity() for a physical move
 			translation += move;
 			if(boundToB2Body) b2Body_SetTransform(*bodyId, b2Pos(translation.x, translation.y), b2Rot(rotation.x, rotation.y));
 		}

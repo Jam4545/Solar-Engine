@@ -128,6 +128,7 @@ add_library(DemoGame STATIC
 
 	DemoGame/src/Systems/PlayerInputSystem.cpp
 	DemoGame/src/Systems/FlickerSystem.cpp
+	DemoGame/src/Systems/BallSpawnerSystem.cpp
 )
 target_include_directories(DemoGame PUBLIC DemoGame/include)
 target_link_libraries(DemoGame PUBLIC Engine)
