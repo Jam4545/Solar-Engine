@@ -20,6 +20,8 @@ void DemoScene::Begin(Solar::Engine& engine) {
 	resources.LoadTexture("catty", "Resources/catty.png");
 	resources.LoadTexture("transparentCat", "Resources/catTransparent.png");
 	resources.LoadTexture("check", "Resources/finish.png");
+	resources.LoadTexture("ball1", "Resources/spriteBall.png");
+	resources.LoadTexture("ball2", "Resources/spriteBall2.png");
 
 	// Systems
 	systems.push_back(std::make_unique<PlayerInputSystem>(engine.GetInputManager()));
@@ -126,6 +128,8 @@ void DemoScene::Begin(Solar::Engine& engine) {
 		auto& trans = OCS.AddComponent<Solar::Transform>(registry, finishBox);
 		auto& col = OCS.AddComponent<Solar::ColliderComponent>(registry, finishBox, worldId);
 		col.SetBodyType(b2BodyType::b2_staticBody);
+		col.SetIsSensor(true);
+		col.SetBoxCollider(trans.GetScale());
 
 		auto& rend = OCS.AddComponent<Solar::RenderComponent>(registry, finishBox, "check");
 	}
@@ -147,8 +151,8 @@ void DemoScene::ImGuiRender(Solar::Engine& engine, Solar::TimeManager& time) {
 	Scene::ImGuiRender(engine, time);
 
 	ImGui::Begin("Test window");
-	ImGui::Text("Left click to spawn a small ball!");
-	ImGui::Text("Right click to spawn a big ball!");
+	ImGui::Text("Left click to spawn a small sprite ball!");
+	ImGui::Text("Right click to spawn a big sprite ball!");
 	ImGui::Text("Esc to end game");
 	{
 

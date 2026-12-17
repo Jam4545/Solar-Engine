@@ -19,12 +19,14 @@ namespace Solar {
 			shapeId = b2CreatePolygonShape(bodyId, &shapeDef, &colliderShape);
 		};
 
-		void SetBoxCollider(float2 size) { // Set box collider x and y size
+		// Set box collider x and y size
+		void SetBoxCollider(float2 size) {
 			b2DestroyShape(shapeId, false);
 			colliderShape = b2MakeBox(size.x / 2, size.y / 2);
 			shapeId = b2CreatePolygonShape(bodyId, &shapeDef, &colliderShape);
 		};
 		
+		// Set circle collider of radius
 		void SetCircleCollider(float radius) {
 			b2DestroyShape(shapeId, false);
 			b2Circle circle;
@@ -33,14 +35,22 @@ namespace Solar {
 			shapeId = b2CreateCircleShape(bodyId, &shapeDef, &circle);
 		}
 
+		// Set body type to dynamic, static or kinematic
 		void SetBodyType(b2BodyType type) {
 			b2Body_SetType(bodyId, type);
 		};
 
+		// If true, object will not rotate 
 		void SetLockRotation(bool lock) {
+
 			bodyDef.motionLocks.angularZ = lock;
 			bodyId = b2CreateBody(worldId, &bodyDef);
 		}
+
+		// If true, object will not physically stop other rigid bodies, collider will have to be remade for this to take effect
+		void SetIsSensor(bool _tf) { 
+			shapeDef.isSensor = _tf;
+		};
 
 		b2BodyId bodyId;
 		b2ShapeDef shapeDef;
