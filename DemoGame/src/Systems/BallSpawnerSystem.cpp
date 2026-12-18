@@ -13,7 +13,7 @@ void BallSpawnerSystem::HandleInput(entt::registry& reg, Solar::TimeManager& tim
 void BallSpawnerSystem::CreateLightBall(entt::registry& reg) {
 	auto ball = ECS.CreateGameObject(reg);
 	auto& transComp = ECS.AddComponent<Solar::Transform>(reg, ball);
-	auto& colComp = ECS.AddComponent<Solar::ColliderComponent>(reg, ball, worldId, ball);
+	auto& colComp = ECS.AddComponent<Solar::ColliderComponent>(reg, ball, worldId, &ball);
 	colComp.shapeDef.density = 0.5f;
 	transComp.BindToB2Body(&colComp.bodyId);
 	transComp.SetPosition(input.GetMousePos());
@@ -26,7 +26,7 @@ void BallSpawnerSystem::CreateLightBall(entt::registry& reg) {
 void BallSpawnerSystem::CreateHeavyBall(entt::registry& reg) {
 	auto ball = ECS.CreateGameObject(reg);
 	auto& transComp = ECS.AddComponent<Solar::Transform>(reg, ball);
-	auto& colComp = ECS.AddComponent<Solar::ColliderComponent>(reg, ball, worldId, ball);
+	auto& colComp = ECS.AddComponent<Solar::ColliderComponent>(reg, ball, worldId, &ball);
 	colComp.shapeDef.density = 50.f;
 	transComp.BindToB2Body(&colComp.bodyId);
 	transComp.SetPosition(input.GetMousePos());

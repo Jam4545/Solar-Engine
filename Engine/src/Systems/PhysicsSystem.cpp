@@ -10,10 +10,11 @@ namespace Solar {
 		if (timeSinceLastStep > fixedTimeStep) {
 			timeSinceLastStep -= fixedTimeStep;
 
-			auto view = reg.view<Solar::Transform, ColliderComponent>();
+			
 
 			b2World_Step(worldId, fixedTimeStep * 10, subStepCount);
-			auto events = b2World_GetContactEvents(worldId);
+
+			auto view = reg.view<Solar::Transform, ColliderComponent>();
 
 			for (auto& entity : view) {
 				// Update transform data
@@ -28,29 +29,84 @@ namespace Solar {
 
 				// Clear collision data
 				col.entitiesTouchedThisFrame.clear();
-				col.entitiesLeftThisFrame.clear();
+				col.entitiesLeftThisFrame.clear();			
+				//// Add the entities that have begun touching
+				//for (int i = 0; i < events.beginCount; i++) {
+				//	if (B2_ID_EQUALS(events.beginEvents[i].shapeIdA, col.shapeId)) {
+				//		entt::entity* ent = (entt::entity*)b2Body_GetUserData(b2Shape_GetBody(events.beginEvents[i].shapeIdB));
+				//		col.entitiesTouchedThisFrame.push_back(*ent);
+				//		col.entitiesCurrentlyTouching.push_back(*ent);
+				//	}
+				//}
+
+				//// Add and remove entities that no longer touch
+				//for (int i = 0; i < events.endCount; i++) {
+				//	if (B2_ID_EQUALS(events.endEvents[i].shapeIdA, col.shapeId)) {
+				//		entt::entity* ent = (entt::entity*)b2Body_GetUserData(b2Shape_GetBody(events.endEvents[i].shapeIdB));
+				//		col.entitiesLeftThisFrame.push_back(*ent);
+				//		for (int i = 0; i < col.entitiesCurrentlyTouching.size(); i++) {
+				//			if (*ent == col.entitiesCurrentlyTouching[i]) {
+				//				std::remove(col.entitiesCurrentlyTouching.begin(), col.entitiesCurrentlyTouching.end(), *ent);
+				//			};
+				//		}
+				//	}
+				//} 
+			}
+
+			b2ContactEvents events = b2World_GetContactEvents(worldId);
+			for (int i = 0; i < events.beginCount; i++) {
+
+				b2BodyId id1 = b2Shape_GetBody(events.beginEvents[i].shapeIdA);
+				entt::entity ent1 = *(entt::entity*)(b2Body_GetUserData(id1));
+
+
+				b2BodyId id2 = b2Shape_GetBody(events.beginEvents[i].shapeIdB);
+				entt::entity ent2 = *(entt::entity*)(b2Body_GetUserData(id2));
 				
-				// Add the entities that have begun touching
-				for (int i = 0; i < events.beginCount; i++) {
-					if (B2_ID_EQUALS(events.beginEvents[i].shapeIdA, col.shapeId)) {
-						entt::entity* ent = (entt::entity*)b2Body_GetUserData(b2Shape_GetBody(events.beginEvents[i].shapeIdB));
-						col.entitiesTouchedThisFrame.push_back(*ent);
-						col.entitiesCurrentlyTouching.push_back(*ent);
+				if (reg.valid(ent1) && reg.valid(ent2)) {
+					if (reg.any_of<ColliderComponent>(ent1) && reg.any_of<ColliderComponent>(ent2)) {
+						auto& col1 = view.get<ColliderComponent>(ent1);
+						auto& col2 = view.get<ColliderComponent>(ent2);
+
+						col1.entitiesTouchedThisFrame.push_back(ent2);
+						col2.entitiesTouchedThisFrame.push_back(ent1);
+
+						col1.entitiesCurrentlyTouching.push_back(ent2);
+						col2.entitiesCurrentlyTouching.push_back(ent1);
 					}
 				}
+			}
 
-				// Add and remove entities that no longer touch
-				for (int i = 0; i < events.endCount; i++) {
-					if (B2_ID_EQUALS(events.endEvents[i].shapeIdA, col.shapeId)) {
-						entt::entity* ent = (entt::entity*)b2Body_GetUserData(b2Shape_GetBody(events.endEvents[i].shapeIdB));
-						col.entitiesLeftThisFrame.push_back(*ent);
-						for (int i = 0; i < col.entitiesCurrentlyTouching.size(); i++) {
-							if (*ent == col.entitiesCurrentlyTouching[i]) {
-								std::remove(col.entitiesCurrentlyTouching.begin(), col.entitiesCurrentlyTouching.end(), *ent);
-							};
+			for (int i = 0; i < events.endCount; i++) {
+				if (b2Shape_IsValid(events.endEvents[i].shapeIdA) && b2Shape_IsValid(events.endEvents[i].shapeIdB)) {
+					b2BodyId id1 = b2Shape_GetBody(events.endEvents[i].shapeIdA);
+					entt::entity ent1 = *(entt::entity*)(b2Body_GetUserData(id1));
+
+					b2BodyId id2 = b2Shape_GetBody(events.endEvents[i].shapeIdB);
+					entt::entity ent2 = *(entt::entity*)(b2Body_GetUserData(id2));
+
+					if (reg.valid(ent1) && reg.valid(ent2)) {
+						if (reg.any_of<ColliderComponent>(ent1) && reg.any_of<ColliderComponent>(ent2)) {
+							auto& col1 = view.get<ColliderComponent>(ent1);
+							auto& col2 = view.get<ColliderComponent>(ent2);
+
+							col1.entitiesLeftThisFrame.push_back(ent2);
+							col2.entitiesLeftThisFrame.push_back(ent1);
+
+							for (int i = 0; i < col2.entitiesCurrentlyTouching.size(); i++) {
+								if (ent1 == col2.entitiesCurrentlyTouching[i]) {
+									std::remove(col2.entitiesCurrentlyTouching.begin(), col2.entitiesCurrentlyTouching.end(), ent1);
+								};
+							}
+
+							for (int i = 0; i < col1.entitiesCurrentlyTouching.size(); i++) {
+								if (ent2 == col1.entitiesCurrentlyTouching[i]) {
+									std::remove(col1.entitiesCurrentlyTouching.begin(), col1.entitiesCurrentlyTouching.end(), ent2);
+								};
+							}
 						}
 					}
-				} // This is way too many nests oh my god
+				};
 			}
 		}
 	}
