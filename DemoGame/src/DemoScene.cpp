@@ -138,11 +138,11 @@ void DemoScene::Begin(Solar::Engine& engine) {
 void DemoScene::HandleInput(Solar::Engine& engine, Solar::TimeManager& time) {
 	Scene::HandleInput(engine, time);
 
-	//if (engine.GetInputManager().IsKeyPressed(Solar::Key::S)) {
-	//	entt::entity player = engine.GetECS().GetAnyObjectByTag(registry, "Player");
-	//	auto& renderComp = engine.GetECS().GetComponent<Solar::RenderComponent>(registry, player);
-	//	renderComp.flipVertical = !renderComp.flipVertical;
-	//}
+	if (engine.GetInputManager().IsKeyPressed(Solar::Key::S)) {
+		entt::entity player = engine.GetECS().GetAnyObjectByTag(registry, "Player");
+		auto& renderComp = engine.GetECS().GetComponent<Solar::RenderComponent>(registry, player);
+		renderComp.flipVertical = !renderComp.flipVertical;
+	}
 }
 
 void DemoScene::Update(Solar::Engine& engine, Solar::TimeManager& time) {
@@ -168,53 +168,51 @@ void DemoScene::ImGuiRender(Solar::Engine& engine, Solar::TimeManager& time) {
 		auto angle = trans.GetRotationAngleDegrees();
 
 		ImGui::SliderFloat2("Floor 1 pos", &translation.x, 0.f, 2000.f);
-		ImGui::SliderFloat2("Floor 1 size", &scale.x, 1.f, 800.f);
+		/*ImGui::SliderFloat2("Floor 1 size", &scale.x, 1.f, 800.f);*/
 		ImGui::SliderFloat("Floor 1 angle", &angle, -180.f, 180.f);
 
 		trans.SetPosition(translation);
-		trans.SetScale(scale);
 
 		auto& col1 = engine.GetECS().GetComponent<Solar::ColliderComponent>(registry, floorObj1);
-		col1.SetBoxCollider(trans.GetScale());
 		trans.SetRotationAngleDegrees(angle);
 	}
 
 	{
 
-		auto& trans = engine.GetECS().GetComponent<Solar::Transform>(registry, floorObj2);
-		auto translation = trans.GetPosition();
-		auto scale = trans.GetScale();
-		auto angle = trans.GetRotationAngleDegrees();
+		//auto& trans = engine.GetECS().GetComponent<Solar::Transform>(registry, floorObj2);
+		//auto translation = trans.GetPosition();
+		//auto scale = trans.GetScale();
+		//auto angle = trans.GetRotationAngleDegrees();
 
-		ImGui::SliderFloat2("Floor 2 pos", &translation.x, 0.f, 2000.f);
-		ImGui::SliderFloat2("Floor 2 size", &scale.x, 1.f, 800.f);
-		ImGui::SliderFloat("Floor 2 angle", &angle, -180.f, 180.f);
+		//ImGui::SliderFloat2("Floor 2 pos", &translation.x, 0.f, 2000.f);
+		//ImGui::SliderFloat2("Floor 2 size", &scale.x, 1.f, 800.f);
+		//ImGui::SliderFloat("Floor 2 angle", &angle, -180.f, 180.f);
 
-		trans.SetPosition(translation);
-		trans.SetScale(scale);
+		//trans.SetPosition(translation);
+		//trans.SetScale(scale);
 
-		auto& col1 = engine.GetECS().GetComponent<Solar::ColliderComponent>(registry, floorObj2);
-		col1.SetBoxCollider(trans.GetScale());
-		trans.SetRotationAngleDegrees(angle);
+		//auto& col1 = engine.GetECS().GetComponent<Solar::ColliderComponent>(registry, floorObj2);
+		//col1.SetBoxCollider(trans.GetScale());
+		//trans.SetRotationAngleDegrees(angle);
 	}
 
 	{
 
-		auto& trans = engine.GetECS().GetComponent<Solar::Transform>(registry, floorObj3);
-		auto translation = trans.GetPosition();
-		auto scale = trans.GetScale();
-		auto angle = trans.GetRotationAngleDegrees();
+		//auto& trans = engine.GetECS().GetComponent<Solar::Transform>(registry, floorObj3);
+		//auto translation = trans.GetPosition();
+		//auto scale = trans.GetScale();
+		//auto angle = trans.GetRotationAngleDegrees();
 
-		ImGui::SliderFloat2("Floor 3 pos", &translation.x, 0.f, 2000.f);
-		ImGui::SliderFloat2("Floor 3 size", &scale.x, 1.f, 800.f);
-		ImGui::SliderFloat("Floor 3 angle", &angle, -180.f, 180.f);
+		//ImGui::SliderFloat2("Floor 3 pos", &translation.x, 0.f, 2000.f);
+		//ImGui::SliderFloat2("Floor 3 size", &scale.x, 1.f, 800.f);
+		//ImGui::SliderFloat("Floor 3 angle", &angle, -180.f, 180.f);
 
-		trans.SetPosition(translation);
-		trans.SetScale(scale);
+		//trans.SetPosition(translation);
+		//trans.SetScale(scale);
 
-		auto& col1 = engine.GetECS().GetComponent<Solar::ColliderComponent>(registry, floorObj3);
-		col1.SetBoxCollider(trans.GetScale());
-		trans.SetRotationAngleDegrees(angle);
+		//auto& col1 = engine.GetECS().GetComponent<Solar::ColliderComponent>(registry, floorObj3);
+		//col1.SetBoxCollider(trans.GetScale());
+		//trans.SetRotationAngleDegrees(angle);
 	}
 	ImGui::End();
 }

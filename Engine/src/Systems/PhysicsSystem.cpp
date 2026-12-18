@@ -32,34 +32,16 @@ namespace Solar {
 				// Clear collision data
 				col.entitiesTouchedThisFrame.clear();
 				col.entitiesLeftThisFrame.clear();			
-				//// Add the entities that have begun touching
-				//for (int i = 0; i < events.beginCount; i++) {
-				//	if (B2_ID_EQUALS(events.beginEvents[i].shapeIdA, col.shapeId)) {
-				//		entt::entity* ent = (entt::entity*)b2Body_GetUserData(b2Shape_GetBody(events.beginEvents[i].shapeIdB));
-				//		col.entitiesTouchedThisFrame.push_back(*ent);
-				//		col.entitiesCurrentlyTouching.push_back(*ent);
-				//	}
-				//}
-
-				//// Add and remove entities that no longer touch
-				//for (int i = 0; i < events.endCount; i++) {
-				//	if (B2_ID_EQUALS(events.endEvents[i].shapeIdA, col.shapeId)) {
-				//		entt::entity* ent = (entt::entity*)b2Body_GetUserData(b2Shape_GetBody(events.endEvents[i].shapeIdB));
-				//		col.entitiesLeftThisFrame.push_back(*ent);
-				//		for (int i = 0; i < col.entitiesCurrentlyTouching.size(); i++) {
-				//			if (*ent == col.entitiesCurrentlyTouching[i]) {
-				//				std::remove(col.entitiesCurrentlyTouching.begin(), col.entitiesCurrentlyTouching.end(), *ent);
-				//			};
-				//		}
-				//	}
-				//} 
 			}
 
 			b2ContactEvents events = b2World_GetContactEvents(worldId);
-			b2ContactBeginTouchEvent* beginEvents = b2World_GetContactEvents(worldId).beginEvents;
-			b2ContactEndTouchEvent* endEvents = b2World_GetContactEvents(worldId).endEvents;
+			b2ContactBeginTouchEvent* beginEvents = events.beginEvents;
+			b2ContactEndTouchEvent* endEvents = events.endEvents;
+
+			std::cout << "Begun: " << events.beginCount << ", Ended: " << events.endCount << std::endl;
 
 			for (int i = 0; i < events.beginCount; i++) {
+				std::cout << "Shape A: " << b2Shape_IsValid(endEvents[i].shapeIdA) << ", Shape B: " << b2Shape_IsValid(endEvents[i].shapeIdB) << std::endl;
 				if (b2Shape_IsValid(beginEvents[i].shapeIdA) && b2Shape_IsValid(beginEvents[i].shapeIdB)) {
 					b2BodyId id1 = b2Shape_GetBody(beginEvents[i].shapeIdA);
 					entt::entity ent1 = (entt::entity)(uintptr_t)(b2Body_GetUserData(id1));
@@ -82,8 +64,19 @@ namespace Solar {
 				}
 			}
 
+
+
+			for (auto& ent : view) {
+				auto& col = view.get<ColliderComponent>(ent);
+			}
+
 			for (int i = 0; i < events.endCount; i++) {
+
+				std::cout << "Shape A: " << b2Shape_IsValid(endEvents[i].shapeIdA) << ", Shape B: " << b2Shape_IsValid(endEvents[i].shapeIdB) << std::endl;
+
+
 				if (b2Shape_IsValid(endEvents[i].shapeIdA) && b2Shape_IsValid(endEvents[i].shapeIdB)) {
+
 					b2BodyId id1 = b2Shape_GetBody(endEvents[i].shapeIdA);
 					entt::entity ent1 = (entt::entity)(uintptr_t)(b2Body_GetUserData(id1));
 
@@ -98,16 +91,18 @@ namespace Solar {
 							col1.entitiesLeftThisFrame.push_back(ent2);
 							col2.entitiesLeftThisFrame.push_back(ent1);
 
-							for (int i = 0; i < col2.entitiesCurrentlyTouching.size(); i++) {
+							for (int i = 0; i < col2.entitiesCurrentlyTouching.size();) {
 								if (ent1 == col2.entitiesCurrentlyTouching[i]) {
 									col2.entitiesCurrentlyTouching.erase(col2.entitiesCurrentlyTouching.begin() + i);
-								};
+								}
+								else i++;
 							}
 
-							for (int i = 0; i < col1.entitiesCurrentlyTouching.size(); i++) {
+							for (int i = 0; i < col1.entitiesCurrentlyTouching.size();) {
 								if (ent2 == col1.entitiesCurrentlyTouching[i]) {
 									col1.entitiesCurrentlyTouching.erase(col1.entitiesCurrentlyTouching.begin() + i);
-								};
+								}
+								else i++;
 							}
 						}
 					}

@@ -27,6 +27,7 @@ namespace Solar {
 			if(b2Shape_IsValid(shapeId)) b2DestroyShape(shapeId, false);
 			colliderShape = b2MakeBox(size.x / 2, size.y / 2);
 			shapeId = b2CreatePolygonShape(bodyId, &shapeDef, &colliderShape);
+			//std::cout << "Hello!";
 		};
 		
 		// Set circle collider of radius
@@ -36,6 +37,7 @@ namespace Solar {
 			circle.center = { 0.f,0.f };
 			circle.radius = radius;
 			shapeId = b2CreateCircleShape(bodyId, &shapeDef, &circle);
+			//std::cout << "Hello!";
 		}
 
 		// Set body type to dynamic, static or kinematic
