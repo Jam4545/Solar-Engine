@@ -7,11 +7,11 @@ namespace Solar {
 	// To construct this in AddCompontent, the four params should be: registry, entt::entity, worldId, entt::entity
 	struct ColliderComponent : public Component {
 	public:
-		ColliderComponent(b2WorldId& _worldId, entt::entity* ent) : worldId(_worldId) {
+		ColliderComponent(b2WorldId& _worldId, entt::entity ent) : worldId(_worldId) {
 			bodyDef = b2DefaultBodyDef();
 			bodyDef.position = b2Pos_zero;
 			bodyDef.type = b2_dynamicBody;
-			bodyDef.userData = ent;
+			bodyDef.userData = (void*)ent;
 			bodyDef.motionLocks.angularZ = false;
 			bodyId = b2CreateBody(worldId, &bodyDef);
 			//b2Body_SetUserData(bodyId, ent); // Set the user data to the entt::entity

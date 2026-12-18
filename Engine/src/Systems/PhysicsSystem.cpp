@@ -2,6 +2,8 @@
 #include "Components/TransformComponent.h"
 #include "Components/ColliderComponent.h"
 
+#include <iostream>
+
 namespace Solar {
 	void PhysicsSystem::Update(entt::registry& reg, TimeManager& time) {
 
@@ -54,36 +56,39 @@ namespace Solar {
 			}
 
 			b2ContactEvents events = b2World_GetContactEvents(worldId);
+			b2ContactBeginTouchEvent* beginEvents = b2World_GetContactEvents(worldId).beginEvents;
+			b2ContactEndTouchEvent* endEvents = b2World_GetContactEvents(worldId).endEvents;
+
 			for (int i = 0; i < events.beginCount; i++) {
+				if (b2Shape_IsValid(beginEvents[i].shapeIdA) && b2Shape_IsValid(beginEvents[i].shapeIdB)) {
+					b2BodyId id1 = b2Shape_GetBody(beginEvents[i].shapeIdA);
+					entt::entity ent1 = (entt::entity)(uintptr_t)(b2Body_GetUserData(id1));
 
-				b2BodyId id1 = b2Shape_GetBody(events.beginEvents[i].shapeIdA);
-				entt::entity ent1 = *(entt::entity*)(b2Body_GetUserData(id1));
+					b2BodyId id2 = b2Shape_GetBody(beginEvents[i].shapeIdB);
+					entt::entity ent2 = (entt::entity)(uintptr_t)(b2Body_GetUserData(id2));
 
+					if (reg.valid(ent1) && reg.valid(ent2)) {
+						if (reg.any_of<ColliderComponent>(ent1) && reg.any_of<ColliderComponent>(ent2)) {
+							auto& col1 = view.get<ColliderComponent>(ent1);
+							auto& col2 = view.get<ColliderComponent>(ent2);
 
-				b2BodyId id2 = b2Shape_GetBody(events.beginEvents[i].shapeIdB);
-				entt::entity ent2 = *(entt::entity*)(b2Body_GetUserData(id2));
-				
-				if (reg.valid(ent1) && reg.valid(ent2)) {
-					if (reg.any_of<ColliderComponent>(ent1) && reg.any_of<ColliderComponent>(ent2)) {
-						auto& col1 = view.get<ColliderComponent>(ent1);
-						auto& col2 = view.get<ColliderComponent>(ent2);
+							col1.entitiesTouchedThisFrame.push_back(ent2);
+							col2.entitiesTouchedThisFrame.push_back(ent1);
 
-						col1.entitiesTouchedThisFrame.push_back(ent2);
-						col2.entitiesTouchedThisFrame.push_back(ent1);
-
-						col1.entitiesCurrentlyTouching.push_back(ent2);
-						col2.entitiesCurrentlyTouching.push_back(ent1);
+							col1.entitiesCurrentlyTouching.push_back(ent2);
+							col2.entitiesCurrentlyTouching.push_back(ent1);
+						}
 					}
 				}
 			}
 
 			for (int i = 0; i < events.endCount; i++) {
-				if (b2Shape_IsValid(events.endEvents[i].shapeIdA) && b2Shape_IsValid(events.endEvents[i].shapeIdB)) {
-					b2BodyId id1 = b2Shape_GetBody(events.endEvents[i].shapeIdA);
-					entt::entity ent1 = *(entt::entity*)(b2Body_GetUserData(id1));
+				if (b2Shape_IsValid(endEvents[i].shapeIdA) && b2Shape_IsValid(endEvents[i].shapeIdB)) {
+					b2BodyId id1 = b2Shape_GetBody(endEvents[i].shapeIdA);
+					entt::entity ent1 = (entt::entity)(uintptr_t)(b2Body_GetUserData(id1));
 
-					b2BodyId id2 = b2Shape_GetBody(events.endEvents[i].shapeIdB);
-					entt::entity ent2 = *(entt::entity*)(b2Body_GetUserData(id2));
+					b2BodyId id2 = b2Shape_GetBody(endEvents[i].shapeIdB);
+					entt::entity ent2 = (entt::entity)(uintptr_t)(b2Body_GetUserData(id2));
 
 					if (reg.valid(ent1) && reg.valid(ent2)) {
 						if (reg.any_of<ColliderComponent>(ent1) && reg.any_of<ColliderComponent>(ent2)) {
@@ -95,13 +100,13 @@ namespace Solar {
 
 							for (int i = 0; i < col2.entitiesCurrentlyTouching.size(); i++) {
 								if (ent1 == col2.entitiesCurrentlyTouching[i]) {
-									std::remove(col2.entitiesCurrentlyTouching.begin(), col2.entitiesCurrentlyTouching.end(), ent1);
+									col2.entitiesCurrentlyTouching.erase(col2.entitiesCurrentlyTouching.begin() + i);
 								};
 							}
 
 							for (int i = 0; i < col1.entitiesCurrentlyTouching.size(); i++) {
 								if (ent2 == col1.entitiesCurrentlyTouching[i]) {
-									std::remove(col1.entitiesCurrentlyTouching.begin(), col1.entitiesCurrentlyTouching.end(), ent2);
+									col1.entitiesCurrentlyTouching.erase(col1.entitiesCurrentlyTouching.begin() + i);
 								};
 							}
 						}
