@@ -4,6 +4,8 @@
 #include "Systems/ParentChildSystem.h"
 #include "Systems/PhysicsSystem.h"
 
+#include "Engine.h"
+
 #include <iostream>
 #include <entt/entt.hpp>
 
@@ -16,6 +18,8 @@ namespace Solar {
 
 	void Scene::Begin()
 	{
+		Engine::GetECS().SetCurrentRegistry(&registry);
+
 		worldDef = b2DefaultWorldDef();
 		worldDef.gravity = b2Vec2(0.0f, 9.8f);
 		worldDef.enableSleep = true;
@@ -59,5 +63,7 @@ namespace Solar {
 			system.reset();
 		}
 		systems.clear();
+		
+		Engine::GetECS().SetCurrentRegistry(nullptr);
 	}
 }

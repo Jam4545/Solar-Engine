@@ -11,27 +11,27 @@ void BallSpawnerSystem::HandleInput(entt::registry& reg) {
 }
 
 void BallSpawnerSystem::CreateLightBall(entt::registry& reg) {
-	auto ball = Engine::GetECS().CreateGameObject(reg);
-	auto& transComp = Engine::GetECS().AddComponent<Solar::Transform>(reg, ball);
-	auto& colComp = Engine::GetECS().AddComponent<Solar::ColliderComponent>(reg, ball, worldId, ball);
+	auto ball = Engine::GetECS().CreateGameObject();
+	auto& transComp = Engine::GetECS().AddComponent<Solar::Transform>(ball);
+	auto& colComp = Engine::GetECS().AddComponent<Solar::ColliderComponent>(ball, worldId, ball);
 	colComp.shapeDef.density = 0.5f;
 	transComp.BindToB2Body(&colComp.bodyId);
 	transComp.SetPosition(Solar::Engine::GetInputManager().GetMousePos());
 	transComp.SetScale(float2(50.f, 50.f));
 	colComp.SetCircleCollider(transComp.GetScale().x / 2);
 
-	Solar::Engine::GetECS().AddComponent<Solar::RenderComponent>(reg, ball, "ball2");
+	Solar::Engine::GetECS().AddComponent<Solar::RenderComponent>(ball, "ball2");
 }
 
 void BallSpawnerSystem::CreateHeavyBall(entt::registry& reg) {
-	auto ball = Solar::Engine::GetECS().CreateGameObject(reg);
-	auto& transComp = Solar::Engine::GetECS().AddComponent<Solar::Transform>(reg, ball);
-	auto& colComp = Solar::Engine::GetECS().AddComponent<Solar::ColliderComponent>(reg, ball, worldId, ball);
+	auto ball = Solar::Engine::GetECS().CreateGameObject();
+	auto& transComp = Solar::Engine::GetECS().AddComponent<Solar::Transform>( ball);
+	auto& colComp = Solar::Engine::GetECS().AddComponent<Solar::ColliderComponent>(ball, worldId, ball);
 	colComp.shapeDef.density = 50.f;
 	transComp.BindToB2Body(&colComp.bodyId);
 	transComp.SetPosition(Solar::Engine::GetInputManager().GetMousePos());
 	transComp.SetScale(float2(100.f, 100.f));
 	colComp.SetCircleCollider(transComp.GetScale().x / 2);
 
-	Solar::Engine::GetECS().AddComponent<Solar::RenderComponent>(reg, ball, "ball1");
+	Solar::Engine::GetECS().AddComponent<Solar::RenderComponent>(ball, "ball1");
 }

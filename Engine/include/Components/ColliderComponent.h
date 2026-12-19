@@ -4,7 +4,7 @@
 #include <box2d/box2d.h>
 
 namespace Solar {
-	// To construct this in AddCompontent, the four params should be: registry, entt::entity, worldId, entt::entity
+	// To construct this in AddCompontent, the three params should be: entt::entity, worldId, entt::entity
 	struct ColliderComponent : public Component {
 	public:
 		ColliderComponent(b2WorldId& _worldId, entt::entity ent) : worldId(_worldId) {
@@ -27,6 +27,8 @@ namespace Solar {
 			if(b2Shape_IsValid(shapeId)) b2DestroyShape(shapeId, false);
 			colliderShape = b2MakeBox(size.x / 2, size.y / 2);
 			shapeId = b2CreatePolygonShape(bodyId, &shapeDef, &colliderShape);
+
+			
 		};
 		
 		// Set circle collider of radius

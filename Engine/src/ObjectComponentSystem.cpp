@@ -17,27 +17,27 @@ namespace Solar {
 	void ObjectComponentSystem::Init() {
 	}
 
-	entt::entity ObjectComponentSystem::CreateGameObject(entt::registry& reg)
+	entt::entity ObjectComponentSystem::CreateGameObject()
 	{
-		auto object = reg.create();
+		auto object = reg->create();
 		return object;
 	}
 
-	entt::entity ObjectComponentSystem::CreateGameObject(entt::registry& reg, std::string tag) {
-		auto ent = CreateGameObject(reg);
-		AddComponent<TagComponent>(reg, ent, tag);
+	entt::entity ObjectComponentSystem::CreateGameObject(std::string tag) {
+		auto ent = CreateGameObject();
+		AddComponent<TagComponent>(ent, tag);
 		return ent;
 	}
 
-	void ObjectComponentSystem::DestroyGameObject(entt::registry& reg, entt::entity ent)
+	void ObjectComponentSystem::DestroyGameObject(entt::entity ent)
 	{
-		if (reg.valid(ent)) {
-			reg.destroy(ent);
+		if (reg->valid(ent)) {
+			reg->destroy(ent);
 		}
 	};
 
-	entt::entity ObjectComponentSystem::GetAnyObjectByTag(entt::registry& reg, std::string tag) {
-		auto view = reg.view<TagComponent>();
+	entt::entity ObjectComponentSystem::GetAnyObjectByTag(std::string tag) {
+		auto view = reg->view<TagComponent>();
 		for (auto& ent : view) {
 			auto& comp = view.get<TagComponent>(ent);
 			if (comp.tag == tag) return ent;
@@ -45,10 +45,10 @@ namespace Solar {
 		return entt::null;
 	}
 
-	std::vector<entt::entity> ObjectComponentSystem::GetAllObjectsByTag(entt::registry& reg, std::string tag) {
+	std::vector<entt::entity> ObjectComponentSystem::GetAllObjectsByTag(std::string tag) {
 		std::vector<entt::entity> entityVec;
 
-		auto view = reg.view<TagComponent>();
+		auto view = reg->view<TagComponent>();
 		for (auto& ent : view) {
 			auto& comp = view.get<TagComponent>(ent);
 			if (comp.tag == tag) entityVec.push_back(ent);

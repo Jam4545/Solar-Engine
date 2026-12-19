@@ -34,10 +34,10 @@ void DemoScene::Begin() {
 
 	// Create player object
 	{
-		player = OCS.CreateGameObject(registry, "player");
+		player = OCS.CreateGameObject("player");
 
-		auto& trans = OCS.AddComponent<Solar::Transform>(registry, player);
-		auto& col = OCS.AddComponent<Solar::ColliderComponent>(registry, player, worldId, player);
+		auto& trans = OCS.AddComponent<Solar::Transform>(player);
+		auto& col = OCS.AddComponent<Solar::ColliderComponent>(player, worldId, player);
 		col.SetBodyType(b2BodyType::b2_dynamicBody);
 		col.shapeDef.material.friction = 1.f;
 		col.shapeDef.density = 10.f;
@@ -48,33 +48,32 @@ void DemoScene::Begin() {
 
 		trans.BindToB2Body(&col.bodyId);
 
-		OCS.AddComponent<Solar::RenderComponent>(registry, player, "cat", 5);
-		OCS.AddComponent<PlayerInputComponent>(registry, player);
-		OCS.AddComponent<Solar::ParentChildComponent>(registry, player);
-		OCS.AddComponent<PlayerMovementComponent>(registry, player);
+		OCS.AddComponent<Solar::RenderComponent>( player, "transparentCat", 5);
+		OCS.AddComponent<PlayerInputComponent>(player);
+		OCS.AddComponent<Solar::ParentChildComponent>(player);
+		OCS.AddComponent<PlayerMovementComponent>(player);
 	}
 
 	// Create object 2
 	{
 
-		playerChild = OCS.CreateGameObject(registry);
+		playerChild = OCS.CreateGameObject();
 
 
-		auto& trans2 = OCS.AddComponent<Solar::Transform>(registry, playerChild);
-		trans2.SetScale({ 500.f, 500.f });
+		auto& trans2 = OCS.AddComponent<Solar::Transform>(playerChild);
+		trans2.SetScale({ 50.f, 50.f });
 
-		OCS.AddComponent<Solar::RenderComponent>(registry, playerChild, "transparentCat", 1);
-
-		auto& pc2 = OCS.AddComponent<Solar::ParentChildComponent>(registry, playerChild, player);
+		auto& renderComp =OCS.AddComponent<Solar::RenderComponent>(playerChild, "transparentCat", 8);
+		auto& pc2 = OCS.AddComponent<Solar::ParentChildComponent>(playerChild, player);
 		pc2.inheritTranslation = true;
 	}
 
 	// Create floor objects
 	{
-		floorObj1 = OCS.CreateGameObject(registry, "floor");
+		floorObj1 = OCS.CreateGameObject("floor");
 
-		auto& trans = OCS.AddComponent<Solar::Transform>(registry, floorObj1);
-		auto& col = OCS.AddComponent<Solar::ColliderComponent>(registry, floorObj1, worldId, floorObj1);
+		auto& trans = OCS.AddComponent<Solar::Transform>(floorObj1);
+		auto& col = OCS.AddComponent<Solar::ColliderComponent>(floorObj1, worldId, floorObj1);
 
 		
 		trans.BindToB2Body(&col.bodyId);
@@ -84,15 +83,15 @@ void DemoScene::Begin() {
 		trans.SetScale(float2(800.f, 100.f));
 		col.SetBoxCollider(trans.GetScale());
 
-		auto& rend = OCS.AddComponent<Solar::RenderComponent>(registry, floorObj1);
+		auto& rend = OCS.AddComponent<Solar::RenderComponent>(floorObj1);
 		rend.tex = "catty";
 	}
 
 	{
-		floorObj2 = OCS.CreateGameObject(registry, "floor");
+		floorObj2 = OCS.CreateGameObject("floor");
 
-		auto& trans = OCS.AddComponent<Solar::Transform>(registry, floorObj2);
-		auto& col = OCS.AddComponent<Solar::ColliderComponent>(registry, floorObj2, worldId, floorObj2);
+		auto& trans = OCS.AddComponent<Solar::Transform>(floorObj2);
+		auto& col = OCS.AddComponent<Solar::ColliderComponent>(floorObj2, worldId, floorObj2);
 
 
 		trans.BindToB2Body(&col.bodyId);
@@ -102,15 +101,15 @@ void DemoScene::Begin() {
 		trans.SetScale(float2(800.f, 100.f));
 		col.SetBoxCollider(trans.GetScale());
 
-		auto& rend = OCS.AddComponent<Solar::RenderComponent>(registry, floorObj2);
+		auto& rend = OCS.AddComponent<Solar::RenderComponent>(floorObj2);
 		rend.tex = "catty";
 	}
 
 	{
-		floorObj3 = OCS.CreateGameObject(registry, "floor");
+		floorObj3 = OCS.CreateGameObject("floor");
 
-		auto& trans = OCS.AddComponent<Solar::Transform>(registry, floorObj3);
-		auto& col = OCS.AddComponent<Solar::ColliderComponent>(registry, floorObj3, worldId, floorObj3);
+		auto& trans = OCS.AddComponent<Solar::Transform>(floorObj3);
+		auto& col = OCS.AddComponent<Solar::ColliderComponent>(floorObj3, worldId, floorObj3);
 
 
 		trans.BindToB2Body(&col.bodyId);
@@ -121,22 +120,22 @@ void DemoScene::Begin() {
 		trans.SetRotationAngleDegrees(12.f);
 		col.SetBoxCollider(trans.GetScale());
 
-		auto& rend = OCS.AddComponent<Solar::RenderComponent>(registry, floorObj3);
+		auto& rend = OCS.AddComponent<Solar::RenderComponent>(floorObj3);
 		rend.tex = "catty";
 	}
 	// Create finish object
 	{
-		finishBox = OCS.CreateGameObject(registry, "finish");
+		finishBox = OCS.CreateGameObject("finish");
 
-		auto& trans = OCS.AddComponent<Solar::Transform>(registry, finishBox);
-		auto& col = OCS.AddComponent<Solar::ColliderComponent>(registry, finishBox, worldId, finishBox);
+		auto& trans = OCS.AddComponent<Solar::Transform>(finishBox);
+		auto& col = OCS.AddComponent<Solar::ColliderComponent>(finishBox, worldId, finishBox);
 		col.SetBodyType(b2BodyType::b2_staticBody);
 		col.SetIsSensor(true);
 		col.SetBoxCollider(trans.GetScale());
 
-		auto& rend = OCS.AddComponent<Solar::RenderComponent>(registry, finishBox, "check");
+		auto& rend = OCS.AddComponent<Solar::RenderComponent>(finishBox, "check");
 
-		OCS.AddComponent<LevelFinishComponent>(registry, finishBox);
+		OCS.AddComponent<LevelFinishComponent>(finishBox);
 	}
 }
 
@@ -144,8 +143,8 @@ void DemoScene::HandleInput() {
 	Scene::HandleInput();
 
 	if (Solar::Engine::GetInputManager().IsKeyPressed(Solar::Key::S)) {
-		entt::entity player = Solar::Engine::GetECS().GetAnyObjectByTag(registry, "player");
-		auto& renderComp = Solar::Engine::GetECS().GetComponent<Solar::RenderComponent>(registry, player);
+		entt::entity player = Solar::Engine::GetECS().GetAnyObjectByTag("player");
+		auto& renderComp = Solar::Engine::GetECS().GetComponent<Solar::RenderComponent>(player);
 		renderComp.flipVertical = !renderComp.flipVertical;
 	}
 }
@@ -167,57 +166,45 @@ void DemoScene::ImGuiRender() {
 	ImGui::Text("Esc to end game");
 	{
 
-		auto& trans = Solar::Engine::GetECS().GetComponent<Solar::Transform>(registry, floorObj1);
+		auto& trans = Solar::Engine::GetECS().GetComponent<Solar::Transform>(floorObj1);
 		auto translation = trans.GetPosition();
-		auto scale = trans.GetScale();
 		auto angle = trans.GetRotationAngleDegrees();
 
 		ImGui::SliderFloat2("Floor 1 pos", &translation.x, 0.f, 2000.f);
-		/*ImGui::SliderFloat2("Floor 1 size", &scale.x, 1.f, 800.f);*/
 		ImGui::SliderFloat("Floor 1 angle", &angle, -180.f, 180.f);
 
 		trans.SetPosition(translation);
 
-		auto& col1 = Solar::Engine::GetECS().GetComponent<Solar::ColliderComponent>(registry, floorObj1);
+		auto& col1 = Solar::Engine::GetECS().GetComponent<Solar::ColliderComponent>(floorObj1);
 		trans.SetRotationAngleDegrees(angle);
 	}
 
 	{
 
-		//auto& trans = engine.GetECS().GetComponent<Solar::Transform>(registry, floorObj2);
-		//auto translation = trans.GetPosition();
-		//auto scale = trans.GetScale();
-		//auto angle = trans.GetRotationAngleDegrees();
+		auto& trans = Engine::GetECS().GetComponent<Solar::Transform>(floorObj2);
+		auto translation = trans.GetPosition();
+		auto angle = trans.GetRotationAngleDegrees();
 
-		//ImGui::SliderFloat2("Floor 2 pos", &translation.x, 0.f, 2000.f);
-		//ImGui::SliderFloat2("Floor 2 size", &scale.x, 1.f, 800.f);
-		//ImGui::SliderFloat("Floor 2 angle", &angle, -180.f, 180.f);
+		ImGui::SliderFloat2("Floor 2 pos", &translation.x, 0.f, 2000.f);
+		ImGui::SliderFloat("Floor 2 angle", &angle, -180.f, 180.f);
 
-		//trans.SetPosition(translation);
-		//trans.SetScale(scale);
+		trans.SetPosition(translation);
 
-		//auto& col1 = engine.GetECS().GetComponent<Solar::ColliderComponent>(registry, floorObj2);
-		//col1.SetBoxCollider(trans.GetScale());
-		//trans.SetRotationAngleDegrees(angle);
+		auto& col1 = Engine::GetECS().GetComponent<Solar::ColliderComponent>(floorObj2);
+		trans.SetRotationAngleDegrees(angle);
 	}
 
 	{
 
-		//auto& trans = engine.GetECS().GetComponent<Solar::Transform>(registry, floorObj3);
-		//auto translation = trans.GetPosition();
-		//auto scale = trans.GetScale();
-		//auto angle = trans.GetRotationAngleDegrees();
+		auto& trans = Engine::GetECS().GetComponent<Solar::Transform>(floorObj3);
+		auto translation = trans.GetPosition();
+		auto angle = trans.GetRotationAngleDegrees();
 
-		//ImGui::SliderFloat2("Floor 3 pos", &translation.x, 0.f, 2000.f);
-		//ImGui::SliderFloat2("Floor 3 size", &scale.x, 1.f, 800.f);
-		//ImGui::SliderFloat("Floor 3 angle", &angle, -180.f, 180.f);
+		ImGui::SliderFloat2("Floor 3 pos", &translation.x, 0.f, 2000.f);
+		ImGui::SliderFloat("Floor 3 angle", &angle, -180.f, 180.f);
 
-		//trans.SetPosition(translation);
-		//trans.SetScale(scale);
-
-		//auto& col1 = engine.GetECS().GetComponent<Solar::ColliderComponent>(registry, floorObj3);
-		//col1.SetBoxCollider(trans.GetScale());
-		//trans.SetRotationAngleDegrees(angle);
+		trans.SetPosition(translation);
+		trans.SetRotationAngleDegrees(angle);
 	}
 	ImGui::End();
 }

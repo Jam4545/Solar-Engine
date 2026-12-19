@@ -9,10 +9,10 @@ public:
 	void Render();
 	void ImGuiRender();
 private:
-	entt::entity player;
-	entt::entity playerChild;
-	entt::entity floorObj1;
-	entt::entity floorObj2;
-	entt::entity floorObj3;
-	entt::entity finishBox;
+	entity player;
+	entity playerChild;
+	entity floorObj1;
+	entity floorObj2;
+	entity floorObj3;
+	entity finishBox;
 };

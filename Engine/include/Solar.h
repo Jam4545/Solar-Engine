@@ -3,6 +3,7 @@
 #include "Engine.h"
 
 using Solar::Engine;
+using entt::entity;
 
 #include "BaseApplication.h"
 #include "Scene.h"
