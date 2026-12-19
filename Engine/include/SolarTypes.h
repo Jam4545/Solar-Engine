@@ -77,16 +77,19 @@ namespace Solar
 	};
 
 	enum class Key {
-		ESCAPE,
-		SPACE,
+		A, B, C, D, E, F, G, H, I, J, K, L, M,
+		N, O, P, Q, R, S, T, U, V, W, X, Y, Z,
 		UP,
 		DOWN,
 		LEFT,
 		RIGHT,
-		W,
-		A,
-		S,
-		D
+		ESCAPE,
+		SPACE,
+		BACKSPACE,
+		ENTER,
+		LSHIFT, RSHIFT,
+		LCONTROL, RCONTROL,
+		LALT, RALT
 	};
 
 	enum MouseButton {

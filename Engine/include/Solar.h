@@ -2,6 +2,8 @@
 
 #include "Engine.h"
 
+using Solar::Engine;
+
 #include "BaseApplication.h"
 #include "Scene.h"
 #include "SolarTypes.h"

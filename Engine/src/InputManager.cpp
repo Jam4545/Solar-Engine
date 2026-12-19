@@ -7,16 +7,48 @@ namespace Solar {
 	{
 		switch (key)
 		{
-		case Key::ESCAPE: return SDL_SCANCODE_ESCAPE;
-		case Key::SPACE: return SDL_SCANCODE_SPACE;
+		case Key::A: return SDL_SCANCODE_A;
+		case Key::B: return SDL_SCANCODE_B;
+		case Key::C: return SDL_SCANCODE_C;
+		case Key::D: return SDL_SCANCODE_D;
+		case Key::E: return SDL_SCANCODE_E;
+		case Key::F: return SDL_SCANCODE_F;
+		case Key::G: return SDL_SCANCODE_G;
+		case Key::H: return SDL_SCANCODE_H;
+		case Key::I: return SDL_SCANCODE_I;
+		case Key::J: return SDL_SCANCODE_J;
+		case Key::K: return SDL_SCANCODE_K;
+		case Key::L: return SDL_SCANCODE_L;
+		case Key::M: return SDL_SCANCODE_M;
+		case Key::N: return SDL_SCANCODE_N;
+		case Key::O: return SDL_SCANCODE_O;
+		case Key::P: return SDL_SCANCODE_P;
+		case Key::Q: return SDL_SCANCODE_Q;
+		case Key::R: return SDL_SCANCODE_R;
+		case Key::S: return SDL_SCANCODE_S;
+		case Key::T: return SDL_SCANCODE_T;
+		case Key::U: return SDL_SCANCODE_U;
+		case Key::V: return SDL_SCANCODE_V;
+		case Key::W: return SDL_SCANCODE_W;
+		case Key::X: return SDL_SCANCODE_X;
+		case Key::Y: return SDL_SCANCODE_Y;
+		case Key::Z: return SDL_SCANCODE_Z;
+
 		case Key::UP: return SDL_SCANCODE_UP;
 		case Key::DOWN: return SDL_SCANCODE_DOWN;
 		case Key::LEFT: return SDL_SCANCODE_LEFT;
 		case Key::RIGHT: return SDL_SCANCODE_RIGHT;
-		case Key::W: return SDL_SCANCODE_W;
-		case Key::A: return SDL_SCANCODE_A;
-		case Key::S: return SDL_SCANCODE_S;
-		case Key::D: return SDL_SCANCODE_D;
+
+		case Key::SPACE: return SDL_SCANCODE_SPACE;
+		case Key::ESCAPE: return SDL_SCANCODE_ESCAPE;
+		case Key::BACKSPACE: return SDL_SCANCODE_BACKSPACE;
+		case Key::ENTER: return SDL_SCANCODE_RETURN;
+		case Key::LSHIFT: return SDL_SCANCODE_LSHIFT;
+		case Key::RSHIFT: return SDL_SCANCODE_RSHIFT;
+		case Key::LCONTROL: return SDL_SCANCODE_LCTRL;
+		case Key::RCONTROL: return SDL_SCANCODE_RCTRL;
+		case Key::LALT: return SDL_SCANCODE_LALT;
+		case Key::RALT: return SDL_SCANCODE_RALT;
 		default: return SDL_SCANCODE_UNKNOWN;
 		}
 	}
