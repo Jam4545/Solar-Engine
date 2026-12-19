@@ -7,8 +7,8 @@
 #include "SolarTypes.h"
 #include "ObjectComponentSystem.h"
 
-#define deg2rad 0.0174533
-#define rad2deg 57.2958
+#define deg2rad 0.01745329251
+#define rad2deg 57.2957795131
 
 // TRANSFORM COMPONENT //
 namespace Solar {

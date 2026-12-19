@@ -179,7 +179,7 @@ void DemoScene::ImGuiRender() {
 		trans.SetPosition(translation);
 
 		auto& col1 = Solar::Engine::GetECS().GetComponent<Solar::ColliderComponent>(registry, floorObj1);
-		//trans.SetRotationAngleDegrees(angle);
+		trans.SetRotationAngleDegrees(angle);
 	}
 
 	{
