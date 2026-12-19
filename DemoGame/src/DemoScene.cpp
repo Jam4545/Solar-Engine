@@ -31,7 +31,7 @@ void DemoScene::Begin(Solar::Engine& engine) {
 
 	// Create player object
 	{
-		player = OCS.CreateGameObject(registry, "Player");
+		player = OCS.CreateGameObject(registry, "player");
 
 		auto& trans = OCS.AddComponent<Solar::Transform>(registry, player);
 		auto& col = OCS.AddComponent<Solar::ColliderComponent>(registry, player, worldId, player);
@@ -123,9 +123,9 @@ void DemoScene::Begin(Solar::Engine& engine) {
 	}
 	// Create finish object
 	{
-		finishBox = OCS.CreateGameObject(registry);
+		finishBox = OCS.CreateGameObject(registry, "finish");
 
-		auto& trans = OCS.AddComponent<Solar::Transform>(registry, finishBox, "finish");
+		auto& trans = OCS.AddComponent<Solar::Transform>(registry, finishBox);
 		auto& col = OCS.AddComponent<Solar::ColliderComponent>(registry, finishBox, worldId, finishBox);
 		col.SetBodyType(b2BodyType::b2_staticBody);
 		col.SetIsSensor(true);

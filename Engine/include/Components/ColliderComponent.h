@@ -20,6 +20,7 @@ namespace Solar {
 			shapeDef.density = 10.f;
 			shapeDef.material.friction = 1.3f;
 			shapeDef.enableContactEvents = true;
+			shapeDef.enableSensorEvents = true;
 		};
 
 		// Set box collider x and y size
