@@ -5,7 +5,7 @@
 
 namespace Solar {
 	// To construct this in AddCompontent, the three params should be: entt::entity, worldId, entt::entity
-	struct ColliderComponent : public Component {
+	struct ColliderComponent : public BaseComponent {
 	public:
 		ColliderComponent(b2WorldId& _worldId, entt::entity ent) : worldId(_worldId) {
 			bodyDef = b2DefaultBodyDef();

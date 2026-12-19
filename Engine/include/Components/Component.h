@@ -12,9 +12,9 @@ namespace entt {
 
 namespace Solar {
 	// BASE COMPONENT //
-	class Component {
+	class BaseComponent {
 	public:
-		Component() = default;
-		~Component() = default;
+		BaseComponent() = default;
+		~BaseComponent() = default;
 	};
 }

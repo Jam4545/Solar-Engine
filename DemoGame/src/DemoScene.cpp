@@ -6,6 +6,7 @@
 #include "Systems/BallSpawnerSystem.h"
 #include "Components/LevelFinishComponent.h"
 #include "Systems/LevelFinishSystem.h"
+#include "Systems/DeletionPlaneSystem.h"
 
 void DemoScene::Begin() {
 
@@ -29,6 +30,7 @@ void DemoScene::Begin() {
 	systems.push_back(std::make_unique<PlayerInputSystem>());
 	systems.push_back(std::make_unique<BallSpawnerSystem>(worldId));
 	systems.push_back(std::make_unique<LevelFinishSystem>());
+	systems.push_back(std::make_unique<DeletionPlaneSystem>());
 
 	auto& OCS = Solar::Engine::GetECS();
 

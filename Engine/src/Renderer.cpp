@@ -55,12 +55,12 @@ namespace Solar {
 		return 0;
 	}
 
-	int Renderer::RenderSprite(Rect rect, float angle, Colour col, SDL_Texture& tex)
+	int Renderer::RenderSprite(Rect rect, float angle, SDL_Texture& tex)
 	{
-		return RenderSprite(rect, angle, col, tex, false, false);
+		return RenderSprite(rect, angle, tex, false, false);
 	}
 
-	int Renderer::RenderSprite(Rect rect, float angle, Colour col, SDL_Texture& tex, float flipHorizontal, float flipVertical)
+	int Renderer::RenderSprite(Rect rect, float angle, SDL_Texture& tex, float flipHorizontal, float flipVertical)
 	{
 		SDL_FRect frect;
 		frect.h = rect.height;

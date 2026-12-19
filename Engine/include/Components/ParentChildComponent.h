@@ -7,7 +7,7 @@
 #include "ObjectComponentSystem.h"
 
 namespace Solar {
-	struct ParentChildComponent : public Component {
+	struct ParentChildComponent : public BaseComponent {
 		ParentChildComponent() = default;
 		ParentChildComponent(entt::entity _parent) : parent(_parent) {};
 		entt::entity parent;

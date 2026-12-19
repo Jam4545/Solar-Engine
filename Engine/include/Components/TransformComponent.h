@@ -12,7 +12,7 @@
 
 // TRANSFORM COMPONENT //
 namespace Solar {
-	struct Transform : public Component {
+	struct Transform : public BaseComponent {
 	private:
 		float2 translation = { 0.f,0.f };	// Local location in pixels
 		float2 scale = { 100.f, 100.f }; // Local size in pixels

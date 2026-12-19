@@ -13,7 +13,7 @@
 
 namespace Solar {
 
-	struct RenderComponent : public Component {
+	struct RenderComponent : public BaseComponent {
 		RenderComponent() {};
 		RenderComponent(std::string _tex) : tex(_tex) {};
 		RenderComponent(std::string _tex, int _renderLayer) : tex(_tex), renderLayer(_renderLayer) {};
