@@ -4,24 +4,24 @@
 #include "Components/FlickerComponent.h"
 #include "Systems/FlickerSystem.h"
 
-void TitleScreenScene::Begin(Solar::Engine& engine) {
+void TitleScreenScene::Begin() {
 
 	// Default scene function
-	Scene::Begin(engine);
+	Scene::Begin();
 
 	// Load textures
-	auto& resources = engine.GetResourceManager();
+	auto& resources = Solar::Engine::GetResourceManager();
 	resources.LoadTexture("logo", "Resources/TitleScreen.png");
 	resources.LoadTexture("pressSpace", "Resources/pressSpace.png");
 
 	// Set background colour
-	engine.GetRenderer().SetBackGroundColour(float4(0.f, 0.f, 0.f, 1.f));
+	Solar::Engine::GetRenderer().SetBackGroundColour(float4(0.f, 0.f, 0.f, 1.f));
 
 	// Load systems
 	systems.push_back(std::make_unique<FlickerSystem>());
 
 	// Create objects
-	auto& ECS = engine.GetECS();
+	auto& ECS = Solar::Engine::GetECS();
 
 	logo = ECS.CreateGameObject(registry);
 	auto& logoTrans = ECS.AddComponent<Solar::Transform>(registry, logo);
@@ -40,27 +40,27 @@ void TitleScreenScene::Begin(Solar::Engine& engine) {
 	ECS.AddComponent<FlickerComponent>(registry, startButton);
 }
 
-void TitleScreenScene::HandleInput(Solar::Engine& engine, Solar::TimeManager& time) {
-	Scene::HandleInput(engine, time);
-	auto& input = engine.GetInputManager();
+void TitleScreenScene::HandleInput() {
+	Scene::HandleInput();
+	auto& input = Solar::Engine::GetInputManager();
 	if (input.IsKeyPressed(Solar::Key::SPACE)) {
-		engine.GetSceneManager().SwitchScenes<DemoScene>();
+		Solar::Engine::GetSceneManager().SwitchScenes<DemoScene>();
 	}
 }
 
-void TitleScreenScene::Update(Solar::Engine& engine, Solar::TimeManager& time) {
-	Scene::Update(engine, time);
+void TitleScreenScene::Update() {
+	Scene::Update();
 }
 
-void TitleScreenScene::Render(Solar::Engine& engine, Solar::TimeManager& time) {
-	Scene::Render(engine, time);
+void TitleScreenScene::Render() {
+	Scene::Render();
 }
 
-void TitleScreenScene::ImGuiRender(Solar::Engine& engine, Solar::TimeManager& time) {
-	Scene::ImGuiRender(engine, time);
+void TitleScreenScene::ImGuiRender() {
+	Scene::ImGuiRender();
 }
 
-void TitleScreenScene::End(Solar::Engine& engine) {
-	Scene::End(engine);
-	engine.GetResourceManager().UnloadAll();
+void TitleScreenScene::End() {
+	Scene::End();
+	Solar::Engine::GetResourceManager().UnloadAll();
 }

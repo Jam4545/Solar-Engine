@@ -1,33 +1,34 @@
 #include "DemoGame.h"
 #include "TitleScreenScene.h"
 #include "DemoScene.h"
+#include "Engine.h"
 
-void Demo::DemoGame::Begin(Solar::Engine& engine)
+void Demo::DemoGame::Begin()
 {
-	engine.GetSceneManager().SwitchScenes<TitleScreenScene>();
+	Solar::Engine::GetSceneManager().SwitchScenes<TitleScreenScene>();
 }
 
-void Demo::DemoGame::HandleInput(Solar::Engine& engine, Solar::TimeManager& time)
+void Demo::DemoGame::HandleInput()
 {
-	BaseApplication::HandleInput(engine, time);
+	BaseApplication::HandleInput();
 }
 
-void Demo::DemoGame::Update(Solar::Engine& engine, Solar::TimeManager& time)
+void Demo::DemoGame::Update()
 {
-	BaseApplication::Update(engine, time);
-	if (engine.GetInputManager().IsKeyPressed(Solar::Key::ESCAPE)) EndApplication(engine);
+	BaseApplication::Update();
+	if (Solar::Engine::GetInputManager().IsKeyPressed(Solar::Key::ESCAPE)) EndApplication();
 }
 
-void Demo::DemoGame::Render(Solar::Engine& engine, Solar::TimeManager& time)
+void Demo::DemoGame::Render()
 {
-	BaseApplication::Render(engine, time);
+	BaseApplication::Render();
 }
 
-void Demo::DemoGame::ImGuiRender(Solar::Engine& engine, Solar::TimeManager& time) {
-	BaseApplication::ImGuiRender(engine, time);
+void Demo::DemoGame::ImGuiRender() {
+	BaseApplication::ImGuiRender();
 	ImGui::Begin("ImGuiWindow");
 
-	ImGui::Text(("FPS: " + std::to_string(engine.GetTimeManager().FPS())).c_str());
-	ImGui::Text(("DT: " + std::to_string(engine.GetTimeManager().DeltaTime())).c_str());
+	ImGui::Text(("FPS: " + std::to_string(Solar::Engine::GetTimeManager().FPS())).c_str());
+	ImGui::Text(("DT: " + std::to_string(Solar::Engine::GetTimeManager().DeltaTime())).c_str());
 	ImGui::End();
 }

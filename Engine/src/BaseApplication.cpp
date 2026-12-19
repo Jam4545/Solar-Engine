@@ -9,39 +9,39 @@ namespace Solar {
 	BaseApplication::BaseApplication() = default;
 	BaseApplication::~BaseApplication() = default;
 
-	void BaseApplication::InitApplication(Engine& engine) {
+	void BaseApplication::InitApplication() {
 
 	}
 
-	void BaseApplication::HandleInput(Engine& engine, TimeManager& time)
+	void BaseApplication::HandleInput()
 	{
 		if (currentScene) {
-			currentScene->HandleInput(engine, time);
+			currentScene->HandleInput();
 		}
 	}
 
-	void BaseApplication::Update(Engine& engine, TimeManager& time) {
+	void BaseApplication::Update() {
 		if (currentScene) {
-			currentScene->Update(engine, time);
+			currentScene->Update();
 		}
 	}
 
-	void BaseApplication::Render(Engine& engine, TimeManager& time) {
+	void BaseApplication::Render() {
 		if (currentScene) {
-			currentScene->Render(engine, time);
+			currentScene->Render();
 		}
 
 	}
 
-	void BaseApplication::ImGuiRender(Engine& engine, TimeManager& time)
+	void BaseApplication::ImGuiRender()
 	{
 		if (currentScene) {
-			currentScene->ImGuiRender(engine, time);
+			currentScene->ImGuiRender();
 		}
 	}
 
-	void BaseApplication::EndApplication(Engine& engine) {
-		currentScene->End(engine);
+	void BaseApplication::EndApplication() {
+		currentScene->End();
 		currentScene.reset();
 		endApp = true;
 	}

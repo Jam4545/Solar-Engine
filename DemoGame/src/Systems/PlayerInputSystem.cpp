@@ -13,23 +13,23 @@ void PlayerInputSystem::HandleInput(entt::registry& reg, Solar::TimeManager& tim
 		auto& colComp = reg.get<Solar::ColliderComponent>(entity);
 		auto& moveComp = reg.get<PlayerMovementComponent>(entity);
 
-		if (input.IsKeyDown(inputComp.leftKey)) {
+		if (Solar::Engine::GetInputManager().IsKeyDown(inputComp.leftKey)) {
 			//transComp.Move(float2(-50.f,0.f) * time.DeltaTime());
 			b2Body_SetLinearVelocity(colComp.bodyId, b2Vec2(-1 * moveComp.moveSpeed, b2Body_GetLinearVelocity(colComp.bodyId).y));
 		}
-		if (input.IsKeyReleased(inputComp.leftKey)) {
+		if ((Solar::Engine::GetInputManager().IsKeyReleased(inputComp.leftKey))) {
 			//transComp.Move(float2(-50.f,0.f) * time.DeltaTime());
 			b2Body_SetLinearVelocity(colComp.bodyId, b2Vec2(0, b2Body_GetLinearVelocity(colComp.bodyId).y));
 		}
-		if (input.IsKeyDown(inputComp.rightKey)) {
+		if ((Solar::Engine::GetInputManager().IsKeyDown(inputComp.rightKey))) {
 			//transComp.Move(float2(50.f,0.f) * time.DeltaTime());
 			b2Body_SetLinearVelocity(colComp.bodyId, b2Vec2(1 * moveComp.moveSpeed, b2Body_GetLinearVelocity(colComp.bodyId).y));
 		}
-		if (input.IsKeyReleased(inputComp.rightKey)) {
+		if ((Solar::Engine::GetInputManager().IsKeyReleased(inputComp.rightKey))) {
 			//transComp.Move(float2(-50.f,0.f) * time.DeltaTime());
 			b2Body_SetLinearVelocity(colComp.bodyId, b2Vec2(0, b2Body_GetLinearVelocity(colComp.bodyId).y));
 		}
-		if (input.IsKeyPressed(inputComp.jumpKey)) {
+		if ((Solar::Engine::GetInputManager().IsKeyPressed(inputComp.jumpKey))) {
    			if (colComp.IsTouchingEntityWithTag(reg, "floor")) {
 				b2Body_SetLinearVelocity(colComp.bodyId, b2Vec2(b2Body_GetLinearVelocity(colComp.bodyId).x, -1 * moveComp.jumpStrength));
 			};

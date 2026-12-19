@@ -7,7 +7,7 @@ void LevelFinishSystem::HandleInput(entt::registry& reg, Solar::TimeManager& tim
 	auto lfView = reg.view<LevelFinishComponent>();
 	for (auto& ent : lfView) {
 		auto& lfComp = lfView.get<LevelFinishComponent>(ent);
-		if (lfComp.hit && input.IsKeyPressed(Solar::Key::SPACE)) {
+		if (lfComp.hit && Solar::Engine::GetInputManager().IsKeyPressed(Solar::Key::SPACE)) {
 			std::cout << "Game over ig";
 		}
 	}

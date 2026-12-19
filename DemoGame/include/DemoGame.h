@@ -5,13 +5,13 @@
 namespace Demo {
 	class DemoGame : public Solar::BaseApplication {
 	public:
-		void Begin(Solar::Engine& engine);
+		void Begin();
 
-		void HandleInput(Solar::Engine& engine, Solar::TimeManager& time);
-		void Update(Solar::Engine& engine, Solar::TimeManager& time);
-		void Render(Solar::Engine& engine, Solar::TimeManager& time);
-		void ImGuiRender(Solar::Engine& engine, Solar::TimeManager& time);
+		void HandleInput();
+		void Update();
+		void Render();
+		void ImGuiRender();
 
-		void End(Solar::Engine& engine);
+		void End();
 	};
 }

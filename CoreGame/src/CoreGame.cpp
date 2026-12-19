@@ -7,6 +7,6 @@ int main() {
 	Solar::Engine engine;
 	engine.Init();
 	Demo::DemoGame game;
-	game.InitApplication(engine);
+	game.InitApplication();
 	return engine.Run(game);
 }

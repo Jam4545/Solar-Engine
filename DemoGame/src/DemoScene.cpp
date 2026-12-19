@@ -7,16 +7,16 @@
 #include "Components/LevelFinishComponent.h"
 #include "Systems/LevelFinishSystem.h"
 
-void DemoScene::Begin(Solar::Engine& engine) {
+void DemoScene::Begin() {
 
 	// Default scene function
-	Scene::Begin(engine);
+	Scene::Begin();
 
 	// Set background col
-	engine.GetRenderer().SetBackGroundColour(float4(128.0f, 128.5f, 128.5f, 255.f));
+	Solar::Engine::GetRenderer().SetBackGroundColour(float4(128.0f, 128.5f, 128.5f, 255.f));
 
 	// Load textures
-	auto& resources = engine.GetResourceManager();
+	auto& resources = Solar::Engine::GetResourceManager();
 
 	resources.LoadTexture("cat", "Resources/cat.png");
 	resources.LoadTexture("catty", "Resources/catty.png");
@@ -26,11 +26,11 @@ void DemoScene::Begin(Solar::Engine& engine) {
 	resources.LoadTexture("ball2", "Resources/spriteBall2.png");
 
 	// Systems
-	systems.push_back(std::make_unique<PlayerInputSystem>(engine.GetInputManager()));
-	systems.push_back(std::make_unique<BallSpawnerSystem>(engine.GetECS(), engine.GetInputManager(), worldId));
-	systems.push_back(std::make_unique<LevelFinishSystem>(engine.GetInputManager()));
+	systems.push_back(std::make_unique<PlayerInputSystem>());
+	systems.push_back(std::make_unique<BallSpawnerSystem>(worldId));
+	systems.push_back(std::make_unique<LevelFinishSystem>());
 
-	auto& OCS = engine.GetECS();
+	auto& OCS = Solar::Engine::GetECS();
 
 	// Create player object
 	{
@@ -140,26 +140,26 @@ void DemoScene::Begin(Solar::Engine& engine) {
 	}
 }
 
-void DemoScene::HandleInput(Solar::Engine& engine, Solar::TimeManager& time) {
-	Scene::HandleInput(engine, time);
+void DemoScene::HandleInput() {
+	Scene::HandleInput();
 
-	if (engine.GetInputManager().IsKeyPressed(Solar::Key::S)) {
-		entt::entity player = engine.GetECS().GetAnyObjectByTag(registry, "player");
-		auto& renderComp = engine.GetECS().GetComponent<Solar::RenderComponent>(registry, player);
+	if (Solar::Engine::GetInputManager().IsKeyPressed(Solar::Key::S)) {
+		entt::entity player = Solar::Engine::GetECS().GetAnyObjectByTag(registry, "player");
+		auto& renderComp = Solar::Engine::GetECS().GetComponent<Solar::RenderComponent>(registry, player);
 		renderComp.flipVertical = !renderComp.flipVertical;
 	}
 }
 
-void DemoScene::Update(Solar::Engine& engine, Solar::TimeManager& time) {
-	Scene::Update(engine, time);
+void DemoScene::Update() {
+	Scene::Update();
 }
 
-void DemoScene::Render(Solar::Engine& engine, Solar::TimeManager& time) {
-	Scene::Render(engine, time);
+void DemoScene::Render() {
+	Scene::Render();
 }
 
-void DemoScene::ImGuiRender(Solar::Engine& engine, Solar::TimeManager& time) {
-	Scene::ImGuiRender(engine, time);
+void DemoScene::ImGuiRender() {
+	Scene::ImGuiRender();
 
 	ImGui::Begin("Test window");
 	ImGui::Text("Left click to spawn a small sprite ball!");
@@ -167,7 +167,7 @@ void DemoScene::ImGuiRender(Solar::Engine& engine, Solar::TimeManager& time) {
 	ImGui::Text("Esc to end game");
 	{
 
-		auto& trans = engine.GetECS().GetComponent<Solar::Transform>(registry, floorObj1);
+		auto& trans = Solar::Engine::GetECS().GetComponent<Solar::Transform>(registry, floorObj1);
 		auto translation = trans.GetPosition();
 		auto scale = trans.GetScale();
 		auto angle = trans.GetRotationAngleDegrees();
@@ -178,7 +178,7 @@ void DemoScene::ImGuiRender(Solar::Engine& engine, Solar::TimeManager& time) {
 
 		trans.SetPosition(translation);
 
-		auto& col1 = engine.GetECS().GetComponent<Solar::ColliderComponent>(registry, floorObj1);
+		auto& col1 = Solar::Engine::GetECS().GetComponent<Solar::ColliderComponent>(registry, floorObj1);
 		//trans.SetRotationAngleDegrees(angle);
 	}
 

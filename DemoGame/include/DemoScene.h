@@ -3,11 +3,11 @@
 
 class DemoScene : public Solar::Scene {
 public:
-	void Begin(Solar::Engine& engine);
-	void HandleInput(Solar::Engine& engine, Solar::TimeManager& time);
-	void Update(Solar::Engine& engine, Solar::TimeManager& time);
-	void Render(Solar::Engine& engine, Solar::TimeManager& time);
-	void ImGuiRender(Solar::Engine& engine, Solar::TimeManager& time);
+	void Begin();
+	void HandleInput();
+	void Update();
+	void Render();
+	void ImGuiRender();
 private:
 	entt::entity player;
 	entt::entity playerChild;

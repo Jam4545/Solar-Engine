@@ -14,47 +14,47 @@ namespace Solar {
 
 	}
 
-	void Scene::Begin(Engine& engine)
+	void Scene::Begin()
 	{
 		worldDef = b2DefaultWorldDef();
 		worldDef.gravity = b2Vec2(0.0f, 9.8f);
 		worldDef.enableSleep = true;
 		worldId = b2CreateWorld(&worldDef);
 
-		systems.push_back(std::make_unique<Solar::RenderSystem>(engine.GetRenderer(), engine.GetResourceManager()));
+		systems.push_back(std::make_unique<Solar::RenderSystem>());
 		systems.push_back(std::make_unique<Solar::ParentChildSystem>());
 		systems.push_back(std::make_unique<Solar::PhysicsSystem>(worldId));
 	}
 
-	void Scene::HandleInput(Engine& engine, TimeManager& time)
+	void Scene::HandleInput()
 	{
 		for (auto& system : systems) {
-			system->HandleInput(registry, time);
+			system->HandleInput(registry);
 		}
 	}
 
-	void Scene::Update(Engine& engine, TimeManager& time)
+	void Scene::Update()
 	{
 		for (auto& system : systems) {
-			system->Update(registry, time);
+			system->Update(registry);
 		}
 	}
 
-	void Scene::Render(Engine& engine, TimeManager& time)
+	void Scene::Render()
 	{
 		for (auto& system : systems) {
-			system->Render(registry, time);
+			system->Render(registry);
 		}
 	}
 
-	void Solar::Scene::ImGuiRender(Engine& engine, TimeManager& time)
+	void Solar::Scene::ImGuiRender()
 	{
 		for (auto& system : systems) {
-			system->ImGuiRender(registry, time);
+			system->ImGuiRender(registry);
 		}
 	}
 
-	void Scene::End(Engine& engine) {
+	void Scene::End() {
 		for (auto& system : systems) {
 			system.reset();
 		}

@@ -20,62 +20,48 @@
 #include "imgui_impl_sdlgpu3.h"
 
 namespace Solar {
-
-	struct Engine::Impl {
-		std::shared_ptr<Renderer> renderer;
-		std::unique_ptr<ObjectComponentSystem> objectComponentSystem;
-		std::unique_ptr<InputManager> inputManager;
-		std::unique_ptr<TimeManager> timeManager;
-		std::unique_ptr<ResourceManager> resourceManager;
-		std::unique_ptr<SceneManager> sceneManager;
-	};
-
-
 	Engine::Engine() = default;
 	Engine::~Engine() = default;
 
 	void Engine::Init()
 	{
-		impl = std::make_unique<Impl>();
+		renderer = std::make_shared<Renderer>();
+		renderer->Init();
 
-		impl->renderer = std::make_shared<Renderer>();
-		impl->renderer->Init();
+		objectComponentSystem = std::make_unique<ObjectComponentSystem>();
+		objectComponentSystem->Init();
 
-		impl->objectComponentSystem = std::make_unique<ObjectComponentSystem>();
-		impl->objectComponentSystem->Init();
+		inputManager = std::make_unique<InputManager>();
+		inputManager->Init();
 
-		impl->inputManager = std::make_unique<InputManager>();
-		impl->inputManager->Init();
+		timeManager = std::make_unique<TimeManager>();
 
-		impl->timeManager = std::make_unique<TimeManager>();
+		resourceManager = std::make_unique<ResourceManager>(renderer->GetSDLRenderer());
 
-		impl->resourceManager = std::make_unique<ResourceManager>(impl->renderer->GetSDLRenderer());
-
-		impl->sceneManager = std::make_unique<SceneManager>();
+		sceneManager = std::make_unique<SceneManager>();
 	}
 
 	int Engine::Run(BaseApplication& application)
 	{
 		// Give scenemanager a reference to application and engine (this feels icky and I don't like it but it works)
-		impl->sceneManager->application = &application;
-		impl->sceneManager->engine = this;
+		sceneManager->application = &application;
 
 		// Begin the application
-		application.Begin(*this);
+		application.Begin();
 
 		// Run the game
 		while (!application.IsEnded()) {
 			// Update time
-			impl->timeManager->Update();
+			timeManager->Update();
 			
 
-			impl->inputManager->UpdateFixed();
+			inputManager->UpdateFixed();
 
 			SDL_Event event;
 			bool test = true;
 			while (SDL_PollEvent(&event)) {
 				ImGui_ImplSDL3_ProcessEvent(&event);
-				impl->inputManager->UpdateEvents(&event);
+				inputManager->UpdateEvents(&event);
 				if (event.type == SDL_EVENT_QUIT) {
 
 					std::cout << "SDL EVENT QUIT\n";
@@ -83,23 +69,23 @@ namespace Solar {
 				}
 			}
 
-			application.HandleInput(*this, *impl->timeManager.get());
+			application.HandleInput();
 
 			// Update
-			application.Update(*this, *impl->timeManager.get());
+			application.Update();
 
 			// Rendering
-			if(impl->renderer->BeginFrame()) break; // Call render, if it returns 1, SDL_EVENT_QUIT was called, so finish the game loop
+			if(renderer->BeginFrame()) break; // Call render, if it returns 1, SDL_EVENT_QUIT was called, so finish the game loop
 
 			// Base render
-			application.Render(*this, *impl->timeManager.get());
+			application.Render();
 
 			// ImGui render
-			application.ImGuiRender(*this, *impl->timeManager.get());
+			application.ImGuiRender();
 
 
 
-			impl->renderer->EndFrame();
+			renderer->EndFrame();
 		};
 
 		End(application);
@@ -107,41 +93,40 @@ namespace Solar {
 	}
 
 	void Engine::End(BaseApplication& application) {
-		impl->renderer.reset();
-		impl->objectComponentSystem.reset();
-		impl->timeManager.reset();
-		impl->inputManager.reset();
-		impl->resourceManager.reset();
-		impl->sceneManager.reset();
-		impl.reset();
+		renderer.reset();
+		objectComponentSystem.reset();
+		timeManager.reset();
+		inputManager.reset();
+		resourceManager.reset();
+		sceneManager.reset();
 	}
 
 	Renderer& Solar::Engine::GetRenderer()
 	{
-		return *impl->renderer.get();
+		return *renderer.get();
 	}
 
 	ObjectComponentSystem& Solar::Engine::GetECS()
 	{
-		return *impl->objectComponentSystem.get();
+		return *objectComponentSystem.get();
 	}
 
 	InputManager& Solar::Engine::GetInputManager()
 	{
-		return *impl->inputManager.get();
+		return *inputManager.get();
 	}
 
 	TimeManager& Solar::Engine::GetTimeManager()
 	{
-		return *impl->timeManager.get();
+		return *timeManager.get();
 	}
 
 	ResourceManager& Solar::Engine::GetResourceManager()
 	{
-		return *impl->resourceManager.get();
+		return *resourceManager.get();
 	}
 
 	SceneManager& Solar::Engine::GetSceneManager() {
-		return *impl->sceneManager.get();
+		return *sceneManager.get();
 	}
 }

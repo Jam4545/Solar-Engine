@@ -3,7 +3,6 @@
 #include <memory>
 #include <entt/entt.hpp>
 #include "Systems/System.h"
-#include "Engine.h"
 #include "TimeManager.h"
 #include <box2d/box2d.h>
 
@@ -13,14 +12,14 @@ namespace Solar {
 	{
 	public:
 		Scene();
-		virtual void Begin(Engine& engine);
+		virtual void Begin();
 
-		virtual void HandleInput(Engine& engine, TimeManager& time);
-		virtual void Update(Engine& engine, TimeManager& time);
-		virtual void Render(Engine& engine, TimeManager& time);
-		virtual void ImGuiRender(Engine& engine, TimeManager& time);
+		virtual void HandleInput();
+		virtual void Update();
+		virtual void Render();
+		virtual void ImGuiRender();
 
-		virtual void End(Engine& engine);
+		virtual void End();
 
 		entt::registry registry;
 

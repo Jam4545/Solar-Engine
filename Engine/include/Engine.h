@@ -1,14 +1,15 @@
 #pragma once
 #include <memory>
 
+#include "Renderer.h"
+#include "ObjectComponentSystem.h"
+#include "InputManager.h"
+#include "TimeManager.h"
+#include "ResourceManager.h"
+#include "SceneManager.h"
+
 namespace Solar {
-	class Renderer;
-	class ObjectComponentSystem;
 	class BaseApplication;
-	class InputManager;
-	class TimeManager;
-	class ResourceManager;
-	class SceneManager;
 
 	class Engine {
 	public:
@@ -20,16 +21,20 @@ namespace Solar {
 
 
 
-		Renderer& GetRenderer();
-		ObjectComponentSystem& GetECS();
-		InputManager& GetInputManager();
-		TimeManager& GetTimeManager();
-		ResourceManager& GetResourceManager();
-		SceneManager& GetSceneManager();
+		static Renderer& GetRenderer();
+		static ObjectComponentSystem& GetECS();
+		static InputManager& GetInputManager();
+		static TimeManager& GetTimeManager();
+		static ResourceManager& GetResourceManager();
+		static SceneManager& GetSceneManager();
 
 	private:
-		struct Impl;
-		std::unique_ptr<Impl> impl;
+		static std::shared_ptr<Renderer> renderer;
+		static std::unique_ptr<ObjectComponentSystem> objectComponentSystem;
+		static std::unique_ptr<InputManager> inputManager;
+		static std::unique_ptr<TimeManager> timeManager;
+		static std::unique_ptr<ResourceManager> resourceManager;
+		static std::unique_ptr<SceneManager> sceneManager;
 
 		void End(BaseApplication& application);
 	};

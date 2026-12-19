@@ -15,16 +15,16 @@ namespace Solar {
 		BaseApplication();
 		~BaseApplication();
 
-		void InitApplication(Engine& engine);
-		virtual void Begin(Engine& engine) = 0;
+		void InitApplication();
+		virtual void Begin() = 0;
 
-		virtual void HandleInput(Engine& engine, TimeManager& time);
-		virtual void Update(Engine& engine, TimeManager& time);
-		virtual void Render(Engine& engine, TimeManager& time);
-		virtual void ImGuiRender(Engine& engine, TimeManager& time);
+		virtual void HandleInput();
+		virtual void Update();
+		virtual void Render();
+		virtual void ImGuiRender();
 
 		bool IsEnded() { return endApp; };
-		virtual void EndApplication(Engine& engine);
+		virtual void EndApplication();
 
 		std::unique_ptr<Scene> currentScene;
 
