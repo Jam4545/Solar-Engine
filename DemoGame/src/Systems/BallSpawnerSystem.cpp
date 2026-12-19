@@ -20,7 +20,7 @@ void BallSpawnerSystem::CreateLightBall(entt::registry& reg) {
 	Engine::GetECS().AddComponent<DeletionPlaneComponent>(ball);
 	colComp.shapeDef.density = 5.f;
 	transComp.BindToB2Body(&colComp.bodyId);
-	transComp.SetPosition(Solar::Engine::GetInputManager().GetMousePos());
+	transComp.SetPosition(Solar::Engine::GetInputManager().GetMouseWorldPos());
 	transComp.SetScale(float2(50.f, 50.f));
 	colComp.SetCircleCollider(transComp.GetScale().x / 2);
 
@@ -34,7 +34,7 @@ void BallSpawnerSystem::CreateHeavyBall(entt::registry& reg) {
 	Engine::GetECS().AddComponent<DeletionPlaneComponent>(ball);
 	colComp.shapeDef.density = 50.f;
 	transComp.BindToB2Body(&colComp.bodyId);
-	transComp.SetPosition(Solar::Engine::GetInputManager().GetMousePos());
+	transComp.SetPosition(Solar::Engine::GetInputManager().GetMouseWorldPos());
 	transComp.SetScale(float2(100.f, 100.f));
 	colComp.SetCircleCollider(transComp.GetScale().x / 2);
 

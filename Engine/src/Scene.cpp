@@ -33,34 +33,34 @@ namespace Solar {
 	void Scene::HandleInput()
 	{
 		for (auto& system : systems) {
-			system->HandleInput(registry);
+			if(!switching) system->HandleInput(registry);
 		}
 	}
 
 	void Scene::Update()
 	{
 		for (auto& system : systems) {
-			system->Update(registry);
+			if (!switching) system->Update(registry);
 		}
 	}
 
 	void Scene::Render()
 	{
 		for (auto& system : systems) {
-			system->Render(registry);
+			if (!switching) system->Render(registry);
 		}
 	}
 
 	void Solar::Scene::ImGuiRender()
 	{
 		for (auto& system : systems) {
-			system->ImGuiRender(registry);
+			if (!switching)system->ImGuiRender(registry);
 		}
 	}
 
 	void Scene::End() {
 		for (auto& system : systems) {
-			system.reset();
+			if (!systems.empty()) system.reset();
 		}
 		systems.clear();
 		

@@ -25,18 +25,16 @@ void TitleScreenScene::Begin() {
 
 	logo = ECS.CreateGameObject();
 	auto& logoTrans = ECS.AddComponent<Solar::Transform>(logo);
-	logoTrans.SetPosition({ 600, 350 });
+	logoTrans.SetPosition({ 0, 0 });
 	logoTrans.SetScale({ 800, 500 });
-
-	auto& renderComp = ECS.AddComponent<Solar::RenderComponent>(logo);
-	renderComp.tex = "logo";
+	auto& renderComp = ECS.AddComponent<Solar::RenderComponent>(logo, "logo", 1);
 
 	startButton = ECS.CreateGameObject();
 	auto& buttTrans = ECS.AddComponent<Solar::Transform>(startButton);
-	buttTrans.SetPosition({ 600, 700 });
+	buttTrans.SetPosition({ 0, 300 });
 	buttTrans.SetScale({ 900, 100 });
 
-	auto& buttRend = ECS.AddComponent<Solar::RenderComponent>(startButton, "pressSpace");
+	auto& buttRend = ECS.AddComponent<Solar::RenderComponent>(startButton, "pressSpace", 2);
 	ECS.AddComponent<FlickerComponent>(startButton);
 }
 

@@ -60,6 +60,12 @@ struct float4 {
 	float x, y, z, w;
 };
 
+struct int2 {
+	int2() = default;
+	int2(int _x, int _y) : x(_x), y(_y) {};
+	int x, y;
+};
+
 namespace Solar
 {
 	struct Rect { // Stores position and size

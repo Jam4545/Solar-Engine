@@ -19,6 +19,8 @@ namespace Solar {
 		bool IsMouseButtonReleased(MouseButton button);
 
 		float2 GetMousePos();
+		float2 GetMouseWorldPos();
+
 		int GetMouseScrollWheelDelta();
 	private:
 		bool keyStates[512];

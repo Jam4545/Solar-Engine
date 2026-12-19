@@ -23,6 +23,13 @@ namespace Solar {
 
 		SDL_Renderer& GetSDLRenderer();
 		void SetBackGroundColour(float4 newCol) { backgroundCol = newCol; };
+
+		int2 GetWindowSize() { return int2(winSizeX, winSizeY); };
+		float2 GetWindowSizeFloat() { return float2((float)winSizeX, (float)winSizeY); };
+
+		void SetCameraPos(float2 newPos) { cameraPos = newPos; };
+		float2 GetCameraPos() { return cameraPos; };
+
 	private:
 		struct SDLWindowDeleter {
 			void operator()(SDL_Window* window) { SDL_DestroyWindow(window); };
@@ -36,6 +43,8 @@ namespace Solar {
 
 		int winSizeX = 1200;
 		int winSizeY = 800;
+
+		float2 cameraPos = { (float)winSizeX / 2, (float)winSizeY / 2};
 
 		float4 backgroundCol = { 0.f,0.f,0.f,1.f };
 

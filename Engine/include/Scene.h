@@ -5,6 +5,7 @@
 #include "Systems/System.h"
 #include "TimeManager.h"
 #include <box2d/box2d.h>
+#include "SolarTypes.h"
 
 namespace Solar {
 
@@ -23,10 +24,17 @@ namespace Solar {
 
 		entt::registry registry;
 
-		// Vector of systems, should already contain: RenderSystem, ParentChildSystem
+		float2 cameraPosition = float2(100.f, 100.f);
+
+		// Vector of systems, should already contain: RenderSystem, ParentChildSystem and PhysicsSystem
 		std::vector<std::unique_ptr<Solar::BaseSystem>> systems;
 		
 		b2WorldDef worldDef;
 		b2WorldId worldId;
+
+	private:
+		bool switching = false;
+
+		friend class SceneManager;
 	};
 }

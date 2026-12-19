@@ -1,5 +1,7 @@
 #include "InputManager.h"
-#include "InputManager.h"
+
+#include "Engine.h"
+
 
 namespace Solar {
 
@@ -147,6 +149,10 @@ namespace Solar {
 
 	float2 InputManager::GetMousePos() {
 		return mousePosition;
+	}
+
+	float2 InputManager::GetMouseWorldPos() {
+		return mousePosition + Engine::GetRenderer().GetCameraPos() - Engine::GetRenderer().GetWindowSizeFloat() / 2;
 	}
 
 	int InputManager::GetMouseScrollWheelDelta() {

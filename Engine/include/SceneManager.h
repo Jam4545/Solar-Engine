@@ -6,10 +6,15 @@ namespace Solar {
 	public:
 		template<typename SceneClass>
 		inline void SwitchScenes() {
-			if(application->currentScene) application->currentScene->End();
-			application->currentScene.reset();
+			if (application->currentScene) {
+				application->currentScene->End();
+				application->currentScene->switching = true;
+				application->currentScene.reset();
+			}
 			application->currentScene = std::make_unique<SceneClass>();
 			application->currentScene->Begin();
+
+			Engine::GetRenderer().SetCameraPos({ 0, 0 });
 		}
 	private:
 		BaseApplication* application;

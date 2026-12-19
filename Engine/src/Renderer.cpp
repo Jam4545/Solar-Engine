@@ -65,8 +65,8 @@ namespace Solar {
 		SDL_FRect frect;
 		frect.h = rect.height;
 		frect.w = rect.width;
-		frect.x = rect.x - rect.width / 2;
-		frect.y = rect.y - rect.height / 2;
+		frect.x = (rect.x - rect.width / 2) - cameraPos.x + winSizeX / 2;
+		frect.y = (rect.y - rect.height / 2) - cameraPos.y + winSizeY / 2;
 
 		SDL_FlipMode flipMode = SDL_FLIP_NONE;
 		if (flipHorizontal && flipVertical) flipMode = SDL_FLIP_HORIZONTAL_AND_VERTICAL;

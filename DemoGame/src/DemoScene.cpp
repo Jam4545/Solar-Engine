@@ -7,6 +7,7 @@
 #include "Components/LevelFinishComponent.h"
 #include "Systems/LevelFinishSystem.h"
 #include "Systems/DeletionPlaneSystem.h"
+#include "Components/CameraFollowComponent.h"
 
 void DemoScene::Begin() {
 
@@ -54,6 +55,7 @@ void DemoScene::Begin() {
 		OCS.AddComponent<PlayerInputComponent>(player);
 		OCS.AddComponent<Solar::ParentChildComponent>(player);
 		OCS.AddComponent<PlayerMovementComponent>(player);
+		OCS.AddComponent<Solar::CameraFollowComponent>(player, true);
 	}
 
 	// Create object 2
