@@ -3,7 +3,7 @@
 #include "Components/PlayerInputComponent.h"
 #include "Components/PlayerMovementComponent.h"
 
-void PlayerInputSystem::HandleInput(entt::registry& reg, Solar::TimeManager& time)
+void PlayerInputSystem::HandleInput(entt::registry& reg)
 {
 	auto view = reg.view<Solar::Transform, PlayerInputComponent, PlayerMovementComponent,Solar::ColliderComponent>();
 

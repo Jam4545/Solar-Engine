@@ -1,6 +1,6 @@
 #include "Systems/BallSpawnerSystem.h"
 
-void BallSpawnerSystem::HandleInput(entt::registry& reg, Solar::TimeManager& time) {
+void BallSpawnerSystem::HandleInput(entt::registry& reg) {
 	if (Solar::Engine::GetInputManager().IsMouseButtonPressed(Solar::MouseButton::LEFT_BUTTON)) {
 		CreateLightBall(reg);
 	}

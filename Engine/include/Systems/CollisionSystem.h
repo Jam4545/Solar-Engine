@@ -5,6 +5,6 @@
 namespace Solar {
 	class CollisionSystem : public BaseSystem {
 	public:
-		void Update(entt::registry& reg, Solar::TimeManager& time);
+		void Update(entt::registry& reg);
 	};
 }

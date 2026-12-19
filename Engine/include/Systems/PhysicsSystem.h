@@ -8,7 +8,7 @@ namespace Solar {
 	class PhysicsSystem : public BaseSystem {
 	public:
 		PhysicsSystem(b2WorldId& _worldId) : worldId(_worldId) {};
-		void Update(entt::registry& reg, TimeManager& time);
+		void Update(entt::registry& reg);
 	private:
 		b2WorldId& worldId;
 		float fixedTimeStep = 1.f / 60.f;

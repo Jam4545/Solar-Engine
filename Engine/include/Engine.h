@@ -29,12 +29,12 @@ namespace Solar {
 		static SceneManager& GetSceneManager();
 
 	private:
-		static std::shared_ptr<Renderer> renderer;
-		static std::unique_ptr<ObjectComponentSystem> objectComponentSystem;
-		static std::unique_ptr<InputManager> inputManager;
-		static std::unique_ptr<TimeManager> timeManager;
-		static std::unique_ptr<ResourceManager> resourceManager;
-		static std::unique_ptr<SceneManager> sceneManager;
+		inline static std::shared_ptr<Renderer> renderer;
+		inline static std::unique_ptr<ObjectComponentSystem> objectComponentSystem;
+		inline static std::unique_ptr<InputManager> inputManager;
+		inline static std::unique_ptr<TimeManager> timeManager;
+		inline static std::unique_ptr<ResourceManager> resourceManager;
+		inline static std::unique_ptr<SceneManager> sceneManager;
 
 		void End(BaseApplication& application);
 	};

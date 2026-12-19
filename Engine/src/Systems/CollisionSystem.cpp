@@ -2,7 +2,7 @@
 #include "Components/TransformComponent.h"
 
 namespace Solar {
-	void CollisionSystem::Update(entt::registry& reg, Solar::TimeManager& time) {
+	void CollisionSystem::Update(entt::registry& reg) {
 		
 	}
 }

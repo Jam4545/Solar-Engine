@@ -1,7 +1,7 @@
 #include "Systems/FlickerSystem.h"
 #include "Components/FlickerComponent.h"
 
-void FlickerSystem::Update(entt::registry& reg, Solar::TimeManager& time) {
+void FlickerSystem::Update(entt::registry& reg) {
 	 
 	auto view = reg.view<Solar::RenderComponent, FlickerComponent>();
 
@@ -9,7 +9,7 @@ void FlickerSystem::Update(entt::registry& reg, Solar::TimeManager& time) {
 		auto& rend = view.get<Solar::RenderComponent>(entity);
 		auto& flicker = view.get<FlickerComponent>(entity);
 
-		flicker.currentTime += time.DeltaTime();
+		flicker.currentTime += Solar::Engine::GetTimeManager().DeltaTime();
 		if (flicker.currentTime >= flicker.changeRate) {
 			flicker.currentTime = 0;
 

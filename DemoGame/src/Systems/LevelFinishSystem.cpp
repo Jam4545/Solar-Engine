@@ -3,7 +3,7 @@
 #include "Components/PlayerInputComponent.h"
 #include "Components/LevelFinishComponent.h"
 
-void LevelFinishSystem::HandleInput(entt::registry& reg, Solar::TimeManager& time) {
+void LevelFinishSystem::HandleInput(entt::registry& reg) {
 	auto lfView = reg.view<LevelFinishComponent>();
 	for (auto& ent : lfView) {
 		auto& lfComp = lfView.get<LevelFinishComponent>(ent);
@@ -13,7 +13,7 @@ void LevelFinishSystem::HandleInput(entt::registry& reg, Solar::TimeManager& tim
 	}
 }
 
-void LevelFinishSystem::Update(entt::registry& reg, Solar::TimeManager& time) {
+void LevelFinishSystem::Update(entt::registry& reg) {
 	auto lfView = reg.view<LevelFinishComponent, Solar::ColliderComponent, Solar::Transform>();
 	auto playerView = reg.view<PlayerInputComponent, Solar::ColliderComponent, Solar::Transform>();
 
@@ -32,7 +32,7 @@ void LevelFinishSystem::Update(entt::registry& reg, Solar::TimeManager& time) {
 	}
 }
 
-void LevelFinishSystem::ImGuiRender(entt::registry& reg, Solar::TimeManager& time) {
+void LevelFinishSystem::ImGuiRender(entt::registry& reg) {
 	auto lfView = reg.view<LevelFinishComponent>();
 	
 	for (auto& ent : lfView) {

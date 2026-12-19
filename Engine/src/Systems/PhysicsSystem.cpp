@@ -2,12 +2,14 @@
 #include "Components/TransformComponent.h"
 #include "Components/ColliderComponent.h"
 
+#include "Engine.h"
+
 #include <iostream>
 
 namespace Solar {
-	void PhysicsSystem::Update(entt::registry& reg, TimeManager& time) {
+	void PhysicsSystem::Update(entt::registry& reg) {
 
-		timeSinceLastStep += time.DeltaTime();
+		timeSinceLastStep += Engine::GetTimeManager().DeltaTime();
 
 		if (timeSinceLastStep > fixedTimeStep) {
 			timeSinceLastStep -= fixedTimeStep;

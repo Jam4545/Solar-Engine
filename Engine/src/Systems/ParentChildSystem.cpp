@@ -3,7 +3,7 @@
 #include "Components/TransformComponent.h"
 
 namespace Solar {
-	void ParentChildSystem::Update(entt::registry& reg, Solar::TimeManager& time) {
+	void ParentChildSystem::Update(entt::registry& reg) {
 		
 		auto view = reg.view<ParentChildComponent, Transform>();
 

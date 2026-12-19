@@ -8,7 +8,7 @@
 namespace Solar {
 	class RenderSystem : public Solar::BaseSystem {
 	public:
-		void Render(entt::registry& reg, Solar::TimeManager& time);
+		void Render(entt::registry& reg);
 	private:
 	};
 }
