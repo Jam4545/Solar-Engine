@@ -125,7 +125,7 @@ void DemoScene::Begin(Solar::Engine& engine) {
 	{
 		finishBox = OCS.CreateGameObject(registry);
 
-		auto& trans = OCS.AddComponent<Solar::Transform>(registry, finishBox);
+		auto& trans = OCS.AddComponent<Solar::Transform>(registry, finishBox, "finish");
 		auto& col = OCS.AddComponent<Solar::ColliderComponent>(registry, finishBox, worldId, finishBox);
 		col.SetBodyType(b2BodyType::b2_staticBody);
 		col.SetIsSensor(true);
@@ -139,7 +139,7 @@ void DemoScene::HandleInput(Solar::Engine& engine, Solar::TimeManager& time) {
 	Scene::HandleInput(engine, time);
 
 	if (engine.GetInputManager().IsKeyPressed(Solar::Key::S)) {
-		entt::entity player = engine.GetECS().GetAnyObjectByTag(registry, "Player");
+		entt::entity player = engine.GetECS().GetAnyObjectByTag(registry, "player");
 		auto& renderComp = engine.GetECS().GetComponent<Solar::RenderComponent>(registry, player);
 		renderComp.flipVertical = !renderComp.flipVertical;
 	}
@@ -174,7 +174,7 @@ void DemoScene::ImGuiRender(Solar::Engine& engine, Solar::TimeManager& time) {
 		trans.SetPosition(translation);
 
 		auto& col1 = engine.GetECS().GetComponent<Solar::ColliderComponent>(registry, floorObj1);
-		trans.SetRotationAngleDegrees(angle);
+		//trans.SetRotationAngleDegrees(angle);
 	}
 
 	{

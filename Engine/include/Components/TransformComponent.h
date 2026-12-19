@@ -62,7 +62,7 @@ namespace Solar {
 		};
 
 		inline void SetRotationAngleRadians(float angle) { // Sets rotation to angle in radians
-			SetRotation(float2(angle * deg2rad, angle * deg2rad));
+			SetRotation(float2(cos(angle), sin(angle)));
 		};
 
 		inline float GetRotationAngleDegrees() {
