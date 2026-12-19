@@ -14,7 +14,6 @@ namespace Solar {
 			bodyDef.userData = (void*)ent;
 			bodyDef.motionLocks.angularZ = false;
 			bodyId = b2CreateBody(worldId, &bodyDef);
-			//b2Body_SetUserData(bodyId, ent); // Set the user data to the entt::entity
 
 			shapeDef = b2DefaultShapeDef();
 			shapeDef.density = 10.f;
@@ -28,7 +27,6 @@ namespace Solar {
 			if(b2Shape_IsValid(shapeId)) b2DestroyShape(shapeId, false);
 			colliderShape = b2MakeBox(size.x / 2, size.y / 2);
 			shapeId = b2CreatePolygonShape(bodyId, &shapeDef, &colliderShape);
-			//std::cout << "Hello!";
 		};
 		
 		// Set circle collider of radius
@@ -38,7 +36,6 @@ namespace Solar {
 			circle.center = { 0.f,0.f };
 			circle.radius = radius;
 			shapeId = b2CreateCircleShape(bodyId, &shapeDef, &circle);
-			//std::cout << "Hello!";
 		}
 
 		// Set body type to dynamic, static or kinematic
@@ -53,7 +50,7 @@ namespace Solar {
 			bodyId = b2CreateBody(worldId, &bodyDef);
 		}
 
-		// If true, object will not physically stop other rigid bodies, collider will have to be remade for this to take effect
+		// If true, object will not physically stop other rigid bodies, collider will have to be reset for this to take effect
 		void SetIsSensor(bool _tf) { 
 			shapeDef.isSensor = _tf;
 		};

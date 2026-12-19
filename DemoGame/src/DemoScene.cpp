@@ -4,6 +4,8 @@
 #include "Systems/PlayerInputSystem.h"
 #include "Components/PlayerMovementComponent.h"
 #include "Systems/BallSpawnerSystem.h"
+#include "Components/LevelFinishComponent.h"
+#include "Systems/LevelFinishSystem.h"
 
 void DemoScene::Begin(Solar::Engine& engine) {
 
@@ -26,6 +28,7 @@ void DemoScene::Begin(Solar::Engine& engine) {
 	// Systems
 	systems.push_back(std::make_unique<PlayerInputSystem>(engine.GetInputManager()));
 	systems.push_back(std::make_unique<BallSpawnerSystem>(engine.GetECS(), engine.GetInputManager(), worldId));
+	systems.push_back(std::make_unique<LevelFinishSystem>());
 
 	auto& OCS = engine.GetECS();
 
@@ -132,6 +135,8 @@ void DemoScene::Begin(Solar::Engine& engine) {
 		col.SetBoxCollider(trans.GetScale());
 
 		auto& rend = OCS.AddComponent<Solar::RenderComponent>(registry, finishBox, "check");
+
+		OCS.AddComponent<LevelFinishComponent>(registry, finishBox);
 	}
 }
 

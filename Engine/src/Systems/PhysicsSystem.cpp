@@ -120,7 +120,7 @@ namespace Solar {
 			for (int i = 0; i < sensorEvents.beginCount; i++) {
 				std::cout << "Shape A: " << b2Shape_IsValid(endSensorEvents[i].sensorShapeId) << ", Shape B: " << b2Shape_IsValid(endSensorEvents[i].visitorShapeId) << std::endl;
 				if (b2Shape_IsValid(beginSensorEvents[i].sensorShapeId) && b2Shape_IsValid(beginSensorEvents[i].visitorShapeId)) {
-					b2BodyId id1 = b2Shape_GetBody(beginSensorEvents[i].visitorShapeId);
+					b2BodyId id1 = b2Shape_GetBody(beginSensorEvents[i].sensorShapeId);
 					entt::entity ent1 = (entt::entity)(uintptr_t)(b2Body_GetUserData(id1));
 
 					b2BodyId id2 = b2Shape_GetBody(beginSensorEvents[i].visitorShapeId);
