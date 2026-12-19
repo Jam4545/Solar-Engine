@@ -28,7 +28,7 @@ void DemoScene::Begin(Solar::Engine& engine) {
 	// Systems
 	systems.push_back(std::make_unique<PlayerInputSystem>(engine.GetInputManager()));
 	systems.push_back(std::make_unique<BallSpawnerSystem>(engine.GetECS(), engine.GetInputManager(), worldId));
-	systems.push_back(std::make_unique<LevelFinishSystem>());
+	systems.push_back(std::make_unique<LevelFinishSystem>(engine.GetInputManager()));
 
 	auto& OCS = engine.GetECS();
 

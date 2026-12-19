@@ -3,5 +3,5 @@
 #include "Solar.h"
 
 struct LevelFinishComponent : public Solar::Component {
-	std::string message;
+	bool hit = false;
 };

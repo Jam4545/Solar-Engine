@@ -115,10 +115,10 @@ namespace Solar {
 			b2SensorBeginTouchEvent* beginSensorEvents = sensorEvents.beginEvents;
 			b2SensorEndTouchEvent* endSensorEvents = sensorEvents.endEvents;
 
-			std::cout << "Begun: " << sensorEvents.beginCount << ", Ended: " << sensorEvents.endCount << std::endl;
+			//std::cout << "Begun: " << sensorEvents.beginCount << ", Ended: " << sensorEvents.endCount << std::endl;
 
 			for (int i = 0; i < sensorEvents.beginCount; i++) {
-				std::cout << "Shape A: " << b2Shape_IsValid(endSensorEvents[i].sensorShapeId) << ", Shape B: " << b2Shape_IsValid(endSensorEvents[i].visitorShapeId) << std::endl;
+				//std::cout << "Shape A: " << b2Shape_IsValid(endSensorEvents[i].sensorShapeId) << ", Shape B: " << b2Shape_IsValid(endSensorEvents[i].visitorShapeId) << std::endl;
 				if (b2Shape_IsValid(beginSensorEvents[i].sensorShapeId) && b2Shape_IsValid(beginSensorEvents[i].visitorShapeId)) {
 					b2BodyId id1 = b2Shape_GetBody(beginSensorEvents[i].sensorShapeId);
 					entt::entity ent1 = (entt::entity)(uintptr_t)(b2Body_GetUserData(id1));
@@ -147,7 +147,7 @@ namespace Solar {
 
 			for (int i = 0; i < sensorEvents.endCount; i++) {
 
-				std::cout << "Shape A: " << b2Shape_IsValid(endSensorEvents[i].sensorShapeId) << ", Shape B: " << b2Shape_IsValid(endSensorEvents[i].visitorShapeId) << std::endl;
+				//std::cout << "Shape A: " << b2Shape_IsValid(endSensorEvents[i].sensorShapeId) << ", Shape B: " << b2Shape_IsValid(endSensorEvents[i].visitorShapeId) << std::endl;
 
 
 				if (b2Shape_IsValid(endSensorEvents[i].sensorShapeId) && b2Shape_IsValid(endSensorEvents[i].visitorShapeId)) {
