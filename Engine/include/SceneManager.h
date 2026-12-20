@@ -8,6 +8,7 @@ namespace Solar {
 		inline void SwitchScenes() {
 			if (application->currentScene) {
 				application->currentScene->switching = true;
+				application->currentScene->End();
 				application->currentScene.reset();
 			}
 			application->currentScene = std::make_unique<SceneClass>();

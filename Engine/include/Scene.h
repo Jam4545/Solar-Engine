@@ -33,6 +33,7 @@ namespace Solar {
 		b2WorldId worldId;
 
 	private:
+		bool switchedInto = true;
 		bool switching = false;
 
 		friend class SceneManager;
