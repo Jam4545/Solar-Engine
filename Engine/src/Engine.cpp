@@ -93,6 +93,7 @@ namespace Solar {
 	}
 
 	void Engine::End(BaseApplication& application) {
+		application.End();
 		renderer.reset();
 		objectComponentSystem.reset();
 		timeManager.reset();

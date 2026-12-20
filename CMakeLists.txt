@@ -8,7 +8,7 @@ include(FetchContent)
 
 # Define DemoGame as a library
 add_library(DemoGame STATIC # INCLUDE ALL CPP FILES USED IN YOUR GAME BELOW
-	DemoGame/src/DemoGame.cpp
+	"DemoGame/src/DemoApp.cpp"
 	DemoGame/src/DemoScene.cpp
 	DemoGame/src/TitleScreenScene.cpp
 

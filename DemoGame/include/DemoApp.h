@@ -1,9 +1,8 @@
 #pragma once
 #include "Solar.h"
-#include "DemoScene.h"
 
 namespace Demo {
-	class DemoGame : public Solar::BaseApplication {
+	class DemoApp : public Solar::BaseApplication {
 	public:
 		void Begin();
 
