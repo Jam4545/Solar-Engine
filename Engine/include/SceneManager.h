@@ -7,7 +7,6 @@ namespace Solar {
 		template<typename SceneClass>
 		inline void SwitchScenes() {
 			if (application->currentScene) {
-				application->currentScene->End();
 				application->currentScene->switching = true;
 				application->currentScene.reset();
 			}

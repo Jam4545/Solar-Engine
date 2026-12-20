@@ -8,6 +8,7 @@ public:
 	void Update();
 	void Render();
 	void ImGuiRender();
+	void End();
 private:
 	entity player;
 	entity playerChild;

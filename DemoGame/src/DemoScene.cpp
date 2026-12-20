@@ -212,3 +212,7 @@ void DemoScene::ImGuiRender() {
 	}
 	ImGui::End();
 }
+
+void DemoScene::End() {
+	Solar::Scene::End();
+}

@@ -1,7 +1,5 @@
 #include "DemoApp.h"
 #include "TitleScreenScene.h"
-#include "DemoScene.h"
-#include "Engine.h"
 
 void Demo::DemoApp::Begin()
 {
