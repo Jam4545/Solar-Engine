@@ -1,8 +1,25 @@
 cmake_minimum_required(VERSION 3.24)
 
-project(SolarEngineNeo)
+project(SolarEngine)
 
 include(FetchContent)
+
+
+
+# Define DemoGame as a library
+add_library(DemoGame STATIC # INCLUDE ALL CPP FILES USED IN YOUR GAME BELOW
+	DemoGame/src/DemoGame.cpp
+	DemoGame/src/DemoScene.cpp
+	DemoGame/src/TitleScreenScene.cpp
+
+	DemoGame/src/Systems/PlayerInputSystem.cpp
+	DemoGame/src/Systems/FlickerSystem.cpp
+	DemoGame/src/Systems/BallSpawnerSystem.cpp
+	DemoGame/src/Systems/LevelFinishSystem.cpp
+	DemoGame/src/Systems/DeletionPlaneSystem.cpp
+)
+
+# Unless you know what you're doing, it is not reccomended that you edit anything below this line!
 
 ############################################## GET EXTERNAL LIBRARIES
 
@@ -120,18 +137,6 @@ ${EnTT_SOURCE_DIR}/single_include
 target_compile_features(Engine PUBLIC cxx_std_20)
 target_link_libraries(Engine PUBLIC SDL3::SDL3 SDL3_image::SDL3_image imgui EnTT::EnTT box2d)
 
-# Define DemoGame as a library
-add_library(DemoGame STATIC 
-	DemoGame/src/DemoGame.cpp
-	DemoGame/src/DemoScene.cpp
-	DemoGame/src/TitleScreenScene.cpp
-
-	DemoGame/src/Systems/PlayerInputSystem.cpp
-	DemoGame/src/Systems/FlickerSystem.cpp
-	DemoGame/src/Systems/BallSpawnerSystem.cpp
-	DemoGame/src/Systems/LevelFinishSystem.cpp
-	DemoGame/src/Systems/DeletionPlaneSystem.cpp
-)
 target_include_directories(DemoGame PUBLIC DemoGame/include)
 target_link_libraries(DemoGame PUBLIC Engine)
 
