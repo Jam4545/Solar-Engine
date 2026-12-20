@@ -5,7 +5,6 @@
 
 void Demo::DemoApp::Begin()
 {
-	BaseApplication::Begin();
 	Solar::Engine::GetSceneManager().SwitchScenes<TitleScreenScene>();
 }
 
@@ -37,5 +36,5 @@ void Demo::DemoApp::ImGuiRender()
 
 void Demo::DemoApp::End()
 {
-	BaseApplication::End();
+
 }

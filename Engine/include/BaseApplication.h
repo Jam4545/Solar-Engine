@@ -23,7 +23,7 @@ namespace Solar {
 		virtual void Render();
 		virtual void ImGuiRender();
 
-		virtual void End();
+		virtual void End() = 0;
 
 		bool IsEnded() { return endApp; };
 		virtual void EndApplication();
