@@ -33,6 +33,7 @@ namespace Solar {
 		}
 		else {
 			std::cout << "Error: could not open file with path: " << texFilePath << std::endl;
+			std::cout << SDL_GetError() << std::endl;
 		}
 	}
 

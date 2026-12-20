@@ -21,7 +21,7 @@ void DemoScene::Begin() {
 	auto& resources = Solar::Engine::GetResourceManager();
 
 	resources.LoadTexture("cat", "Resources/cat.png");
-	resources.LoadTexture("catty", "Resources/catty.png");
+	resources.LoadTexture("grass", "Resources/grass.jpg");
 	resources.LoadTexture("transparentCat", "Resources/catTransparent.png");
 	resources.LoadTexture("check", "Resources/finish.png");
 	resources.LoadTexture("ball1", "Resources/spriteBall.png");
@@ -67,7 +67,7 @@ void DemoScene::Begin() {
 		auto& trans2 = OCS.AddComponent<Solar::Transform>(playerChild);
 		trans2.SetScale({ 50.f, 50.f });
 
-		auto& renderComp =OCS.AddComponent<Solar::RenderComponent>(playerChild, "transparentCat", 8);
+		auto& renderComp =OCS.AddComponent<Solar::RenderComponent>(playerChild, "transparentCat", 2);
 		auto& pc2 = OCS.AddComponent<Solar::ParentChildComponent>(playerChild, player);
 		pc2.inheritTranslation = true;
 	}
@@ -88,7 +88,7 @@ void DemoScene::Begin() {
 		col.SetBoxCollider(trans.GetScale());
 
 		auto& rend = OCS.AddComponent<Solar::RenderComponent>(floorObj1);
-		rend.tex = "catty";
+		rend.tex = "grass";
 	}
 
 	{
@@ -106,7 +106,7 @@ void DemoScene::Begin() {
 		col.SetBoxCollider(trans.GetScale());
 
 		auto& rend = OCS.AddComponent<Solar::RenderComponent>(floorObj2);
-		rend.tex = "catty";
+		rend.tex = "grass";
 	}
 
 	{
@@ -125,7 +125,7 @@ void DemoScene::Begin() {
 		col.SetBoxCollider(trans.GetScale());
 
 		auto& rend = OCS.AddComponent<Solar::RenderComponent>(floorObj3);
-		rend.tex = "catty";
+		rend.tex = "grass";
 	}
 	// Create finish object
 	{
