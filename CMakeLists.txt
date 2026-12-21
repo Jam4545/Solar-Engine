@@ -10,7 +10,6 @@ include(FetchContent)
 add_library(DemoGame STATIC # INCLUDE ALL CPP FILES USED IN YOUR GAME BELOW
 	DemoGame/src/DemoApp.cpp
 	DemoGame/src/DemoScene.cpp
-	DemoGame/src/DemoScene2.cpp
 	DemoGame/src/TitleScreenScene.cpp
 
 	DemoGame/src/Systems/PlayerInputSystem.cpp
