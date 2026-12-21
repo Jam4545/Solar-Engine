@@ -10,34 +10,34 @@
 
 namespace Solar {
 
-	ObjectComponentSystem::ObjectComponentSystem() = default;
+	EntityComponentSystem::EntityComponentSystem() = default;
 
-	ObjectComponentSystem::~ObjectComponentSystem() = default;
+	EntityComponentSystem::~EntityComponentSystem() = default;
 
-	void ObjectComponentSystem::Init() {
+	void EntityComponentSystem::Init() {
 		std::cout << "Initialising Entity Component System... Done\n";
 	}
 
-	entt::entity ObjectComponentSystem::CreateGameObject()
+	entt::entity EntityComponentSystem::CreateGameObject()
 	{
 		auto object = reg->create();
 		return object;
 	}
 
-	entt::entity ObjectComponentSystem::CreateGameObject(std::string tag) {
+	entt::entity EntityComponentSystem::CreateGameObject(std::string tag) {
 		auto ent = CreateGameObject();
 		AddComponent<TagComponent>(ent, tag);
 		return ent;
 	}
 
-	void ObjectComponentSystem::DestroyGameObject(entt::entity ent)
+	void EntityComponentSystem::DestroyGameObject(entt::entity ent)
 	{
 		if (reg->valid(ent)) {
 			reg->destroy(ent);
 		}
 	};
 
-	entt::entity ObjectComponentSystem::GetAnyObjectByTag(std::string tag) {
+	entt::entity EntityComponentSystem::GetAnyObjectByTag(std::string tag) {
 		auto view = reg->view<TagComponent>();
 		for (auto& ent : view) {
 			auto& comp = view.get<TagComponent>(ent);
@@ -46,7 +46,7 @@ namespace Solar {
 		return entt::null;
 	}
 
-	std::vector<entt::entity> ObjectComponentSystem::GetAllObjectsByTag(std::string tag) {
+	std::vector<entt::entity> EntityComponentSystem::GetAllObjectsByTag(std::string tag) {
 		std::vector<entt::entity> entityVec;
 
 		auto view = reg->view<TagComponent>();
@@ -57,7 +57,7 @@ namespace Solar {
 		return entityVec;
 	}
 
-	void ObjectComponentSystem::Update()
+	void EntityComponentSystem::Update()
 	{
 
 	};

@@ -8,7 +8,7 @@ namespace Solar {
 		auto view = reg.view<ParentChildComponent, Transform>();
 
 		for (auto& entity : view) {
-			auto& pc = view.get<ParentChildComponent>(entity);
+			auto& pc = reg.get<ParentChildComponent>(entity);
 
 			if (view.contains(pc.parent)) {
 				auto& trans = view.get<Transform>(entity);

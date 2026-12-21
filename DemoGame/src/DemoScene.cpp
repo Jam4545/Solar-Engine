@@ -55,21 +55,7 @@ void DemoScene::Begin() {
 		OCS.AddComponent<PlayerInputComponent>(player);
 		OCS.AddComponent<Solar::ParentChildComponent>(player);
 		OCS.AddComponent<PlayerMovementComponent>(player);
-		OCS.AddComponent<Solar::CameraFollowComponent>(player, true);
-	}
-
-	// Create object 2
-	{
-
-		playerChild = OCS.CreateGameObject();
-
-
-		auto& trans2 = OCS.AddComponent<Solar::Transform>(playerChild);
-		trans2.SetScale({ 50.f, 50.f });
-
-		auto& renderComp =OCS.AddComponent<Solar::RenderComponent>(playerChild, "transparentCat", 2);
-		auto& pc2 = OCS.AddComponent<Solar::ParentChildComponent>(playerChild, player);
-		pc2.inheritTranslation = true;
+		Solar::Engine::GetECS().AddComponent<Solar::CameraFollowComponent>(player, true);
 	}
 
 	// Create floor objects

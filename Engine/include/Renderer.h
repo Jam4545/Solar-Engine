@@ -17,7 +17,7 @@ namespace Solar {
 
 		int BeginFrame();
 		int RenderSprite(Rect rect, float angle, SDL_Texture& tex);
-		int RenderSprite(Rect rect, float angle, SDL_Texture& tex, float flipHorizontal, float flipVertical);
+		int RenderSprite(Rect rect, float angle, SDL_Texture& tex, bool flipHorizontal, bool flipVertical);
 		int Update();
 		int EndFrame();
 

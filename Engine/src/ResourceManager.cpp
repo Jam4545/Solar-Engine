@@ -12,7 +12,7 @@ namespace Solar {
 			errorTexture = std::unique_ptr<SDL_Texture, SDLTextureDeleter>(texture);
 		}
 		else {
-			std::cout << "Engine error: The error texture was not loaded! If you're reading this something has gone very wrong!" << std::endl;
+			std::cout << "No file with name: errorTexture.png was found, include any texture with this name in the resources folder to help with debugging.\n" << std::endl;
 		}
 
 		std::cout << "Done\n";

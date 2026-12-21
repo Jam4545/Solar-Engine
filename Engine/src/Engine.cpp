@@ -30,8 +30,8 @@ namespace Solar {
 		renderer = std::make_shared<Renderer>();
 		renderer->Init();
 
-		objectComponentSystem = std::make_unique<ObjectComponentSystem>();
-		objectComponentSystem->Init();
+		entityComponentSystem = std::make_unique<EntityComponentSystem>();
+		entityComponentSystem->Init();
 
 		inputManager = std::make_unique<InputManager>();
 		inputManager->Init();
@@ -114,7 +114,7 @@ namespace Solar {
 	void Engine::End(BaseApplication& application) {
 		std::cout << "Closing Engine... ";
 		renderer.reset();
-		objectComponentSystem.reset();
+		entityComponentSystem.reset();
 		timeManager.reset();
 		inputManager.reset();
 		resourceManager.reset();
@@ -127,9 +127,9 @@ namespace Solar {
 		return *renderer.get();
 	}
 
-	ObjectComponentSystem& Solar::Engine::GetECS()
+	EntityComponentSystem& Solar::Engine::GetECS()
 	{
-		return *objectComponentSystem.get();
+		return *entityComponentSystem.get();
 	}
 
 	InputManager& Solar::Engine::GetInputManager()

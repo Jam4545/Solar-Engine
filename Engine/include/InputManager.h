@@ -5,10 +5,6 @@
 namespace Solar {
 	class InputManager {
 	public:
-		
-		void Init();
-		void UpdateEvents(SDL_Event* event);
-		void UpdateFixed();
 
 		bool IsKeyDown(Key key);
 		bool IsKeyPressed(Key key);
@@ -23,6 +19,10 @@ namespace Solar {
 
 		int GetMouseScrollWheelDelta();
 	private:
+		void Init();
+		void UpdateEvents(SDL_Event* event);
+		void UpdateFixed();
+
 		bool keyStates[512];
 		bool prevKeyStates[512];
 
@@ -32,5 +32,7 @@ namespace Solar {
 		float2 mousePosition;
 
 		int mouseScrollDelta;
+
+		friend class Engine;
 	};
 }

@@ -22,7 +22,7 @@ namespace Solar {
 
 
 		static Renderer& GetRenderer();
-		static ObjectComponentSystem& GetECS();
+		static EntityComponentSystem& GetECS();
 		static InputManager& GetInputManager();
 		static TimeManager& GetTimeManager();
 		static ResourceManager& GetResourceManager();
@@ -30,7 +30,7 @@ namespace Solar {
 
 	private:
 		inline static std::shared_ptr<Renderer> renderer;
-		inline static std::unique_ptr<ObjectComponentSystem> objectComponentSystem;
+		inline static std::unique_ptr<EntityComponentSystem> entityComponentSystem;
 		inline static std::unique_ptr<InputManager> inputManager;
 		inline static std::unique_ptr<TimeManager> timeManager;
 		inline static std::unique_ptr<ResourceManager> resourceManager;
