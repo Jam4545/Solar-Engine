@@ -72,9 +72,4 @@ namespace Solar {
 		Engine::GetECS().SetCurrentRegistry(nullptr);
 		Engine::GetResourceManager().UnloadAll();
 	}
-
-	void Solar::Scene::SetGravity(float2 gravity)
-	{
-		worldDef.gravity = b2Vec2(gravity.x, gravity.y);
-	}
 }

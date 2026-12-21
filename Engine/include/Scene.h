@@ -24,8 +24,6 @@ namespace Solar {
 
 		entt::registry registry;
 
-		float2 cameraPosition = float2(100.f, 100.f);
-
 		// Vector of systems, should already contain: RenderSystem, ParentChildSystem and PhysicsSystem
 		std::vector<std::unique_ptr<Solar::BaseSystem>> systems;
 		
@@ -34,8 +32,6 @@ namespace Solar {
 
 	private:
 		bool switching = false;
-
-		void SetGravity(float2 gravity);
 
 		friend class SceneManager;
 	};
