@@ -35,8 +35,6 @@ namespace Solar {
 	private:
 		bool switching = false;
 
-		void SetGravity(float2 gravity);
-
 		friend class SceneManager;
 	};
 }
