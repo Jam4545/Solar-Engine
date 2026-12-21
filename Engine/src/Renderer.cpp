@@ -18,6 +18,9 @@ namespace Solar {
 	Renderer::~Renderer() = default;
 
 	void Renderer::Init() {
+
+		std::cout << "Initialising renderer... ";
+
 		// Init SDL
 		if (!SDL_Init(SDL_INIT_VIDEO)) {
 			std::cout << "SDL initialisation failed\n";
@@ -42,6 +45,8 @@ namespace Solar {
 
 		// Set camera default position
 		cameraPos = { 0,0 };
+
+		std::cout << "Done";
 	}
 
 	int Renderer::BeginFrame()

@@ -5,6 +5,8 @@
 namespace Solar {
 	ResourceManager::ResourceManager(SDL_Renderer& _renderer) : renderer(_renderer)
 	{
+		std::cout << "Initialising Resource Manager... ";
+
 		SDL_Texture* texture = IMG_LoadTexture(&renderer, std::string(ErrorTexFilePath).c_str());
 		if (texture) {
 			errorTexture = std::unique_ptr<SDL_Texture, SDLTextureDeleter>(texture);
@@ -12,6 +14,8 @@ namespace Solar {
 		else {
 			std::cout << "Engine error: The error texture was not loaded! If you're reading this something has gone very wrong!" << std::endl;
 		}
+
+		std::cout << "Done\n";
 	}
 
 	ResourceManager::~ResourceManager() {

@@ -15,6 +15,7 @@ namespace Solar {
 	ObjectComponentSystem::~ObjectComponentSystem() = default;
 
 	void ObjectComponentSystem::Init() {
+		std::cout << "Initialising Entity Component System... Done\n";
 	}
 
 	entt::entity ObjectComponentSystem::CreateGameObject()

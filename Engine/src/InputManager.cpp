@@ -56,11 +56,13 @@ namespace Solar {
 	}
 	
 	void InputManager::Init() {
+		std::cout << "Initialising Input Manager... ";
 		for (int i = 0; i < 3; i++)
 		{
 			mouseButtonStates[i] = false;
 			prevMouseButtonStates[i] = false;
 		}
+		std::cout << "Done\n";
 	}
 
 	void InputManager::UpdateEvents(SDL_Event* event) {

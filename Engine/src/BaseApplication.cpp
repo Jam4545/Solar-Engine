@@ -41,8 +41,11 @@ namespace Solar {
 	}
 
 	void BaseApplication::EndApplication() {
+		std::cout << "Ending Application... ";
 		currentScene->End();
 		currentScene.reset();
 		endApp = true;
+		End();
+		std::cout << "Done\n";
 	}
 }

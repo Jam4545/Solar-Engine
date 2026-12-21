@@ -25,6 +25,8 @@ namespace Solar {
 
 	void Engine::Init()
 	{
+		std::cout << "Initialising Solar Engine... \n";
+
 		renderer = std::make_shared<Renderer>();
 		renderer->Init();
 
@@ -39,6 +41,8 @@ namespace Solar {
 		resourceManager = std::make_unique<ResourceManager>(renderer->GetSDLRenderer());
 
 		sceneManager = std::make_unique<SceneManager>();
+		
+		std::cout << "Solar Engine initialised\n\n";
 	}
 
 	int Engine::Run(BaseApplication& application)
@@ -94,6 +98,7 @@ namespace Solar {
 					application.currentScene.reset();
 				}
 
+				std::cout << "\nSwitching to new scene: " << typeid(*sceneManager->sceneToSwitchTo.get()).name() << "\n\n";
 				application.currentScene = std::move(sceneManager->sceneToSwitchTo);
 				application.currentScene->Begin();
 				renderer->SetCameraPos({ 0, 0 });
@@ -107,13 +112,14 @@ namespace Solar {
 	}
 
 	void Engine::End(BaseApplication& application) {
-		application.End();
+		std::cout << "Closing Engine... ";
 		renderer.reset();
 		objectComponentSystem.reset();
 		timeManager.reset();
 		inputManager.reset();
 		resourceManager.reset();
 		sceneManager.reset();
+		std::cout << "Done\n";
 	}
 
 	Renderer& Solar::Engine::GetRenderer()
