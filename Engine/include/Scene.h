@@ -33,8 +33,9 @@ namespace Solar {
 		b2WorldId worldId;
 
 	private:
-		bool switchedInto = true;
 		bool switching = false;
+
+		void SetGravity(float2 gravity);
 
 		friend class SceneManager;
 	};

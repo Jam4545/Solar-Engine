@@ -39,6 +39,9 @@ namespace Solar {
 		// Setup Platform/Renderer backends
 		ImGui_ImplSDL3_InitForSDLRenderer(window.get(), renderer.get());
 		ImGui_ImplSDLRenderer3_Init(renderer.get());
+
+		// Set camera default position
+		cameraPos = { 0,0 };
 	}
 
 	int Renderer::BeginFrame()

@@ -1,4 +1,5 @@
 #include "Scene.h"
+#include "Scene.h"
 #include "Systems/System.h"
 #include "Systems/RenderSystem.h"
 #include "Systems/ParentChildSystem.h"
@@ -33,32 +34,33 @@ namespace Solar {
 	void Scene::HandleInput()
 	{
 		for (auto& system : systems) {
-			if(!switching && !switchedInto) system->HandleInput(registry);
+			if(!switching) system->HandleInput(registry);
+			else return;
 		}
 	}
 
 	void Scene::Update()
 	{
 		for (auto& system : systems) {
-			if (!switching && !switchedInto) system->Update(registry);
+			if (!switching) system->Update(registry);
+			else return;
 		}
 	}
 
 	void Scene::Render()
 	{
 		for (auto& system : systems) {
-			if (!switching && !switchedInto) system->Render(registry);
+			if (!switching) system->Render(registry);
+			else return;
 		}
 	}
 
 	void Solar::Scene::ImGuiRender()
 	{
 		for (auto& system : systems) {
-			if (!switching && !switchedInto)system->ImGuiRender(registry);
+			if (!switching)system->ImGuiRender(registry);
+			else return;
 		}
-
-		// Hacky solution to fix crashing on scene change
-		switchedInto = false;
 	}
 
 	void Scene::End() {
@@ -68,5 +70,11 @@ namespace Solar {
 		systems.clear();
 		
 		Engine::GetECS().SetCurrentRegistry(nullptr);
+		Engine::GetResourceManager().UnloadAll();
+	}
+
+	void Solar::Scene::SetGravity(float2 gravity)
+	{
+		worldDef.gravity = b2Vec2(gravity.x, gravity.y);
 	}
 }

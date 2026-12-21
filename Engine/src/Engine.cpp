@@ -69,23 +69,37 @@ namespace Solar {
 				}
 			}
 
-			application.HandleInput();
+			if(!sceneManager->switchingScene) application.HandleInput();
 
 			// Update
-			application.Update();
+			if (!sceneManager->switchingScene) application.Update();
 
 			// Rendering
-			if(renderer->BeginFrame()) break; // Call render, if it returns 1, SDL_EVENT_QUIT was called, so finish the game loop
+			if (!sceneManager->switchingScene) {
+				if (renderer->BeginFrame()) break; // Call render, if it returns 1, SDL_EVENT_QUIT was called, so finish the game loop
 
-			// Base render
-			application.Render();
+				// Base render
+				application.Render();
 
-			// ImGui render
-			application.ImGuiRender();
+				// ImGui render
+				application.ImGuiRender();
 
+				renderer->EndFrame();
+			}
 
+			if (sceneManager->switchingScene) {
+				// End the current scene
+				if (application.currentScene) {
+					application.currentScene->End();
+					application.currentScene.reset();
+				}
 
-			renderer->EndFrame();
+				application.currentScene = std::move(sceneManager->sceneToSwitchTo);
+				application.currentScene->Begin();
+				renderer->SetCameraPos({ 0, 0 });
+
+				sceneManager->switchingScene = false;
+			};
 		};
 
 		End(application);
