@@ -9,13 +9,15 @@ namespace Solar {
 	class Engine;
 
 	class BaseApplication {
-	protected:
-
 	public:
 		BaseApplication();
 		~BaseApplication();
 
-		void InitApplication();
+		virtual void InitApplication();
+		virtual void EndApplication();
+
+	protected:
+
 		virtual void Begin() = 0;
 
 		virtual void HandleInput();
@@ -23,14 +25,15 @@ namespace Solar {
 		virtual void Render();
 		virtual void ImGuiRender();
 
-		virtual void End() = 0;
-
-		bool IsEnded() { return endApp; };
-		virtual void EndApplication();
-
-		std::unique_ptr<Scene> currentScene;
+		virtual void End() {};
 
 	private:
+		bool IsEnded() { return endApp; };
+
+		std::unique_ptr<Scene> currentScene;
 		bool endApp = false;
+
+		friend class SceneManager;
+		friend class Engine;
 	};
 }
