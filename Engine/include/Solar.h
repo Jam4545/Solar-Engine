@@ -4,6 +4,7 @@
 
 using Solar::Engine;
 using entt::entity;
+using entt::registry;
 
 #include "BaseApplication.h"
 #include "Scene.h"
