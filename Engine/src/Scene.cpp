@@ -32,9 +32,6 @@ namespace Solar {
 
 	void Scene::HandleInput()
 	{
-		// Hacky solution to fix crashing on scene change
-		switchedInto = false;
-
 		for (auto& system : systems) {
 			if(!switching && !switchedInto) system->HandleInput(registry);
 		}
@@ -59,6 +56,9 @@ namespace Solar {
 		for (auto& system : systems) {
 			if (!switching && !switchedInto)system->ImGuiRender(registry);
 		}
+
+		// Hacky solution to fix crashing on scene change
+		switchedInto = false;
 	}
 
 	void Scene::End() {
