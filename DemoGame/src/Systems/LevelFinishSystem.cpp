@@ -4,14 +4,13 @@
 #include "Components/LevelFinishComponent.h"
 
 #include "TitleScreenScene.h"
-#include "DemoScene2.h"
 
 void LevelFinishSystem::HandleInput(entt::registry& reg) {
 	auto lfView = reg.view<LevelFinishComponent>();
 	for (auto& ent : lfView) {
 		auto& lfComp = lfView.get<LevelFinishComponent>(ent);
 		if (lfComp.hit && Solar::Engine::GetInputManager().IsKeyPressed(lfComp.endKey)) {
-			Engine::GetSceneManager().SwitchScenes<DemoScene2>();
+			Engine::GetSceneManager().SwitchScenes<TitleScreenScene>();
 		}
 	}
 }
