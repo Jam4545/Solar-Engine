@@ -86,10 +86,12 @@ namespace Solar {
 		std::vector<entt::entity> entitiesLeftThisFrame; // Vector of entities that stopped colliding with this object this frame
 		//std::vector<entt::entity> entitiesHitThisFrame;
 
-	private:
 		b2BodyDef bodyDef;
 		b2Polygon colliderShape;
 		b2ShapeId shapeId;
+
+	private:
+
 		bool posInitialised = false;
 		b2WorldId& worldId;
 
