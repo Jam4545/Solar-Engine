@@ -23,7 +23,7 @@ namespace Solar {
 
 		worldDef = b2DefaultWorldDef();
 		worldDef.gravity = b2Vec2(0.0f, 9.8f);
-		worldDef.enableSleep = true;
+		worldDef.enableSleep = false;
 		worldId = b2CreateWorld(&worldDef);
 
 		systems.push_back(std::make_unique<Solar::RenderSystem>());
