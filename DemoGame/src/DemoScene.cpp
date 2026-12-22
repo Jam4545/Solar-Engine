@@ -20,7 +20,6 @@ void DemoScene::Begin() {
 	// Load textures
 	auto& resources = Solar::Engine::GetResourceManager();
 
-	resources.LoadTexture("cat", "Resources/cat.png");
 	resources.LoadTexture("grass", "Resources/grass.jpg");
 	resources.LoadTexture("transparentCat", "Resources/catTransparent.png");
 	resources.LoadTexture("check", "Resources/finish.png");
