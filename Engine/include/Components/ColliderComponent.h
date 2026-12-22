@@ -80,6 +80,9 @@ namespace Solar {
 
 		b2BodyId bodyId;
 		b2ShapeDef shapeDef;
+		b2BodyDef bodyDef;
+		b2Polygon colliderShape;
+		b2ShapeId shapeId;
 
 		std::vector<entt::entity> entitiesTouchedThisFrame; // Vector of entites that have begun colliding with this object this frame, all of these entities are also contained in entitiesCurrentlyTouching
 		std::vector<entt::entity> entitiesCurrentlyTouching; // Vector of entities currently colliding with this object
@@ -87,9 +90,6 @@ namespace Solar {
 		//std::vector<entt::entity> entitiesHitThisFrame;
 
 	private:
-		b2BodyDef bodyDef;
-		b2Polygon colliderShape;
-		b2ShapeId shapeId;
 		bool posInitialised = false;
 		b2WorldId& worldId;
 
